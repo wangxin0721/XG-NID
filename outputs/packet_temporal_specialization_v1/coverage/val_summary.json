@@ -1,0 +1,505 @@
+{
+  "overall": {
+    "nodes": 147485,
+    "segments": 13446,
+    "valid_links": 134039,
+    "true_two_step_contexts": 122491,
+    "context_nodes": 134039,
+    "shuffled_nodes": 122491,
+    "unshufflable_context_nodes": 11548,
+    "singleton_segments": 1898,
+    "length2_unshufflable_segments": 3211,
+    "flows": 13446,
+    "flows_with_shuffling": 8337,
+    "segment_length_histogram": {
+      "1": 1898,
+      "2": 3211,
+      "3": 786,
+      "4": 245,
+      "5": 94,
+      "6": 86,
+      "7": 104,
+      "8": 43,
+      "9": 33,
+      "10": 452,
+      "11": 39,
+      "12": 32,
+      "13": 13,
+      "14": 5,
+      "15": 13,
+      "16": 16,
+      "17": 10,
+      "18": 17,
+      "19": 7,
+      "20": 6342
+    },
+    "actual_shuffle_rate_of_context_nodes": 0.9138459702027022,
+    "actual_shuffle_rate_of_all_nodes": 0.8305319185001865,
+    "changed_neighbor_slots_by_layer": [
+      222879,
+      209544
+    ],
+    "valid_neighbor_slots_by_layer": [
+      256530,
+      229094
+    ]
+  },
+  "by_class": {
+    "Benign": {
+      "nodes": 19865,
+      "segments": 2389,
+      "valid_links": 17476,
+      "true_two_step_contexts": 15672,
+      "context_nodes": 17476,
+      "shuffled_nodes": 15672,
+      "unshufflable_context_nodes": 1804,
+      "singleton_segments": 585,
+      "length2_unshufflable_segments": 504,
+      "flows": 2389,
+      "flows_with_shuffling": 1300,
+      "segment_length_histogram": {
+        "1": 585,
+        "2": 504,
+        "3": 226,
+        "4": 104,
+        "5": 66,
+        "6": 21,
+        "7": 21,
+        "8": 21,
+        "9": 8,
+        "10": 15,
+        "11": 3,
+        "12": 6,
+        "13": 5,
+        "14": 2,
+        "15": 2,
+        "16": 4,
+        "17": 6,
+        "18": 3,
+        "19": 3,
+        "20": 784
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.8967727168688487,
+      "actual_shuffle_rate_of_all_nodes": 0.7889252454064938,
+      "changed_neighbor_slots_by_layer": [
+        28545,
+        26498
+      ],
+      "valid_neighbor_slots_by_layer": [
+        33148,
+        28970
+      ]
+    },
+    "WebBased": {
+      "nodes": 4943,
+      "segments": 544,
+      "valid_links": 4399,
+      "true_two_step_contexts": 3860,
+      "context_nodes": 4399,
+      "shuffled_nodes": 3860,
+      "unshufflable_context_nodes": 539,
+      "singleton_segments": 5,
+      "length2_unshufflable_segments": 135,
+      "flows": 544,
+      "flows_with_shuffling": 404,
+      "segment_length_histogram": {
+        "1": 5,
+        "2": 135,
+        "3": 36,
+        "4": 25,
+        "5": 1,
+        "6": 25,
+        "7": 9,
+        "8": 8,
+        "9": 11,
+        "10": 139,
+        "11": 21,
+        "12": 8,
+        "13": 2,
+        "14": 2,
+        "15": 4,
+        "17": 1,
+        "18": 4,
+        "19": 1,
+        "20": 107
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.8774721527619913,
+      "actual_shuffle_rate_of_all_nodes": 0.7809022860610965,
+      "changed_neighbor_slots_by_layer": [
+        6919,
+        6305
+      ],
+      "valid_neighbor_slots_by_layer": [
+        8259,
+        6948
+      ]
+    },
+    "Spoofing": {
+      "nodes": 14367,
+      "segments": 1739,
+      "valid_links": 12628,
+      "true_two_step_contexts": 11059,
+      "context_nodes": 12628,
+      "shuffled_nodes": 11059,
+      "unshufflable_context_nodes": 1569,
+      "singleton_segments": 170,
+      "length2_unshufflable_segments": 771,
+      "flows": 1739,
+      "flows_with_shuffling": 798,
+      "segment_length_histogram": {
+        "1": 170,
+        "2": 771,
+        "3": 72,
+        "4": 36,
+        "5": 3,
+        "6": 22,
+        "7": 56,
+        "8": 10,
+        "9": 5,
+        "10": 7,
+        "11": 2,
+        "12": 9,
+        "13": 2,
+        "14": 1,
+        "15": 5,
+        "16": 8,
+        "18": 5,
+        "19": 2,
+        "20": 553
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.8757522964840038,
+      "actual_shuffle_rate_of_all_nodes": 0.7697501218069186,
+      "changed_neighbor_slots_by_layer": [
+        20108,
+        18891
+      ],
+      "valid_neighbor_slots_by_layer": [
+        23687,
+        20594
+      ]
+    },
+    "Recon": {
+      "nodes": 6877,
+      "segments": 2278,
+      "valid_links": 4599,
+      "true_two_step_contexts": 2585,
+      "context_nodes": 4599,
+      "shuffled_nodes": 2585,
+      "unshufflable_context_nodes": 2014,
+      "singleton_segments": 264,
+      "length2_unshufflable_segments": 1682,
+      "flows": 2278,
+      "flows_with_shuffling": 332,
+      "segment_length_histogram": {
+        "1": 264,
+        "2": 1682,
+        "3": 18,
+        "4": 15,
+        "5": 5,
+        "6": 4,
+        "7": 9,
+        "8": 2,
+        "9": 1,
+        "10": 250,
+        "11": 1,
+        "12": 2,
+        "13": 1,
+        "16": 3,
+        "17": 3,
+        "18": 4,
+        "19": 1,
+        "20": 13
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.5620787127636443,
+      "actual_shuffle_rate_of_all_nodes": 0.37589064999272936,
+      "changed_neighbor_slots_by_layer": [
+        4595,
+        4016
+      ],
+      "valid_neighbor_slots_by_layer": [
+        7184,
+        4524
+      ]
+    },
+    "Mirai": {
+      "nodes": 47952,
+      "segments": 2400,
+      "valid_links": 45552,
+      "true_two_step_contexts": 43152,
+      "context_nodes": 45552,
+      "shuffled_nodes": 43152,
+      "unshufflable_context_nodes": 2400,
+      "singleton_segments": 0,
+      "length2_unshufflable_segments": 1,
+      "flows": 2400,
+      "flows_with_shuffling": 2399,
+      "segment_length_histogram": {
+        "2": 1,
+        "8": 1,
+        "10": 1,
+        "12": 1,
+        "20": 2396
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.9473129610115911,
+      "actual_shuffle_rate_of_all_nodes": 0.8998998998998999,
+      "changed_neighbor_slots_by_layer": [
+        78612,
+        74660
+      ],
+      "valid_neighbor_slots_by_layer": [
+        88704,
+        81506
+      ]
+    },
+    "Dos": {
+      "nodes": 2674,
+      "segments": 1475,
+      "valid_links": 1199,
+      "true_two_step_contexts": 596,
+      "context_nodes": 1199,
+      "shuffled_nodes": 596,
+      "unshufflable_context_nodes": 603,
+      "singleton_segments": 872,
+      "length2_unshufflable_segments": 110,
+      "flows": 1475,
+      "flows_with_shuffling": 493,
+      "segment_length_histogram": {
+        "1": 872,
+        "2": 110,
+        "3": 429,
+        "4": 50,
+        "5": 3,
+        "6": 8,
+        "10": 2,
+        "12": 1
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.4970809007506255,
+      "actual_shuffle_rate_of_all_nodes": 0.22288706058339566,
+      "changed_neighbor_slots_by_layer": [
+        1166,
+        628
+      ],
+      "valid_neighbor_slots_by_layer": [
+        1795,
+        635
+      ]
+    },
+    "DDos": {
+      "nodes": 47668,
+      "segments": 2388,
+      "valid_links": 45280,
+      "true_two_step_contexts": 42892,
+      "context_nodes": 45280,
+      "shuffled_nodes": 42892,
+      "unshufflable_context_nodes": 2388,
+      "singleton_segments": 0,
+      "length2_unshufflable_segments": 4,
+      "flows": 2388,
+      "flows_with_shuffling": 2384,
+      "segment_length_histogram": {
+        "2": 4,
+        "10": 2,
+        "20": 2382
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.94726148409894,
+      "actual_shuffle_rate_of_all_nodes": 0.899806998405639,
+      "changed_neighbor_slots_by_layer": [
+        78090,
+        74088
+      ],
+      "valid_neighbor_slots_by_layer": [
+        88172,
+        81016
+      ]
+    },
+    "BruteForce": {
+      "nodes": 3139,
+      "segments": 233,
+      "valid_links": 2906,
+      "true_two_step_contexts": 2675,
+      "context_nodes": 2906,
+      "shuffled_nodes": 2675,
+      "unshufflable_context_nodes": 231,
+      "singleton_segments": 2,
+      "length2_unshufflable_segments": 4,
+      "flows": 233,
+      "flows_with_shuffling": 227,
+      "segment_length_histogram": {
+        "1": 2,
+        "2": 4,
+        "3": 5,
+        "4": 15,
+        "5": 16,
+        "6": 6,
+        "7": 9,
+        "8": 1,
+        "9": 8,
+        "10": 36,
+        "11": 12,
+        "12": 5,
+        "13": 3,
+        "15": 2,
+        "16": 1,
+        "18": 1,
+        "20": 107
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.9205092911218169,
+      "actual_shuffle_rate_of_all_nodes": 0.8521822236381013,
+      "changed_neighbor_slots_by_layer": [
+        4844,
+        4458
+      ],
+      "valid_neighbor_slots_by_layer": [
+        5581,
+        4901
+      ]
+    }
+  },
+  "by_max_segment_length": {
+    "1": {
+      "nodes": 1898,
+      "segments": 1898,
+      "valid_links": 0,
+      "true_two_step_contexts": 0,
+      "context_nodes": 0,
+      "shuffled_nodes": 0,
+      "unshufflable_context_nodes": 0,
+      "singleton_segments": 1898,
+      "length2_unshufflable_segments": 0,
+      "flows": 1898,
+      "flows_with_shuffling": 0,
+      "segment_length_histogram": {
+        "1": 1898
+      },
+      "actual_shuffle_rate_of_context_nodes": null,
+      "actual_shuffle_rate_of_all_nodes": 0.0,
+      "changed_neighbor_slots_by_layer": [
+        0,
+        0
+      ],
+      "valid_neighbor_slots_by_layer": [
+        0,
+        0
+      ]
+    },
+    "2": {
+      "nodes": 6422,
+      "segments": 3211,
+      "valid_links": 3211,
+      "true_two_step_contexts": 0,
+      "context_nodes": 3211,
+      "shuffled_nodes": 0,
+      "unshufflable_context_nodes": 3211,
+      "singleton_segments": 0,
+      "length2_unshufflable_segments": 3211,
+      "flows": 3211,
+      "flows_with_shuffling": 0,
+      "segment_length_histogram": {
+        "2": 3211
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.0,
+      "actual_shuffle_rate_of_all_nodes": 0.0,
+      "changed_neighbor_slots_by_layer": [
+        0,
+        0
+      ],
+      "valid_neighbor_slots_by_layer": [
+        3211,
+        0
+      ]
+    },
+    "3-4": {
+      "nodes": 3338,
+      "segments": 1031,
+      "valid_links": 2307,
+      "true_two_step_contexts": 1276,
+      "context_nodes": 2307,
+      "shuffled_nodes": 1276,
+      "unshufflable_context_nodes": 1031,
+      "singleton_segments": 0,
+      "length2_unshufflable_segments": 0,
+      "flows": 1031,
+      "flows_with_shuffling": 1031,
+      "segment_length_histogram": {
+        "3": 786,
+        "4": 245
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.553099263112267,
+      "actual_shuffle_rate_of_all_nodes": 0.3822648292390653,
+      "changed_neighbor_slots_by_layer": [
+        2465,
+        1276
+      ],
+      "valid_neighbor_slots_by_layer": [
+        3583,
+        1276
+      ]
+    },
+    "5-6": {
+      "nodes": 986,
+      "segments": 180,
+      "valid_links": 806,
+      "true_two_step_contexts": 626,
+      "context_nodes": 806,
+      "shuffled_nodes": 626,
+      "unshufflable_context_nodes": 180,
+      "singleton_segments": 0,
+      "length2_unshufflable_segments": 0,
+      "flows": 180,
+      "flows_with_shuffling": 180,
+      "segment_length_histogram": {
+        "5": 94,
+        "6": 86
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.7766749379652605,
+      "actual_shuffle_rate_of_all_nodes": 0.6348884381338742,
+      "changed_neighbor_slots_by_layer": [
+        1123,
+        824
+      ],
+      "valid_neighbor_slots_by_layer": [
+        1432,
+        892
+      ]
+    },
+    "7+": {
+      "nodes": 134841,
+      "segments": 7126,
+      "valid_links": 127715,
+      "true_two_step_contexts": 120589,
+      "context_nodes": 127715,
+      "shuffled_nodes": 120589,
+      "unshufflable_context_nodes": 7126,
+      "singleton_segments": 0,
+      "length2_unshufflable_segments": 0,
+      "flows": 7126,
+      "flows_with_shuffling": 7126,
+      "segment_length_histogram": {
+        "7": 104,
+        "8": 43,
+        "9": 33,
+        "10": 452,
+        "11": 39,
+        "12": 32,
+        "13": 13,
+        "14": 5,
+        "15": 13,
+        "16": 16,
+        "17": 10,
+        "18": 17,
+        "19": 7,
+        "20": 6342
+      },
+      "actual_shuffle_rate_of_context_nodes": 0.944203891477117,
+      "actual_shuffle_rate_of_all_nodes": 0.8943051445776878,
+      "changed_neighbor_slots_by_layer": [
+        219291,
+        207444
+      ],
+      "valid_neighbor_slots_by_layer": [
+        248304,
+        226926
+      ]
+    }
+  }
+}
