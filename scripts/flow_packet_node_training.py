@@ -84,7 +84,7 @@ def save_views(output, state):
 
 
 def fit(models, data, rows, settings, binding, device, output, resume=True,
-        fault=None, stop_after_updates=None, optimizer_fn=None, evaluate_fn=None):
+        fault=None, stop_after_updates=None, optimizer_fn=None, evaluate_fn=None, topology_fn=None):
     """No partial group update commits; restarting rolls back to the previous batch."""
     output.mkdir(parents=True, exist_ok=True)
     path = output / 'recovery.pt'
@@ -149,7 +149,7 @@ def fit(models, data, rows, settings, binding, device, output, resume=True,
             require(all(r['partition'] == 'train' for r in expected), 'Forbidden training partition')
             batch = Batch.from_data_list([data.load(r) for r in expected])
             identity(batch, expected)
-            links = topology(batch, device)
+            links = (topology_fn or topology)(batch, device)
             batch = batch.to(device)
             for n, model in models.items():
                 if device.type == 'cuda':
