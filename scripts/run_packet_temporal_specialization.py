@@ -11,6 +11,7 @@ from filelock import FileLock
 import torch
 
 import packet_temporal_experiment as experiment
+import restart_packet_temporal_preflight as restart
 
 parent, training = experiment.parent, experiment.training
 raw, require, archive = experiment.raw, experiment.require, experiment.archive
@@ -19,7 +20,8 @@ CONFIG = raw.ROOT/('configs/'+OUTPUT+'.json')
 NEW_FILES = ('configs/packet_temporal_specialization_v1.json', 'src/xgnid/packet_temporal_layout.py',
     'src/xgnid/packet_temporal_specialization.py', 'scripts/packet_temporal_experiment.py',
     'scripts/run_packet_temporal_specialization.py', 'scripts/audit_packet_temporal_specialization.py',
-    'scripts/launch_packet_temporal_specialization.py', 'scripts/launch_packet_temporal_specialization.sh')
+    'scripts/launch_packet_temporal_specialization.py', 'scripts/launch_packet_temporal_specialization.sh',
+    'scripts/restart_packet_temporal_preflight.py')
 
 
 def validate_settings(settings):
@@ -99,6 +101,10 @@ def result_summary(records, metrics, metadata, settings):
 
 
 def run(repo, data_root, output, download=False, resume=True, coverage_only=False, probe_only=False, lock_only=False):
+    previous_binding = None
+    if resume:
+        revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=raw.ROOT, text=True).strip()
+        previous_binding = restart.prepare_restart(output, raw.read(CONFIG), revision)
     settings, protocol, source_settings, source_protocol, inputs, manifest = lock(repo,output,download)
     if lock_only:
         raw.write(output/'status.json', {'status':'source_locked','test_evaluated':False})
@@ -112,8 +118,8 @@ def run(repo, data_root, output, download=False, resume=True, coverage_only=Fals
     binding = {**binding,'temporal_protocol_sha256':archive.canonical_sha(protocol)}
     parent.sources.immutable(output/'provenance.json',binding)
     raw.write(output/'status.json',{'status':'coverage','test_evaluated':False})
-    train_coverage = experiment.coverage_split(data,rows['train'],settings,output,binding)
-    val_coverage = experiment.coverage_split(data,rows['val'],settings,output,binding)
+    train_coverage = experiment.coverage_split(data,rows['train'],settings,output,binding,previous_binding)
+    val_coverage = experiment.coverage_split(data,rows['val'],settings,output,binding,previous_binding)
     coverage = {r['sample_id']:r for r in (*train_coverage,*val_coverage)}
     require(len(coverage) == len(rows['train'])+len(rows['val']), 'Train/validation IDs overlap')
     if coverage_only:

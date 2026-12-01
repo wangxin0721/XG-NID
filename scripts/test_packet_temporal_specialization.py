@@ -3,9 +3,11 @@ from collections import namedtuple
 from contextlib import redirect_stdout
 from copy import deepcopy
 import gzip
+import hashlib
 import io
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -20,6 +22,7 @@ import packet_temporal_experiment as exp
 import run_packet_temporal_specialization as run
 import audit_packet_temporal_specialization as auditor
 import launch_packet_temporal_specialization as launcher
+import restart_packet_temporal_preflight as restart
 from test_packet_transition_readout import fixture
 from test_flow_query_joint_packet2 import TinyGraphs
 from xgnid.joint_transition_fusion import JointTransitionFusion
@@ -207,6 +210,27 @@ class GraphChecks(unittest.TestCase):
     def models(self):
         return exp.make_models(self.source,self.ordered,self.settings,self.device)
 
+    def test_initialization_equality_is_checked_before_device_transfer(self):
+        comparisons, transfers = [], []
+        equal = torch.equal
+
+        def compare(left, right):
+            self.assertFalse(transfers, 'Initialization compared after model transfer')
+            self.assertEqual(left.device.type, 'cpu')
+            self.assertEqual(left.device, right.device)
+            comparisons.append(equal(left, right))
+            return comparisons[-1]
+
+        def transfer(model, device):
+            self.assertEqual(device.type, 'cuda')
+            transfers.append(model.arm)
+            return model
+
+        with patch.object(exp.torch, 'equal', compare), patch.object(PacketTemporalClassifier, 'to', transfer):
+            exp.make_models(self.source, self.ordered, self.settings, torch.device('cuda'))
+        self.assertTrue(comparisons and all(comparisons))
+        self.assertCountEqual(transfers, ('P0', *exp.ARMS))
+
     def test_real_missing_links_split_segments_and_two_links_do_not_imply_continuity(self):
         graph=self.graphs['train'][3].clone()  # Four packets.
         edges=graph[PACKET_TO_PACKET].edge_index
@@ -345,7 +369,7 @@ class GraphChecks(unittest.TestCase):
         reference_state=run.training.transaction.cpu_state(self.models()[1])
         with tempfile.TemporaryDirectory(dir=run.raw.ROOT/'tmp') as tmp,redirect_stdout(io.StringIO()):
             root=Path(tmp)
-            protocol={'settings':self.settings,'test_access':False,
+            protocol={'settings':self.settings,'test_access':False,'code_commit':'synthetic-run',
                       'validation_cohort_sha256':run.archive.canonical_sha([(r['sample_id'],r['label']) for r in gold])}
             def lock(*args):
                 run.raw.write(root/'config.json',self.settings);run.raw.write(root/'protocol_lock.json',protocol)
@@ -391,6 +415,70 @@ class GraphChecks(unittest.TestCase):
                  patch.object(launcher,'uploaded_commit',return_value='a'*40):
                 self.assertEqual(launcher.launch(args),7)
                 self.assertEqual(publish.call_args.kwargs['output_name'],run.OUTPUT)
+
+    def write_failed_coverage(self, output):
+        (output/'sources/seed42').mkdir(parents=True)
+        (output/'publication').mkdir()
+        source_protocol = {'code_commit': restart.FAILED_COMMIT}
+        names = ('src/xgnid/packet_temporal_layout.py', 'scripts/run_packet_transition_readout.py',
+                 'scripts/audit_packet_transitions.py', 'scripts/packet_temporal_experiment.py')
+        hashes = {name: hashlib.sha256(subprocess.check_output(
+            ['git', 'show', restart.FAILED_COMMIT+':'+name], cwd=run.raw.ROOT)).hexdigest() for name in names}
+        protocol = {'code_commit': restart.FAILED_COMMIT, 'settings': self.settings,
+                    'source_protocol_sha256': run.archive.canonical_sha(source_protocol),
+                    'source_files_canonical_sha256': hashes}
+        source_binding = {'protocol_sha256': protocol['source_protocol_sha256'], 'graph_root': 'locked_graphs',
+                          'sample_identity_sha256': {part: run.archive.canonical_sha(
+                              [(r['sample_id'], r['label']) for r in rows]) for part, rows in self.rows.items()}}
+        binding = {**source_binding, 'temporal_protocol_sha256': run.archive.canonical_sha(protocol)}
+        run.raw.write(output/'sources/protocol_lock.json', source_protocol)
+        run.raw.write(output/'sources/seed42/provenance.json', source_binding)
+        run.raw.write(output/'provenance.json', binding)
+        run.raw.write(output/'protocol_lock.json', protocol)
+        run.raw.write(output/'status.json', {'status': 'coverage', 'test_evaluated': False})
+        run.raw.write(output/'publication/training_exit.json', {'exit_code': 1})
+        run.raw.write(output/'failure.json', {'exception': 'cuda:0 and cpu at wrapper_CUDA__equal',
+                                             'traceback': 'in make_models', 'test_evaluated': False})
+        for part, rows in self.rows.items():
+            exp.coverage_split(self.data, rows, self.settings, output, binding)
+        return binding
+
+    def test_failed_cuda_attempt_reuses_both_coverage_files_and_restart_is_idempotent(self):
+        with tempfile.TemporaryDirectory(dir=run.raw.ROOT/'tmp') as tmp, redirect_stdout(io.StringIO()):
+            output = Path(tmp)
+            old = self.write_failed_coverage(output)
+            originals = {name: (output/name).read_bytes() for name in restart.SAVED_PATHS}
+            digests = {part: run.raw.sha(output/'coverage'/(part+'.jsonl.gz')) for part in ('train', 'val')}
+            revision = 'a'*40
+            previous = restart.prepare_restart(output, self.settings, revision)
+            self.assertEqual(previous, old)
+            backup = output/'previous_attempts'/restart.FAILED_COMMIT[:12]
+            for name, payload in originals.items():
+                self.assertEqual((backup/name).read_bytes(), payload)
+            self.assertTrue(all(not (output/name).exists() for name in restart.REPLACED_PATHS))
+            run.raw.write(output/'protocol_lock.json', {'code_commit': revision})
+            new = {**old, 'protocol_sha256': 'new-source', 'temporal_protocol_sha256': 'new-temporal'}
+            with patch.object(exp, 'DataLoader', side_effect=AssertionError('Cached graphs must not be rescanned')):
+                for part, rows in self.rows.items():
+                    records = exp.coverage_split(self.data, rows, self.settings, output, new, previous)
+                    self.assertEqual(len(records), len(rows))
+                    self.assertEqual(run.raw.sha(output/'coverage'/(part+'.jsonl.gz')), digests[part])
+                    self.assertEqual(run.raw.read(output/'coverage'/(part+'_receipt.json'))['binding']['source'], new)
+                    self.assertEqual(exp.coverage_split(self.data, rows, self.settings, output, new, previous), records)
+            (output/'recovery.pt').write_bytes(b'new revision has training progress')
+            self.assertEqual(restart.prepare_restart(output, self.settings, revision), old)
+            self.assertEqual(run.raw.read(output/'protocol_lock.json')['code_commit'], revision)
+            self.assertEqual((output/'recovery.pt').read_bytes(), b'new revision has training progress')
+
+    def test_restart_rejects_training_progress_and_tampered_coverage(self):
+        for changed in ('recovery.pt', 'coverage/val.jsonl.gz'):
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory(dir=run.raw.ROOT/'tmp') as tmp, redirect_stdout(io.StringIO()):
+                output = Path(tmp)
+                self.write_failed_coverage(output)
+                (output/changed).write_bytes(b'changed')
+                with self.assertRaisesRegex(ValueError, 'progress exists|receipt or payload differs'):
+                    restart.prepare_restart(output, self.settings, 'a'*40)
+                self.assertEqual(run.raw.read(output/'protocol_lock.json')['code_commit'], restart.FAILED_COMMIT)
 
 
 if __name__ == '__main__':

@@ -101,6 +101,10 @@ tail -F "$xgnid_repo/outputs/packet_temporal_specialization_v1/publication/train
 
 启动脚本按SHA前12位后缀创建独立工作树，已有源树或旧结果不覆盖；同一命令为真正续训。若先只做片段统计，给bash命令末尾加 `--coverage-only`；只做来源锁加 `--lock-only`；覆盖统计及梯度/完整epoch0探测加 `--probe-only`。随后去掉该选项即可正式跑50轮，协议不变。原图根目录需覆盖时加 `--data-root '/真实图目录'`。
 
+旧提交 `b6c726be4290` 在覆盖统计结束后，将 CUDA 参数与 CPU 快照传给 `torch.equal`，导致初始化等价检查失败。修复后在 CPU 上完成比较，再把新模块移至目标设备。[旧失败记录](https://github.com/wangxin0721/XG-NID/blob/976249e58f827183ddd5465ea928caf7273bef13/outputs/packet_temporal_specialization_v1/failure.json)
+
+从这次故障恢复时，等待旧启动器完成上传，按上面命令指定修复提交即可。运行器保存旧锁、故障和覆盖收据到 `previous_attempts/b6c726be4290/`。确认拓扑代码、来源、图目录、样本清单和覆盖文件哈希后，直接复用 train、val 的覆盖文件。看到 `reused_preflight_coverage_train` 和 `reused_preflight_coverage_val` 表示复用成功。随后从初始化等价检查继续。旧提交仅在确认故障发生于优化器更新前、且未留下训练检查点时才切换。修复后的正式训练由原有恢复机制保存更新进度。
+
 查看完成情况：
 
 ```bash

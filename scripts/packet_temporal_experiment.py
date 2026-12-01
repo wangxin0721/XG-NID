@@ -79,7 +79,7 @@ def coverage_summary(records):
             'by_max_segment_length': {k: aggregate([r for r in records if r['max_segment_group'] == k]) for k in BUCKETS}}
 
 
-def coverage_split(data, rows, settings, output, binding):
+def coverage_split(data, rows, settings, output, binding, previous_binding=None):
     part = rows[0]['partition']
     require(part in ('train', 'val') and all(r['partition'] == part for r in rows), 'Forbidden coverage partition')
     folder = output/'coverage'
@@ -87,9 +87,17 @@ def coverage_split(data, rows, settings, output, binding):
     path, receipt = folder/(part+'.jsonl.gz'), folder/(part+'_receipt.json')
     identities = [(r['sample_id'], r['label']) for r in rows]
     expected_binding = {'source': binding, 'cohort_sha256': archive.canonical_sha(identities), 'shuffle_seed': settings['shuffle_seed']}
+    rebind = False
     if path.exists() and receipt.exists():
         saved = raw.read(receipt)
-        require(saved['binding'] == expected_binding and saved['sha256'] == raw.sha(path), 'Coverage cache changed')
+        if previous_binding is not None and saved['binding']['source'] == previous_binding:
+            code_keys = {'protocol_sha256', 'temporal_protocol_sha256'}
+            require({k: v for k, v in previous_binding.items() if k not in code_keys}
+                    == {k: v for k, v in binding.items() if k not in code_keys},
+                    'Source, data, or cohort changed since the failed preflight')
+            rebind = True
+        accepted_binding = {**expected_binding, 'source': previous_binding} if rebind else expected_binding
+        require(saved['binding'] == accepted_binding and saved['sha256'] == raw.sha(path), 'Coverage cache changed')
         records = read_rows(path)
     else:
         records = []
@@ -105,19 +113,26 @@ def coverage_split(data, rows, settings, output, binding):
         raw.save_predictions(path, records)
         raw.write(receipt, {'binding': expected_binding, 'sha256': raw.sha(path)})
     require([(r['sample_id'], r['label']) for r in records] == identities, 'Coverage identities differ')
+    if rebind:
+        raw.write(receipt, {'binding': expected_binding, 'sha256': saved['sha256']})
+        raw.progress(output, 'reused_preflight_coverage_'+part, samples=len(records), total=len(rows))
     raw.write(folder/(part+'_summary.json'), coverage_summary(records))
     return records
 
 
 def make_models(source, ordered, settings, device):
-    models = {n: PacketTemporalClassifier(source, ordered, n, settings['new_module_seed']).to(device) for n in ARMS}
-    reference = PacketTemporalClassifier(source, ordered, 'P0').to(device)
+    models = {n: PacketTemporalClassifier(source, ordered, n, settings['new_module_seed']) for n in ARMS}
     require(all(sum(p.numel() for p in m.parameters() if p.requires_grad) == settings['new_parameters_each']
                 and all(not p.requires_grad for n,p in m.named_parameters() if not n.startswith('adjustment.'))
                 for m in models.values()), 'Only the matched new modules may train')
-    common = training.transaction.cpu_state(models['P1'].adjustment)
+    # Only the newly constructed modules are compared. Their tensors are on CPU
+    # even when the frozen source was loaded on CUDA.
+    common = models['P1'].adjustment.state_dict()
     require(all(all(torch.equal(v, common[k]) for k,v in m.adjustment.state_dict().items()) for m in models.values()),
             'Candidate initial tensors differ')
+    for model in models.values():
+        model.to(device)
+    reference = PacketTemporalClassifier(source, ordered, 'P0').to(device)
     return models, reference
 
 
