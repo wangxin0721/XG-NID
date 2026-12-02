@@ -1,0 +1,2675 @@
+{
+  "scope": "seed42_locked_validation_archive",
+  "samples": 13446,
+  "models": {
+    "Frozen Single": {
+      "errors": 220,
+      "accuracy": 0.9836382567306262,
+      "macro_f1": 0.9782536493369995,
+      "confusion_matrix": [
+        [
+          2326,
+          12,
+          38,
+          11,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          6,
+          518,
+          4,
+          14,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          46,
+          6,
+          1679,
+          5,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          9,
+          32,
+          8,
+          2226,
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          8,
+          0,
+          1466,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          0,
+          0,
+          2382,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          229
+        ]
+      ]
+    },
+    "Ordered": {
+      "errors": 210,
+      "accuracy": 0.9843819723337796,
+      "macro_f1": 0.9791403291717622,
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          518,
+          4,
+          13,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ]
+    },
+    "T0": {
+      "errors": 208,
+      "accuracy": 0.9845307154544103,
+      "macro_f1": 0.9794076128956015,
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          7,
+          518,
+          4,
+          13,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          40,
+          7,
+          1686,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          23,
+          12,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          1,
+          0,
+          1,
+          228
+        ]
+      ]
+    },
+    "P1": {
+      "errors": 206,
+      "accuracy": 0.9846794585750409,
+      "macro_f1": 0.9795171890268803,
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          518,
+          4,
+          12,
+          0,
+          2,
+          0,
+          2
+        ],
+        [
+          41,
+          7,
+          1685,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          23,
+          10,
+          2233,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ]
+    }
+  },
+  "ordered_errors": 210,
+  "repaired_by_at_least_one": 37,
+  "all_four_wrong": 173,
+  "all_four_wrong_same_prediction": 165,
+  "any_regression": 44,
+  "pairwise_repair_intersections": {
+    "Frozen Single": {
+      "Frozen Single": 28,
+      "T0": 0,
+      "P1": 2
+    },
+    "T0": {
+      "Frozen Single": 0,
+      "T0": 6,
+      "P1": 2
+    },
+    "P1": {
+      "Frozen Single": 2,
+      "T0": 2,
+      "P1": 7
+    }
+  },
+  "pairwise_regression_intersections": {
+    "Frozen Single": {
+      "Frozen Single": 38,
+      "T0": 0,
+      "P1": 1
+    },
+    "T0": {
+      "Frozen Single": 0,
+      "T0": 4,
+      "P1": 0
+    },
+    "P1": {
+      "Frozen Single": 1,
+      "T0": 0,
+      "P1": 3
+    }
+  },
+  "repair_exact_patterns_on_ordered_errors": [
+    {
+      "models": [],
+      "samples": 173
+    },
+    {
+      "models": [
+        "Frozen Single"
+      ],
+      "samples": 26
+    },
+    {
+      "models": [
+        "T0"
+      ],
+      "samples": 4
+    },
+    {
+      "models": [
+        "P1"
+      ],
+      "samples": 3
+    },
+    {
+      "models": [
+        "Frozen Single",
+        "T0"
+      ],
+      "samples": 0
+    },
+    {
+      "models": [
+        "Frozen Single",
+        "P1"
+      ],
+      "samples": 2
+    },
+    {
+      "models": [
+        "T0",
+        "P1"
+      ],
+      "samples": 2
+    },
+    {
+      "models": [
+        "Frozen Single",
+        "T0",
+        "P1"
+      ],
+      "samples": 0
+    }
+  ],
+  "regression_exact_patterns_on_ordered_correct": [
+    {
+      "models": [],
+      "samples": 13192
+    },
+    {
+      "models": [
+        "Frozen Single"
+      ],
+      "samples": 37
+    },
+    {
+      "models": [
+        "T0"
+      ],
+      "samples": 4
+    },
+    {
+      "models": [
+        "P1"
+      ],
+      "samples": 2
+    },
+    {
+      "models": [
+        "Frozen Single",
+        "T0"
+      ],
+      "samples": 0
+    },
+    {
+      "models": [
+        "Frozen Single",
+        "P1"
+      ],
+      "samples": 1
+    },
+    {
+      "models": [
+        "T0",
+        "P1"
+      ],
+      "samples": 0
+    },
+    {
+      "models": [
+        "Frozen Single",
+        "T0",
+        "P1"
+      ],
+      "samples": 0
+    }
+  ],
+  "comparison_to_ordered": {
+    "Frozen Single": {
+      "repair": 28,
+      "regression": 38,
+      "wrong_to_other_wrong": 8,
+      "net_correct": -10
+    },
+    "T0": {
+      "repair": 6,
+      "regression": 4,
+      "wrong_to_other_wrong": 1,
+      "net_correct": 2
+    },
+    "P1": {
+      "repair": 7,
+      "regression": 3,
+      "wrong_to_other_wrong": 0,
+      "net_correct": 4
+    }
+  },
+  "focus_directions": {
+    "WebBased→Recon": {
+      "validation_counts": {
+        "Frozen Single": 14,
+        "Ordered": 13,
+        "T0": 13,
+        "P1": 12
+      },
+      "ordered_error_repairs": 4,
+      "ordered_error_shared": 9,
+      "all_four_predict_same_direction": 9,
+      "packet_profiles": {
+        "ordered_errors": {
+          "samples": 13,
+          "packet_count_histogram": {
+            "1": 2,
+            "2": 7,
+            "3": 1,
+            "7": 1,
+            "10": 2
+          },
+          "longest_segment_histogram": {
+            "1": 2,
+            "2": 7,
+            "3": 1,
+            "7": 1,
+            "10": 2
+          },
+          "longest_segment_group": {
+            "1": 2,
+            "2": 7,
+            "3-4": 1,
+            "5-6": 0,
+            "7+": 3
+          },
+          "segment_length_histogram": {
+            "1": 2,
+            "2": 7,
+            "3": 1,
+            "7": 1,
+            "10": 2
+          },
+          "samples_with_two_step_context": 4,
+          "samples_with_actual_shuffle": 4,
+          "samples_without_candidate_edge": 2,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 33,
+          "possible_adjacent_edges": 33,
+          "valid_adjacent_edge_coverage": 1.0
+        },
+        "repaired": {
+          "samples": 4,
+          "packet_count_histogram": {
+            "2": 3,
+            "3": 1
+          },
+          "longest_segment_histogram": {
+            "2": 3,
+            "3": 1
+          },
+          "longest_segment_group": {
+            "1": 0,
+            "2": 3,
+            "3-4": 1,
+            "5-6": 0,
+            "7+": 0
+          },
+          "segment_length_histogram": {
+            "2": 3,
+            "3": 1
+          },
+          "samples_with_two_step_context": 1,
+          "samples_with_actual_shuffle": 1,
+          "samples_without_candidate_edge": 0,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 5,
+          "possible_adjacent_edges": 5,
+          "valid_adjacent_edge_coverage": 1.0
+        },
+        "shared": {
+          "samples": 9,
+          "packet_count_histogram": {
+            "1": 2,
+            "2": 4,
+            "7": 1,
+            "10": 2
+          },
+          "longest_segment_histogram": {
+            "1": 2,
+            "2": 4,
+            "7": 1,
+            "10": 2
+          },
+          "longest_segment_group": {
+            "1": 2,
+            "2": 4,
+            "3-4": 0,
+            "5-6": 0,
+            "7+": 3
+          },
+          "segment_length_histogram": {
+            "1": 2,
+            "2": 4,
+            "7": 1,
+            "10": 2
+          },
+          "samples_with_two_step_context": 3,
+          "samples_with_actual_shuffle": 3,
+          "samples_without_candidate_edge": 2,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 28,
+          "possible_adjacent_edges": 28,
+          "valid_adjacent_edge_coverage": 1.0
+        }
+      }
+    },
+    "Recon→WebBased": {
+      "validation_counts": {
+        "Frozen Single": 32,
+        "Ordered": 25,
+        "T0": 23,
+        "P1": 23
+      },
+      "ordered_error_repairs": 5,
+      "ordered_error_shared": 20,
+      "all_four_predict_same_direction": 19,
+      "packet_profiles": {
+        "ordered_errors": {
+          "samples": 25,
+          "packet_count_histogram": {
+            "2": 9,
+            "4": 1,
+            "6": 1,
+            "7": 1,
+            "10": 12,
+            "18": 1
+          },
+          "longest_segment_histogram": {
+            "2": 9,
+            "4": 1,
+            "6": 1,
+            "7": 1,
+            "10": 12,
+            "18": 1
+          },
+          "longest_segment_group": {
+            "1": 0,
+            "2": 9,
+            "3-4": 1,
+            "5-6": 1,
+            "7+": 14
+          },
+          "segment_length_histogram": {
+            "2": 9,
+            "4": 1,
+            "6": 1,
+            "7": 1,
+            "10": 12,
+            "18": 1
+          },
+          "samples_with_two_step_context": 16,
+          "samples_with_actual_shuffle": 16,
+          "samples_without_candidate_edge": 0,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 148,
+          "possible_adjacent_edges": 148,
+          "valid_adjacent_edge_coverage": 1.0
+        },
+        "repaired": {
+          "samples": 5,
+          "packet_count_histogram": {
+            "2": 3,
+            "10": 2
+          },
+          "longest_segment_histogram": {
+            "2": 3,
+            "10": 2
+          },
+          "longest_segment_group": {
+            "1": 0,
+            "2": 3,
+            "3-4": 0,
+            "5-6": 0,
+            "7+": 2
+          },
+          "segment_length_histogram": {
+            "2": 3,
+            "10": 2
+          },
+          "samples_with_two_step_context": 2,
+          "samples_with_actual_shuffle": 2,
+          "samples_without_candidate_edge": 0,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 21,
+          "possible_adjacent_edges": 21,
+          "valid_adjacent_edge_coverage": 1.0
+        },
+        "shared": {
+          "samples": 20,
+          "packet_count_histogram": {
+            "2": 6,
+            "4": 1,
+            "6": 1,
+            "7": 1,
+            "10": 10,
+            "18": 1
+          },
+          "longest_segment_histogram": {
+            "2": 6,
+            "4": 1,
+            "6": 1,
+            "7": 1,
+            "10": 10,
+            "18": 1
+          },
+          "longest_segment_group": {
+            "1": 0,
+            "2": 6,
+            "3-4": 1,
+            "5-6": 1,
+            "7+": 12
+          },
+          "segment_length_histogram": {
+            "2": 6,
+            "4": 1,
+            "6": 1,
+            "7": 1,
+            "10": 10,
+            "18": 1
+          },
+          "samples_with_two_step_context": 14,
+          "samples_with_actual_shuffle": 14,
+          "samples_without_candidate_edge": 0,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 127,
+          "possible_adjacent_edges": 127,
+          "valid_adjacent_edge_coverage": 1.0
+        }
+      }
+    },
+    "Benign→Spoofing": {
+      "validation_counts": {
+        "Frozen Single": 38,
+        "Ordered": 41,
+        "T0": 41,
+        "P1": 41
+      },
+      "ordered_error_repairs": 7,
+      "ordered_error_shared": 34,
+      "all_four_predict_same_direction": 32,
+      "packet_profiles": {
+        "ordered_errors": {
+          "samples": 41,
+          "packet_count_histogram": {
+            "1": 3,
+            "2": 11,
+            "3": 3,
+            "4": 4,
+            "5": 3,
+            "7": 3,
+            "10": 1,
+            "15": 1,
+            "20": 12
+          },
+          "longest_segment_histogram": {
+            "1": 3,
+            "2": 11,
+            "3": 3,
+            "4": 4,
+            "5": 3,
+            "7": 3,
+            "10": 1,
+            "15": 1,
+            "20": 12
+          },
+          "longest_segment_group": {
+            "1": 3,
+            "2": 11,
+            "3-4": 7,
+            "5-6": 3,
+            "7+": 17
+          },
+          "segment_length_histogram": {
+            "1": 3,
+            "2": 11,
+            "3": 3,
+            "4": 4,
+            "5": 3,
+            "7": 3,
+            "10": 1,
+            "15": 1,
+            "20": 12
+          },
+          "samples_with_two_step_context": 27,
+          "samples_with_actual_shuffle": 27,
+          "samples_without_candidate_edge": 3,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 310,
+          "possible_adjacent_edges": 310,
+          "valid_adjacent_edge_coverage": 1.0
+        },
+        "repaired": {
+          "samples": 7,
+          "packet_count_histogram": {
+            "2": 2,
+            "3": 1,
+            "5": 2,
+            "20": 2
+          },
+          "longest_segment_histogram": {
+            "2": 2,
+            "3": 1,
+            "5": 2,
+            "20": 2
+          },
+          "longest_segment_group": {
+            "1": 0,
+            "2": 2,
+            "3-4": 1,
+            "5-6": 2,
+            "7+": 2
+          },
+          "segment_length_histogram": {
+            "2": 2,
+            "3": 1,
+            "5": 2,
+            "20": 2
+          },
+          "samples_with_two_step_context": 5,
+          "samples_with_actual_shuffle": 5,
+          "samples_without_candidate_edge": 0,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 50,
+          "possible_adjacent_edges": 50,
+          "valid_adjacent_edge_coverage": 1.0
+        },
+        "shared": {
+          "samples": 34,
+          "packet_count_histogram": {
+            "1": 3,
+            "2": 9,
+            "3": 2,
+            "4": 4,
+            "5": 1,
+            "7": 3,
+            "10": 1,
+            "15": 1,
+            "20": 10
+          },
+          "longest_segment_histogram": {
+            "1": 3,
+            "2": 9,
+            "3": 2,
+            "4": 4,
+            "5": 1,
+            "7": 3,
+            "10": 1,
+            "15": 1,
+            "20": 10
+          },
+          "longest_segment_group": {
+            "1": 3,
+            "2": 9,
+            "3-4": 6,
+            "5-6": 1,
+            "7+": 15
+          },
+          "segment_length_histogram": {
+            "1": 3,
+            "2": 9,
+            "3": 2,
+            "4": 4,
+            "5": 1,
+            "7": 3,
+            "10": 1,
+            "15": 1,
+            "20": 10
+          },
+          "samples_with_two_step_context": 22,
+          "samples_with_actual_shuffle": 22,
+          "samples_without_candidate_edge": 3,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 260,
+          "possible_adjacent_edges": 260,
+          "valid_adjacent_edge_coverage": 1.0
+        }
+      }
+    },
+    "Spoofing→Benign": {
+      "validation_counts": {
+        "Frozen Single": 46,
+        "Ordered": 43,
+        "T0": 40,
+        "P1": 41
+      },
+      "ordered_error_repairs": 5,
+      "ordered_error_shared": 38,
+      "all_four_predict_same_direction": 37,
+      "packet_profiles": {
+        "ordered_errors": {
+          "samples": 43,
+          "packet_count_histogram": {
+            "1": 3,
+            "2": 16,
+            "3": 5,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "7": 2,
+            "8": 2,
+            "16": 3,
+            "20": 6
+          },
+          "longest_segment_histogram": {
+            "1": 3,
+            "2": 16,
+            "3": 5,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "7": 2,
+            "8": 2,
+            "16": 3,
+            "20": 6
+          },
+          "longest_segment_group": {
+            "1": 3,
+            "2": 16,
+            "3-4": 9,
+            "5-6": 2,
+            "7+": 13
+          },
+          "segment_length_histogram": {
+            "1": 3,
+            "2": 16,
+            "3": 5,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "7": 2,
+            "8": 2,
+            "16": 3,
+            "20": 6
+          },
+          "samples_with_two_step_context": 24,
+          "samples_with_actual_shuffle": 24,
+          "samples_without_candidate_edge": 3,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 232,
+          "possible_adjacent_edges": 232,
+          "valid_adjacent_edge_coverage": 1.0
+        },
+        "repaired": {
+          "samples": 5,
+          "packet_count_histogram": {
+            "2": 3,
+            "8": 1,
+            "20": 1
+          },
+          "longest_segment_histogram": {
+            "2": 3,
+            "8": 1,
+            "20": 1
+          },
+          "longest_segment_group": {
+            "1": 0,
+            "2": 3,
+            "3-4": 0,
+            "5-6": 0,
+            "7+": 2
+          },
+          "segment_length_histogram": {
+            "2": 3,
+            "8": 1,
+            "20": 1
+          },
+          "samples_with_two_step_context": 2,
+          "samples_with_actual_shuffle": 2,
+          "samples_without_candidate_edge": 0,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 29,
+          "possible_adjacent_edges": 29,
+          "valid_adjacent_edge_coverage": 1.0
+        },
+        "shared": {
+          "samples": 38,
+          "packet_count_histogram": {
+            "1": 3,
+            "2": 13,
+            "3": 5,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "7": 2,
+            "8": 1,
+            "16": 3,
+            "20": 5
+          },
+          "longest_segment_histogram": {
+            "1": 3,
+            "2": 13,
+            "3": 5,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "7": 2,
+            "8": 1,
+            "16": 3,
+            "20": 5
+          },
+          "longest_segment_group": {
+            "1": 3,
+            "2": 13,
+            "3-4": 9,
+            "5-6": 2,
+            "7+": 11
+          },
+          "segment_length_histogram": {
+            "1": 3,
+            "2": 13,
+            "3": 5,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "7": 2,
+            "8": 1,
+            "16": 3,
+            "20": 5
+          },
+          "samples_with_two_step_context": 22,
+          "samples_with_actual_shuffle": 22,
+          "samples_without_candidate_edge": 3,
+          "samples_with_incomplete_edge_coverage": 0,
+          "valid_adjacent_edges": 203,
+          "possible_adjacent_edges": 203,
+          "valid_adjacent_edge_coverage": 1.0
+        }
+      }
+    }
+  },
+  "by_true_class": {
+    "Benign": {
+      "validation_samples": 2389,
+      "validation_actual_shuffle": 1300,
+      "ordered_errors": {
+        "samples": 65,
+        "packet_count_histogram": {
+          "1": 4,
+          "2": 15,
+          "3": 7,
+          "4": 6,
+          "5": 4,
+          "7": 3,
+          "9": 1,
+          "10": 1,
+          "15": 1,
+          "16": 1,
+          "19": 1,
+          "20": 21
+        },
+        "longest_segment_histogram": {
+          "1": 4,
+          "2": 15,
+          "3": 7,
+          "4": 6,
+          "5": 4,
+          "7": 3,
+          "9": 1,
+          "10": 1,
+          "15": 1,
+          "16": 1,
+          "19": 1,
+          "20": 21
+        },
+        "longest_segment_group": {
+          "1": 4,
+          "2": 15,
+          "3-4": 13,
+          "5-6": 4,
+          "7+": 29
+        },
+        "segment_length_histogram": {
+          "1": 4,
+          "2": 15,
+          "3": 7,
+          "4": 6,
+          "5": 4,
+          "7": 3,
+          "9": 1,
+          "10": 1,
+          "15": 1,
+          "16": 1,
+          "19": 1,
+          "20": 21
+        },
+        "samples_with_two_step_context": 46,
+        "samples_with_actual_shuffle": 46,
+        "samples_without_candidate_edge": 4,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 544,
+        "possible_adjacent_edges": 544,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "shared_errors": {
+        "samples": 54,
+        "packet_count_histogram": {
+          "1": 4,
+          "2": 13,
+          "3": 5,
+          "4": 6,
+          "5": 2,
+          "7": 3,
+          "9": 1,
+          "10": 1,
+          "15": 1,
+          "16": 1,
+          "19": 1,
+          "20": 16
+        },
+        "longest_segment_histogram": {
+          "1": 4,
+          "2": 13,
+          "3": 5,
+          "4": 6,
+          "5": 2,
+          "7": 3,
+          "9": 1,
+          "10": 1,
+          "15": 1,
+          "16": 1,
+          "19": 1,
+          "20": 16
+        },
+        "longest_segment_group": {
+          "1": 4,
+          "2": 13,
+          "3-4": 11,
+          "5-6": 2,
+          "7+": 24
+        },
+        "segment_length_histogram": {
+          "1": 4,
+          "2": 13,
+          "3": 5,
+          "4": 6,
+          "5": 2,
+          "7": 3,
+          "9": 1,
+          "10": 1,
+          "15": 1,
+          "16": 1,
+          "19": 1,
+          "20": 16
+        },
+        "samples_with_two_step_context": 37,
+        "samples_with_actual_shuffle": 37,
+        "samples_without_candidate_edge": 4,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 435,
+        "possible_adjacent_edges": 435,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "recoverable_errors": {
+        "samples": 11,
+        "packet_count_histogram": {
+          "2": 2,
+          "3": 2,
+          "5": 2,
+          "20": 5
+        },
+        "longest_segment_histogram": {
+          "2": 2,
+          "3": 2,
+          "5": 2,
+          "20": 5
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 2,
+          "3-4": 2,
+          "5-6": 2,
+          "7+": 5
+        },
+        "segment_length_histogram": {
+          "2": 2,
+          "3": 2,
+          "5": 2,
+          "20": 5
+        },
+        "samples_with_two_step_context": 9,
+        "samples_with_actual_shuffle": 9,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 109,
+        "possible_adjacent_edges": 109,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "any_regression": {
+        "samples": 9,
+        "packet_count_histogram": {
+          "3": 3,
+          "4": 3,
+          "6": 1,
+          "9": 1,
+          "11": 1
+        },
+        "longest_segment_histogram": {
+          "3": 3,
+          "4": 3,
+          "6": 1,
+          "9": 1,
+          "11": 1
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 6,
+          "5-6": 1,
+          "7+": 2
+        },
+        "segment_length_histogram": {
+          "3": 3,
+          "4": 3,
+          "6": 1,
+          "9": 1,
+          "11": 1
+        },
+        "samples_with_two_step_context": 9,
+        "samples_with_actual_shuffle": 9,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 38,
+        "possible_adjacent_edges": 38,
+        "valid_adjacent_edge_coverage": 1.0
+      }
+    },
+    "WebBased": {
+      "validation_samples": 544,
+      "validation_actual_shuffle": 404,
+      "ordered_errors": {
+        "samples": 26,
+        "packet_count_histogram": {
+          "1": 2,
+          "2": 7,
+          "3": 2,
+          "4": 2,
+          "6": 2,
+          "7": 2,
+          "10": 2,
+          "19": 1,
+          "20": 6
+        },
+        "longest_segment_histogram": {
+          "1": 2,
+          "2": 7,
+          "3": 2,
+          "4": 2,
+          "6": 2,
+          "7": 2,
+          "10": 2,
+          "19": 1,
+          "20": 6
+        },
+        "longest_segment_group": {
+          "1": 2,
+          "2": 7,
+          "3-4": 4,
+          "5-6": 2,
+          "7+": 11
+        },
+        "segment_length_histogram": {
+          "1": 2,
+          "2": 7,
+          "3": 2,
+          "4": 2,
+          "6": 2,
+          "7": 2,
+          "10": 2,
+          "19": 1,
+          "20": 6
+        },
+        "samples_with_two_step_context": 17,
+        "samples_with_actual_shuffle": 17,
+        "samples_without_candidate_edge": 2,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 189,
+        "possible_adjacent_edges": 189,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "shared_errors": {
+        "samples": 17,
+        "packet_count_histogram": {
+          "1": 2,
+          "2": 4,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 1,
+          "10": 2,
+          "19": 1,
+          "20": 4
+        },
+        "longest_segment_histogram": {
+          "1": 2,
+          "2": 4,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 1,
+          "10": 2,
+          "19": 1,
+          "20": 4
+        },
+        "longest_segment_group": {
+          "1": 2,
+          "2": 4,
+          "3-4": 2,
+          "5-6": 1,
+          "7+": 8
+        },
+        "segment_length_histogram": {
+          "1": 2,
+          "2": 4,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 1,
+          "10": 2,
+          "19": 1,
+          "20": 4
+        },
+        "samples_with_two_step_context": 11,
+        "samples_with_actual_shuffle": 11,
+        "samples_without_candidate_edge": 2,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 132,
+        "possible_adjacent_edges": 132,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "recoverable_errors": {
+        "samples": 9,
+        "packet_count_histogram": {
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 1,
+          "20": 2
+        },
+        "longest_segment_histogram": {
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 1,
+          "20": 2
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 3,
+          "3-4": 2,
+          "5-6": 1,
+          "7+": 3
+        },
+        "segment_length_histogram": {
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 1,
+          "20": 2
+        },
+        "samples_with_two_step_context": 6,
+        "samples_with_actual_shuffle": 6,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 57,
+        "possible_adjacent_edges": 57,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "any_regression": {
+        "samples": 9,
+        "packet_count_histogram": {
+          "2": 2,
+          "3": 1,
+          "6": 1,
+          "9": 1,
+          "10": 1,
+          "20": 3
+        },
+        "longest_segment_histogram": {
+          "2": 2,
+          "3": 1,
+          "6": 1,
+          "9": 1,
+          "10": 1,
+          "20": 3
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 2,
+          "3-4": 1,
+          "5-6": 1,
+          "7+": 5
+        },
+        "segment_length_histogram": {
+          "2": 2,
+          "3": 1,
+          "6": 1,
+          "9": 1,
+          "10": 1,
+          "20": 3
+        },
+        "samples_with_two_step_context": 7,
+        "samples_with_actual_shuffle": 7,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 83,
+        "possible_adjacent_edges": 83,
+        "valid_adjacent_edge_coverage": 1.0
+      }
+    },
+    "Spoofing": {
+      "validation_samples": 1739,
+      "validation_actual_shuffle": 798,
+      "ordered_errors": {
+        "samples": 56,
+        "packet_count_histogram": {
+          "1": 3,
+          "2": 18,
+          "3": 5,
+          "4": 6,
+          "5": 1,
+          "6": 2,
+          "7": 5,
+          "8": 2,
+          "10": 1,
+          "16": 3,
+          "18": 1,
+          "20": 9
+        },
+        "longest_segment_histogram": {
+          "1": 3,
+          "2": 18,
+          "3": 5,
+          "4": 6,
+          "5": 1,
+          "6": 2,
+          "7": 5,
+          "8": 2,
+          "10": 1,
+          "16": 3,
+          "18": 1,
+          "20": 9
+        },
+        "longest_segment_group": {
+          "1": 3,
+          "2": 18,
+          "3-4": 11,
+          "5-6": 3,
+          "7+": 21
+        },
+        "segment_length_histogram": {
+          "1": 3,
+          "2": 18,
+          "3": 5,
+          "4": 6,
+          "5": 1,
+          "6": 2,
+          "7": 5,
+          "8": 2,
+          "10": 1,
+          "16": 3,
+          "18": 1,
+          "20": 9
+        },
+        "samples_with_two_step_context": 35,
+        "samples_with_actual_shuffle": 35,
+        "samples_without_candidate_edge": 3,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 346,
+        "possible_adjacent_edges": 346,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "shared_errors": {
+        "samples": 49,
+        "packet_count_histogram": {
+          "1": 3,
+          "2": 15,
+          "3": 5,
+          "4": 5,
+          "5": 1,
+          "6": 2,
+          "7": 5,
+          "8": 1,
+          "10": 1,
+          "16": 3,
+          "18": 1,
+          "20": 7
+        },
+        "longest_segment_histogram": {
+          "1": 3,
+          "2": 15,
+          "3": 5,
+          "4": 5,
+          "5": 1,
+          "6": 2,
+          "7": 5,
+          "8": 1,
+          "10": 1,
+          "16": 3,
+          "18": 1,
+          "20": 7
+        },
+        "longest_segment_group": {
+          "1": 3,
+          "2": 15,
+          "3-4": 10,
+          "5-6": 3,
+          "7+": 18
+        },
+        "segment_length_histogram": {
+          "1": 3,
+          "2": 15,
+          "3": 5,
+          "4": 5,
+          "5": 1,
+          "6": 2,
+          "7": 5,
+          "8": 1,
+          "10": 1,
+          "16": 3,
+          "18": 1,
+          "20": 7
+        },
+        "samples_with_two_step_context": 31,
+        "samples_with_actual_shuffle": 31,
+        "samples_without_candidate_edge": 3,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 295,
+        "possible_adjacent_edges": 295,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "recoverable_errors": {
+        "samples": 7,
+        "packet_count_histogram": {
+          "2": 3,
+          "4": 1,
+          "8": 1,
+          "20": 2
+        },
+        "longest_segment_histogram": {
+          "2": 3,
+          "4": 1,
+          "8": 1,
+          "20": 2
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 3,
+          "3-4": 1,
+          "5-6": 0,
+          "7+": 3
+        },
+        "segment_length_histogram": {
+          "2": 3,
+          "4": 1,
+          "8": 1,
+          "20": 2
+        },
+        "samples_with_two_step_context": 4,
+        "samples_with_actual_shuffle": 4,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 51,
+        "possible_adjacent_edges": 51,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "any_regression": {
+        "samples": 7,
+        "packet_count_histogram": {
+          "1": 1,
+          "2": 4,
+          "3": 1,
+          "18": 1
+        },
+        "longest_segment_histogram": {
+          "1": 1,
+          "2": 4,
+          "3": 1,
+          "18": 1
+        },
+        "longest_segment_group": {
+          "1": 1,
+          "2": 4,
+          "3-4": 1,
+          "5-6": 0,
+          "7+": 1
+        },
+        "segment_length_histogram": {
+          "1": 1,
+          "2": 4,
+          "3": 1,
+          "18": 1
+        },
+        "samples_with_two_step_context": 2,
+        "samples_with_actual_shuffle": 2,
+        "samples_without_candidate_edge": 1,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 23,
+        "possible_adjacent_edges": 23,
+        "valid_adjacent_edge_coverage": 1.0
+      }
+    },
+    "Recon": {
+      "validation_samples": 2278,
+      "validation_actual_shuffle": 332,
+      "ordered_errors": {
+        "samples": 47,
+        "packet_count_histogram": {
+          "1": 3,
+          "2": 13,
+          "3": 2,
+          "4": 4,
+          "6": 3,
+          "7": 5,
+          "8": 1,
+          "9": 1,
+          "10": 12,
+          "16": 1,
+          "18": 1,
+          "19": 1
+        },
+        "longest_segment_histogram": {
+          "1": 3,
+          "2": 13,
+          "3": 2,
+          "4": 4,
+          "6": 3,
+          "7": 5,
+          "8": 1,
+          "9": 1,
+          "10": 12,
+          "16": 1,
+          "18": 1,
+          "19": 1
+        },
+        "longest_segment_group": {
+          "1": 3,
+          "2": 13,
+          "3-4": 6,
+          "5-6": 3,
+          "7+": 22
+        },
+        "segment_length_histogram": {
+          "1": 3,
+          "2": 13,
+          "3": 2,
+          "4": 4,
+          "6": 3,
+          "7": 5,
+          "8": 1,
+          "9": 1,
+          "10": 12,
+          "16": 1,
+          "18": 1,
+          "19": 1
+        },
+        "samples_with_two_step_context": 31,
+        "samples_with_actual_shuffle": 31,
+        "samples_without_candidate_edge": 3,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 247,
+        "possible_adjacent_edges": 247,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "shared_errors": {
+        "samples": 37,
+        "packet_count_histogram": {
+          "1": 3,
+          "2": 10,
+          "3": 1,
+          "4": 3,
+          "6": 3,
+          "7": 4,
+          "9": 1,
+          "10": 10,
+          "16": 1,
+          "18": 1
+        },
+        "longest_segment_histogram": {
+          "1": 3,
+          "2": 10,
+          "3": 1,
+          "4": 3,
+          "6": 3,
+          "7": 4,
+          "9": 1,
+          "10": 10,
+          "16": 1,
+          "18": 1
+        },
+        "longest_segment_group": {
+          "1": 3,
+          "2": 10,
+          "3-4": 4,
+          "5-6": 3,
+          "7+": 17
+        },
+        "segment_length_histogram": {
+          "1": 3,
+          "2": 10,
+          "3": 1,
+          "4": 3,
+          "6": 3,
+          "7": 4,
+          "9": 1,
+          "10": 10,
+          "16": 1,
+          "18": 1
+        },
+        "samples_with_two_step_context": 24,
+        "samples_with_actual_shuffle": 24,
+        "samples_without_candidate_edge": 3,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 190,
+        "possible_adjacent_edges": 190,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "recoverable_errors": {
+        "samples": 10,
+        "packet_count_histogram": {
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "7": 1,
+          "8": 1,
+          "10": 2,
+          "19": 1
+        },
+        "longest_segment_histogram": {
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "7": 1,
+          "8": 1,
+          "10": 2,
+          "19": 1
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 3,
+          "3-4": 2,
+          "5-6": 0,
+          "7+": 5
+        },
+        "segment_length_histogram": {
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "7": 1,
+          "8": 1,
+          "10": 2,
+          "19": 1
+        },
+        "samples_with_two_step_context": 7,
+        "samples_with_actual_shuffle": 7,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 57,
+        "possible_adjacent_edges": 57,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "any_regression": {
+        "samples": 15,
+        "packet_count_histogram": {
+          "2": 3,
+          "3": 2,
+          "4": 1,
+          "7": 1,
+          "10": 7,
+          "12": 1
+        },
+        "longest_segment_histogram": {
+          "2": 3,
+          "3": 2,
+          "4": 1,
+          "7": 1,
+          "10": 7,
+          "12": 1
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 3,
+          "3-4": 3,
+          "5-6": 0,
+          "7+": 9
+        },
+        "segment_length_histogram": {
+          "2": 3,
+          "3": 2,
+          "4": 1,
+          "7": 1,
+          "10": 7,
+          "12": 1
+        },
+        "samples_with_two_step_context": 12,
+        "samples_with_actual_shuffle": 12,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 90,
+        "possible_adjacent_edges": 90,
+        "valid_adjacent_edge_coverage": 1.0
+      }
+    },
+    "Mirai": {
+      "validation_samples": 2400,
+      "validation_actual_shuffle": 2399,
+      "ordered_errors": {
+        "samples": 0,
+        "packet_count_histogram": {},
+        "longest_segment_histogram": {},
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 0
+        },
+        "segment_length_histogram": {},
+        "samples_with_two_step_context": 0,
+        "samples_with_actual_shuffle": 0,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 0,
+        "possible_adjacent_edges": 0,
+        "valid_adjacent_edge_coverage": null
+      },
+      "shared_errors": {
+        "samples": 0,
+        "packet_count_histogram": {},
+        "longest_segment_histogram": {},
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 0
+        },
+        "segment_length_histogram": {},
+        "samples_with_two_step_context": 0,
+        "samples_with_actual_shuffle": 0,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 0,
+        "possible_adjacent_edges": 0,
+        "valid_adjacent_edge_coverage": null
+      },
+      "recoverable_errors": {
+        "samples": 0,
+        "packet_count_histogram": {},
+        "longest_segment_histogram": {},
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 0
+        },
+        "segment_length_histogram": {},
+        "samples_with_two_step_context": 0,
+        "samples_with_actual_shuffle": 0,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 0,
+        "possible_adjacent_edges": 0,
+        "valid_adjacent_edge_coverage": null
+      },
+      "any_regression": {
+        "samples": 0,
+        "packet_count_histogram": {},
+        "longest_segment_histogram": {},
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 0
+        },
+        "segment_length_histogram": {},
+        "samples_with_two_step_context": 0,
+        "samples_with_actual_shuffle": 0,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 0,
+        "possible_adjacent_edges": 0,
+        "valid_adjacent_edge_coverage": null
+      }
+    },
+    "Dos": {
+      "validation_samples": 1475,
+      "validation_actual_shuffle": 493,
+      "ordered_errors": {
+        "samples": 7,
+        "packet_count_histogram": {
+          "2": 5,
+          "10": 2
+        },
+        "longest_segment_histogram": {
+          "2": 5,
+          "10": 2
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 5,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 2
+        },
+        "segment_length_histogram": {
+          "2": 5,
+          "10": 2
+        },
+        "samples_with_two_step_context": 2,
+        "samples_with_actual_shuffle": 2,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 23,
+        "possible_adjacent_edges": 23,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "shared_errors": {
+        "samples": 7,
+        "packet_count_histogram": {
+          "2": 5,
+          "10": 2
+        },
+        "longest_segment_histogram": {
+          "2": 5,
+          "10": 2
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 5,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 2
+        },
+        "segment_length_histogram": {
+          "2": 5,
+          "10": 2
+        },
+        "samples_with_two_step_context": 2,
+        "samples_with_actual_shuffle": 2,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 23,
+        "possible_adjacent_edges": 23,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "recoverable_errors": {
+        "samples": 0,
+        "packet_count_histogram": {},
+        "longest_segment_histogram": {},
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 0
+        },
+        "segment_length_histogram": {},
+        "samples_with_two_step_context": 0,
+        "samples_with_actual_shuffle": 0,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 0,
+        "possible_adjacent_edges": 0,
+        "valid_adjacent_edge_coverage": null
+      },
+      "any_regression": {
+        "samples": 2,
+        "packet_count_histogram": {
+          "2": 1,
+          "3": 1
+        },
+        "longest_segment_histogram": {
+          "2": 1,
+          "3": 1
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 1,
+          "3-4": 1,
+          "5-6": 0,
+          "7+": 0
+        },
+        "segment_length_histogram": {
+          "2": 1,
+          "3": 1
+        },
+        "samples_with_two_step_context": 1,
+        "samples_with_actual_shuffle": 1,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 3,
+        "possible_adjacent_edges": 3,
+        "valid_adjacent_edge_coverage": 1.0
+      }
+    },
+    "DDos": {
+      "validation_samples": 2388,
+      "validation_actual_shuffle": 2384,
+      "ordered_errors": {
+        "samples": 5,
+        "packet_count_histogram": {
+          "2": 3,
+          "10": 2
+        },
+        "longest_segment_histogram": {
+          "2": 3,
+          "10": 2
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 3,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 2
+        },
+        "segment_length_histogram": {
+          "2": 3,
+          "10": 2
+        },
+        "samples_with_two_step_context": 2,
+        "samples_with_actual_shuffle": 2,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 21,
+        "possible_adjacent_edges": 21,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "shared_errors": {
+        "samples": 5,
+        "packet_count_histogram": {
+          "2": 3,
+          "10": 2
+        },
+        "longest_segment_histogram": {
+          "2": 3,
+          "10": 2
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 3,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 2
+        },
+        "segment_length_histogram": {
+          "2": 3,
+          "10": 2
+        },
+        "samples_with_two_step_context": 2,
+        "samples_with_actual_shuffle": 2,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 21,
+        "possible_adjacent_edges": 21,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "recoverable_errors": {
+        "samples": 0,
+        "packet_count_histogram": {},
+        "longest_segment_histogram": {},
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 0
+        },
+        "segment_length_histogram": {},
+        "samples_with_two_step_context": 0,
+        "samples_with_actual_shuffle": 0,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 0,
+        "possible_adjacent_edges": 0,
+        "valid_adjacent_edge_coverage": null
+      },
+      "any_regression": {
+        "samples": 1,
+        "packet_count_histogram": {
+          "20": 1
+        },
+        "longest_segment_histogram": {
+          "20": 1
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 1
+        },
+        "segment_length_histogram": {
+          "20": 1
+        },
+        "samples_with_two_step_context": 1,
+        "samples_with_actual_shuffle": 1,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 19,
+        "possible_adjacent_edges": 19,
+        "valid_adjacent_edge_coverage": 1.0
+      }
+    },
+    "BruteForce": {
+      "validation_samples": 233,
+      "validation_actual_shuffle": 227,
+      "ordered_errors": {
+        "samples": 4,
+        "packet_count_histogram": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "6": 1
+        },
+        "longest_segment_histogram": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "6": 1
+        },
+        "longest_segment_group": {
+          "1": 1,
+          "2": 1,
+          "3-4": 1,
+          "5-6": 1,
+          "7+": 0
+        },
+        "segment_length_histogram": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "6": 1
+        },
+        "samples_with_two_step_context": 2,
+        "samples_with_actual_shuffle": 2,
+        "samples_without_candidate_edge": 1,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 8,
+        "possible_adjacent_edges": 8,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "shared_errors": {
+        "samples": 4,
+        "packet_count_histogram": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "6": 1
+        },
+        "longest_segment_histogram": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "6": 1
+        },
+        "longest_segment_group": {
+          "1": 1,
+          "2": 1,
+          "3-4": 1,
+          "5-6": 1,
+          "7+": 0
+        },
+        "segment_length_histogram": {
+          "1": 1,
+          "2": 1,
+          "3": 1,
+          "6": 1
+        },
+        "samples_with_two_step_context": 2,
+        "samples_with_actual_shuffle": 2,
+        "samples_without_candidate_edge": 1,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 8,
+        "possible_adjacent_edges": 8,
+        "valid_adjacent_edge_coverage": 1.0
+      },
+      "recoverable_errors": {
+        "samples": 0,
+        "packet_count_histogram": {},
+        "longest_segment_histogram": {},
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 0,
+          "7+": 0
+        },
+        "segment_length_histogram": {},
+        "samples_with_two_step_context": 0,
+        "samples_with_actual_shuffle": 0,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 0,
+        "possible_adjacent_edges": 0,
+        "valid_adjacent_edge_coverage": null
+      },
+      "any_regression": {
+        "samples": 1,
+        "packet_count_histogram": {
+          "5": 1
+        },
+        "longest_segment_histogram": {
+          "5": 1
+        },
+        "longest_segment_group": {
+          "1": 0,
+          "2": 0,
+          "3-4": 0,
+          "5-6": 1,
+          "7+": 0
+        },
+        "segment_length_histogram": {
+          "5": 1
+        },
+        "samples_with_two_step_context": 1,
+        "samples_with_actual_shuffle": 1,
+        "samples_without_candidate_edge": 0,
+        "samples_with_incomplete_edge_coverage": 0,
+        "valid_adjacent_edges": 4,
+        "possible_adjacent_edges": 4,
+        "valid_adjacent_edge_coverage": 1.0
+      }
+    }
+  },
+  "by_longest_segment_group": {
+    "1": {
+      "samples": 1898,
+      "ordered_errors": 13,
+      "repairable": 0,
+      "repair": {
+        "Frozen Single": 0,
+        "T0": 0,
+        "P1": 0
+      },
+      "regression": {
+        "Frozen Single": 1,
+        "T0": 0,
+        "P1": 0
+      }
+    },
+    "2": {
+      "samples": 3211,
+      "ordered_errors": 62,
+      "repairable": 11,
+      "repair": {
+        "Frozen Single": 5,
+        "T0": 4,
+        "P1": 4
+      },
+      "regression": {
+        "Frozen Single": 9,
+        "T0": 1,
+        "P1": 0
+      }
+    },
+    "3-4": {
+      "samples": 1031,
+      "ordered_errors": 35,
+      "repairable": 7,
+      "repair": {
+        "Frozen Single": 7,
+        "T0": 0,
+        "P1": 0
+      },
+      "regression": {
+        "Frozen Single": 11,
+        "T0": 0,
+        "P1": 1
+      }
+    },
+    "5-6": {
+      "samples": 180,
+      "ordered_errors": 13,
+      "repairable": 3,
+      "repair": {
+        "Frozen Single": 2,
+        "T0": 1,
+        "P1": 0
+      },
+      "regression": {
+        "Frozen Single": 1,
+        "T0": 2,
+        "P1": 0
+      }
+    },
+    "7+": {
+      "samples": 7126,
+      "ordered_errors": 87,
+      "repairable": 16,
+      "repair": {
+        "Frozen Single": 14,
+        "T0": 1,
+        "P1": 3
+      },
+      "regression": {
+        "Frozen Single": 16,
+        "T0": 1,
+        "P1": 2
+      }
+    }
+  },
+  "packet_profiles": {
+    "validation": {
+      "samples": 13446,
+      "packet_count_histogram": {
+        "1": 1898,
+        "2": 3211,
+        "3": 786,
+        "4": 245,
+        "5": 94,
+        "6": 86,
+        "7": 104,
+        "8": 43,
+        "9": 33,
+        "10": 452,
+        "11": 39,
+        "12": 32,
+        "13": 13,
+        "14": 5,
+        "15": 13,
+        "16": 16,
+        "17": 10,
+        "18": 17,
+        "19": 7,
+        "20": 6342
+      },
+      "longest_segment_histogram": {
+        "1": 1898,
+        "2": 3211,
+        "3": 786,
+        "4": 245,
+        "5": 94,
+        "6": 86,
+        "7": 104,
+        "8": 43,
+        "9": 33,
+        "10": 452,
+        "11": 39,
+        "12": 32,
+        "13": 13,
+        "14": 5,
+        "15": 13,
+        "16": 16,
+        "17": 10,
+        "18": 17,
+        "19": 7,
+        "20": 6342
+      },
+      "longest_segment_group": {
+        "1": 1898,
+        "2": 3211,
+        "3-4": 1031,
+        "5-6": 180,
+        "7+": 7126
+      },
+      "segment_length_histogram": {
+        "1": 1898,
+        "2": 3211,
+        "3": 786,
+        "4": 245,
+        "5": 94,
+        "6": 86,
+        "7": 104,
+        "8": 43,
+        "9": 33,
+        "10": 452,
+        "11": 39,
+        "12": 32,
+        "13": 13,
+        "14": 5,
+        "15": 13,
+        "16": 16,
+        "17": 10,
+        "18": 17,
+        "19": 7,
+        "20": 6342
+      },
+      "samples_with_two_step_context": 8337,
+      "samples_with_actual_shuffle": 8337,
+      "samples_without_candidate_edge": 1898,
+      "samples_with_incomplete_edge_coverage": 0,
+      "valid_adjacent_edges": 134039,
+      "possible_adjacent_edges": 134039,
+      "valid_adjacent_edge_coverage": 1.0
+    },
+    "ordered_errors": {
+      "samples": 210,
+      "packet_count_histogram": {
+        "1": 13,
+        "2": 62,
+        "3": 17,
+        "4": 18,
+        "5": 5,
+        "6": 8,
+        "7": 15,
+        "8": 3,
+        "9": 2,
+        "10": 20,
+        "15": 1,
+        "16": 5,
+        "18": 2,
+        "19": 3,
+        "20": 36
+      },
+      "longest_segment_histogram": {
+        "1": 13,
+        "2": 62,
+        "3": 17,
+        "4": 18,
+        "5": 5,
+        "6": 8,
+        "7": 15,
+        "8": 3,
+        "9": 2,
+        "10": 20,
+        "15": 1,
+        "16": 5,
+        "18": 2,
+        "19": 3,
+        "20": 36
+      },
+      "longest_segment_group": {
+        "1": 13,
+        "2": 62,
+        "3-4": 35,
+        "5-6": 13,
+        "7+": 87
+      },
+      "segment_length_histogram": {
+        "1": 13,
+        "2": 62,
+        "3": 17,
+        "4": 18,
+        "5": 5,
+        "6": 8,
+        "7": 15,
+        "8": 3,
+        "9": 2,
+        "10": 20,
+        "15": 1,
+        "16": 5,
+        "18": 2,
+        "19": 3,
+        "20": 36
+      },
+      "samples_with_two_step_context": 135,
+      "samples_with_actual_shuffle": 135,
+      "samples_without_candidate_edge": 13,
+      "samples_with_incomplete_edge_coverage": 0,
+      "valid_adjacent_edges": 1378,
+      "possible_adjacent_edges": 1378,
+      "valid_adjacent_edge_coverage": 1.0
+    },
+    "recoverable_errors": {
+      "samples": 37,
+      "packet_count_histogram": {
+        "2": 11,
+        "3": 4,
+        "4": 3,
+        "5": 2,
+        "6": 1,
+        "7": 2,
+        "8": 2,
+        "10": 2,
+        "19": 1,
+        "20": 9
+      },
+      "longest_segment_histogram": {
+        "2": 11,
+        "3": 4,
+        "4": 3,
+        "5": 2,
+        "6": 1,
+        "7": 2,
+        "8": 2,
+        "10": 2,
+        "19": 1,
+        "20": 9
+      },
+      "longest_segment_group": {
+        "1": 0,
+        "2": 11,
+        "3-4": 7,
+        "5-6": 3,
+        "7+": 16
+      },
+      "segment_length_histogram": {
+        "2": 11,
+        "3": 4,
+        "4": 3,
+        "5": 2,
+        "6": 1,
+        "7": 2,
+        "8": 2,
+        "10": 2,
+        "19": 1,
+        "20": 9
+      },
+      "samples_with_two_step_context": 26,
+      "samples_with_actual_shuffle": 26,
+      "samples_without_candidate_edge": 0,
+      "samples_with_incomplete_edge_coverage": 0,
+      "valid_adjacent_edges": 274,
+      "possible_adjacent_edges": 274,
+      "valid_adjacent_edge_coverage": 1.0
+    },
+    "shared_errors": {
+      "samples": 173,
+      "packet_count_histogram": {
+        "1": 13,
+        "2": 51,
+        "3": 13,
+        "4": 15,
+        "5": 3,
+        "6": 7,
+        "7": 13,
+        "8": 1,
+        "9": 2,
+        "10": 18,
+        "15": 1,
+        "16": 5,
+        "18": 2,
+        "19": 2,
+        "20": 27
+      },
+      "longest_segment_histogram": {
+        "1": 13,
+        "2": 51,
+        "3": 13,
+        "4": 15,
+        "5": 3,
+        "6": 7,
+        "7": 13,
+        "8": 1,
+        "9": 2,
+        "10": 18,
+        "15": 1,
+        "16": 5,
+        "18": 2,
+        "19": 2,
+        "20": 27
+      },
+      "longest_segment_group": {
+        "1": 13,
+        "2": 51,
+        "3-4": 28,
+        "5-6": 10,
+        "7+": 71
+      },
+      "segment_length_histogram": {
+        "1": 13,
+        "2": 51,
+        "3": 13,
+        "4": 15,
+        "5": 3,
+        "6": 7,
+        "7": 13,
+        "8": 1,
+        "9": 2,
+        "10": 18,
+        "15": 1,
+        "16": 5,
+        "18": 2,
+        "19": 2,
+        "20": 27
+      },
+      "samples_with_two_step_context": 109,
+      "samples_with_actual_shuffle": 109,
+      "samples_without_candidate_edge": 13,
+      "samples_with_incomplete_edge_coverage": 0,
+      "valid_adjacent_edges": 1104,
+      "possible_adjacent_edges": 1104,
+      "valid_adjacent_edge_coverage": 1.0
+    },
+    "any_regression": {
+      "samples": 44,
+      "packet_count_histogram": {
+        "1": 1,
+        "2": 10,
+        "3": 8,
+        "4": 4,
+        "5": 1,
+        "6": 2,
+        "7": 1,
+        "9": 2,
+        "10": 8,
+        "11": 1,
+        "12": 1,
+        "18": 1,
+        "20": 4
+      },
+      "longest_segment_histogram": {
+        "1": 1,
+        "2": 10,
+        "3": 8,
+        "4": 4,
+        "5": 1,
+        "6": 2,
+        "7": 1,
+        "9": 2,
+        "10": 8,
+        "11": 1,
+        "12": 1,
+        "18": 1,
+        "20": 4
+      },
+      "longest_segment_group": {
+        "1": 1,
+        "2": 10,
+        "3-4": 12,
+        "5-6": 3,
+        "7+": 18
+      },
+      "segment_length_histogram": {
+        "1": 1,
+        "2": 10,
+        "3": 8,
+        "4": 4,
+        "5": 1,
+        "6": 2,
+        "7": 1,
+        "9": 2,
+        "10": 8,
+        "11": 1,
+        "12": 1,
+        "18": 1,
+        "20": 4
+      },
+      "samples_with_two_step_context": 33,
+      "samples_with_actual_shuffle": 33,
+      "samples_without_candidate_edge": 1,
+      "samples_with_incomplete_edge_coverage": 0,
+      "valid_adjacent_edges": 260,
+      "possible_adjacent_edges": 260,
+      "valid_adjacent_edge_coverage": 1.0
+    }
+  },
+  "p1_actual_shuffle_pairs": {
+    "repairs": 3,
+    "regressions": 3
+  }
+}
