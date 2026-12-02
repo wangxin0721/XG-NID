@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "full_epoch0_prediction_replay": true,
+  "frozen_GNN_gradient_path": true,
+  "trainable_parameters": {
+    "P1": 4960,
+    "P2": 4960,
+    "P3": 4960
+  },
+  "common_initial_tensors": true,
+  "actual_shuffle_coverage": {
+    "nodes": 1170720,
+    "segments": 107621,
+    "valid_links": 1063099,
+    "true_two_step_contexts": 970669,
+    "context_nodes": 1063099,
+    "shuffled_nodes": 970669,
+    "unshufflable_context_nodes": 92430,
+    "singleton_segments": 15191,
+    "length2_unshufflable_segments": 26028,
+    "flows": 107621,
+    "flows_with_shuffling": 66402,
+    "segment_length_histogram": {
+      "1": 15191,
+      "2": 26028,
+      "3": 6445,
+      "4": 1925,
+      "5": 813,
+      "6": 629,
+      "7": 823,
+      "8": 356,
+      "9": 306,
+      "10": 3818,
+      "11": 256,
+      "12": 175,
+      "13": 116,
+      "14": 123,
+      "15": 114,
+      "16": 90,
+      "17": 70,
+      "18": 99,
+      "19": 92,
+      "20": 50152
+    },
+    "actual_shuffle_rate_of_context_nodes": 0.9130560747399818,
+    "actual_shuffle_rate_of_all_nodes": 0.8291213953806205,
+    "changed_neighbor_slots_by_layer": [
+      1766858,
+      1660393
+    ],
+    "valid_neighbor_slots_by_layer": [
+      2033768,
+      1814979
+    ]
+  },
+  "test_graph_loads": 0
+}

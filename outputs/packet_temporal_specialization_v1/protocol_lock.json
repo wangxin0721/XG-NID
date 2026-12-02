@@ -67,7 +67,7 @@
     "test_access": false
   },
   "stage_epochs": 50,
-  "code_commit": "b6c726be42908a809d751d3a3679f1a3c93ae057",
+  "code_commit": "0ea5f98b14d0f219393474bbd611dea735420546",
   "source_files_canonical_sha256": {
     "configs/attention_operator_pair_s42_v1.json": "22b216841ab8ada98b478d98a57f676fac7d8d0ded52df3df9bd337972574ebd",
     "configs/attention_operator_training_s42_v1.json": "8f08ee3ea9fc324931f8e9b7a23eee596f9ebb84faa4ae769288c1c33d81a07d",
@@ -206,7 +206,7 @@
     "scripts/organize_outputs_view.py": "c8a108ecdea38e2f7b7a7fefbe6e2488a3cb22e07e1b61abb946e6ae38eac58c",
     "scripts/organize_server_outputs.py": "4a1454461c91408d777739c89f49561f1e27ade3df649d119df32ee545e8d69b",
     "scripts/package_edge_delivery.py": "6145ef76ece03f93fd8a57b93dfbed31016935fc052716ee9f3a4f049c51064a",
-    "scripts/packet_temporal_experiment.py": "c1ed3a96632dd8c87e9156eeafafcabe93206be9ed958d00f7e0cb3bd9f49a56",
+    "scripts/packet_temporal_experiment.py": "c9b84a542f25e64d56dd47c8d090bffe8e7d660cc2d1c384a8160e07cc75a85f",
     "scripts/pause_e3_server.py": "4c9116e2924467d52a7d4a4059fb12e27a1b79facd25d8bdd2e2112359d1b285",
     "scripts/prepare_conditional_complement.py": "073ce273d1ca3cf35836d85f630f1fe9250aaaa21fdb65b8cd99832f0f47f34e",
     "scripts/prepare_e2_e3_server.py": "4298452bd0aae994d95d06a04cde8b0750fd99522371f61dd9565e96668912a8",
@@ -223,6 +223,7 @@
     "scripts/residual_injection_results.py": "ec43753669a1f9f1ccbef9b6f528eaf1f1267e0e00d4516642ebe629d624d67f",
     "scripts/residual_injection_training.py": "c94b4a58e9a5054b50f0d7c453631065b8c3b267ebc4e022a977675715f1d0b3",
     "scripts/restart_flow_packet_node_preflight.py": "1d630ed8563f308fa0deecff243ad0ac3827529e3145ccb2ae30042d7ecdeab7",
+    "scripts/restart_packet_temporal_preflight.py": "9414c589f99e69158ca7d1a1764e5c6938a70a2f2216e7a06815bcd0dd46d017",
     "scripts/restart_r0a_server.py": "39e54ae89a0f4b409274e8e0df0f5b1eb65915993583b97e3188ef2e6bbcbc02",
     "scripts/resume_e3_server.py": "6ac8b4cf8e392501d2ac6a187a97e1e035b249e4a592c8d426b5ba3f588419ac",
     "scripts/resume_fair_vector.py": "55a628b4440b87bbee0605c2fc4655370e27a30ed706745a2244a5f677af6f2c",
@@ -273,7 +274,7 @@
     "scripts/run_packet_only_table6.py": "07b74bf1d76c68829a2fdeeb476f309f3f35ebe3ced1de5c8fb58f3024973bb0",
     "scripts/run_packet_pool_confirmation.py": "a281f938a0fda38794cc5a3a6ec44778fa7039e23b073c47a5f9b711de61e0cc",
     "scripts/run_packet_pool_pair.py": "bb4946a153c9a5c2c805ec8a55cf5f9697b16edc63c95c07c4d9d0f732f58537",
-    "scripts/run_packet_temporal_specialization.py": "86c15667c8b537dac7ea9e00bc9138101d57eccca8eeee214f17283955620a93",
+    "scripts/run_packet_temporal_specialization.py": "b74e967526368a729916cc3e071e3cde6a15f448a728c1ece8d1db4ef877231d",
     "scripts/run_packet_transition_attention_diagnosis.py": "0dbc8cb964078c7b8c0d5c67d53627bd7de09f01f96c7ae22e44f8650532ae61",
     "scripts/run_packet_transition_diagnosis.py": "00d7bbcf16a1dcf70442cdbc7f07bf3df74599e6f18f5aeca4f4b74acab3c51a",
     "scripts/run_packet_transition_paired_seeds.py": "a0af751726258a7365ed53fc610a4f6463e94ad2eaed5a9b7a4e89e409ff6acc",
@@ -363,7 +364,7 @@
     "scripts/test_packet_pool_recovery.py": "43fbf4f25ec11ab2460511f3d42bd2cb1d4effbf4de143add91ceef825019643",
     "scripts/test_packet_pool_recovery_v2.py": "614906e39a460b9ccf4813bdb9a8f4206ad9304b00458d29e414aff6a2e92aae",
     "scripts/test_packet_pooling_tensor.py": "1e2f3aa7ee1ace8621231f4af2aa930ae37be542a75a84d44b6ce27fccbf44b5",
-    "scripts/test_packet_temporal_specialization.py": "229e353e715f8c169b7123f15ae7f40d08c590ee78899d1369364ff9c339f278",
+    "scripts/test_packet_temporal_specialization.py": "2887da53184d4bdd6a2ff2ab7cfb346d54e13afcabc01292b4f47beac0241655",
     "scripts/test_packet_transition_attention_diagnosis.py": "3d84073c459edb8e5fab5700b3a5e13f15ca422a61095427f22963af85e05eff",
     "scripts/test_packet_transition_diagnosis.py": "60de0b512d1d1ad967bd51c5bfd1e3db011208073b6e21a9e809b5abe0683673",
     "scripts/test_packet_transition_paired_seeds.py": "6c6ffbd301ba0fd3a37955da2be87c4583617bdd0e7563b792431eb311f35861",
@@ -429,7 +430,7 @@
     "src/xgnid/train.py": "4aa9b321e757395a494a1a46fc9ad99a79e6be449e54ce467950b102be3775b3",
     "src/xgnid/transition_pair_shuffle.py": "027d7a9749bbcae89816c32212572f797d5ee0b48e8880126cec97cd06736718"
   },
-  "source_protocol_sha256": "0301b8d605446ad8d6be7d70d85216743b848b1a28f9c3a28dcd4b48fbf6e4af",
+  "source_protocol_sha256": "5e1dcc03cae37b2d9c560cfd9508d3ce963eb8b7260f1959b992f622349c0748",
   "source_binding": {
     "backbone_seed": 42,
     "frozen_c_sha256": "c29a6433880f6e5ad8a45d387abef07cf54f895277f9f89b313edecfa7feedc6",
