@@ -1,0 +1,825 @@
+{
+  "schema": "xgnid.representation-preflight.v1",
+  "date_shanghai": "2026-12-02",
+  "status": "waiting_for_server_raw_graph_diagnosis",
+  "new_optimizer_updates": 0,
+  "test_graph_or_prediction_access": false,
+  "actual_raw_graph_inferences": 0,
+  "focused_errors": 72,
+  "exact_matches_packet_count_longest_segment_and_segment_count": 72,
+  "fixed_training_reference_samples": 1024,
+  "fixed_monitor_samples": 512,
+  "total_query_samples_after_deduplication": 649,
+  "reference_ids_sha256": "3ff3b66c7930d06e711375fc7a6996f74a545ad27c6fe243d27ec2f614c3613b",
+  "monitor_ids_sha256": "94e866621544bb29b5e476124440162edb794f9d8c7e3dfe87be2f53e3389513",
+  "source_binding": {
+    "backbone_seed": 42,
+    "frozen_c_sha256": "c29a6433880f6e5ad8a45d387abef07cf54f895277f9f89b313edecfa7feedc6",
+    "split_id": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "manifest_sha256": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "validation_digest": "396bd22c4004ecf6d283ac36f99ddada3845038ccd7d365a82e46208b1cc0974"
+  },
+  "validation_cohort_sha256": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+  "cpu_checks": {
+    "passed": 8,
+    "skipped": 0,
+    "scope": "synthetic graph inference including learned locked Ordered weights; archive alignment; statistics isolation; shard resume; publication/audit failure handling"
+  },
+  "blocking_condition": "Original graph containers missing locally; configured GPU SSH jump host timed out during banner exchange.",
+  "insertion_position": "undetermined_until_raw_graph_diagnosis",
+  "next_50_epoch_protocol": "docs/representation_diagnosis_v1.md; draft awaiting diagnosis and token preflight",
+  "matched_pairs": [
+    {
+      "error_id": "edge_sha256:054163336a9e1094933305c5999630dc53e59f59eeec20c557ace53ee6337a7a",
+      "control_id": "edge_sha256:1a6851c316305ade89cbf673fad3515c2352ca55f03163f88d51388e9f8c6947",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:07f1eb4c57e3eaec6415ac50c113c8843b87b4e51cc47cc264195e6b975a28f8",
+      "control_id": "edge_sha256:00ca92b1900dbf237ba8e52f8ac645e5314bc32a80a96b2486fbe9ffa6d2a06a",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:07fecbf388524fa61278101ee2d8ec9d2cd9c1d11ca6a59c212f20787ae0e7a2",
+      "control_id": "edge_sha256:005706c622274ae518960a26b64a67d4c4fdd2765e53f3f1a3947fb843e4f482",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:0c1c2c0cac690f0e67682612df49605a7ba617e39f34fbb280226d980785db44",
+      "control_id": "edge_sha256:0004d9e0760470f01eba4366e9a6330910918ad253dec63d45bd16199fde7522",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:0c6d067067135ffd1a86c2a5277adee4c0e6028edf3da6f32f29aca91361b657",
+      "control_id": "edge_sha256:0348624d0b78138d9755485f68bd9f3e2ca6ddb145ea24e95138d821c0077dd9",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:153272a29819a86eb37974b8894da8016f05eb57fc214c5ffc8ec84a165d42e1",
+      "control_id": "edge_sha256:021d38465837e1a40ecbe6096c5fabb7bd89d0295500e40ff31b86319df761a0",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:1647b3ee01007fa8a43f610c69bd39473c650ef1d011d748b3145acf82224e64",
+      "control_id": "edge_sha256:0022ca7b4ac78474d804570d549fdad5b181557af2f3054c2375dc239a261fec",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:1ab0670489c14bcc277fe876d75d921299c7c0ed7adf020a51ee23681cba62f3",
+      "control_id": "edge_sha256:006e0708e3e00c84ebbaa3435a1c933674bdca1259aacf61d09bfc772ac00aa8",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:1b7bd28c44d55beade051e44797b486a8296de5c103789105f27d94c53e73206",
+      "control_id": "edge_sha256:00a3013567bf9b10b6b78dc1eb2f756ae44b84d0971608e7e442858fcf25b78b",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:22c3bbc5647831dbc5c7f494dbb47b4d024f57b15027142b207daaf358d4ee33",
+      "control_id": "edge_sha256:1de4232bd5ef6d746712f0744d1d0acf077d537ea64975c49dfb8d1172ee9968",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:3046289cdb1526f95d109e13b6827ea8ba027e74ab52e60214c763dda2f0ce09",
+      "control_id": "edge_sha256:00609ac2864605a1e252d521dc93074a3e1579a56a664894419957e858908c3d",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:3c5e90e34d5ddb07a7d5332a6f3aadb09a8bd9c6c48948ee87767772c5ec6e41",
+      "control_id": "edge_sha256:00f1bf0e78dfcbcb7d21dbd64eb50a01def8330a33a1e3eb21ac555522fefee0",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:46740e3a9f25e58767e92f62f78779573d7bc26367a56ad61b9280bc72f65a2b",
+      "control_id": "edge_sha256:39e85b3e176a89c8e531c5ba7de48e318189f2803cb2c89d4ebd7ac65979a66c",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:46b107e4f3d028036d8adab29ed1b907c7d1f7f59b14a909564a4c716c9d51dd",
+      "control_id": "edge_sha256:00a775d31be74665966fff72d8b1a9cc00a81e6d55fe23ada92d2ca432f1b301",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:47092eb71774ce4dedb8d7f30be09c6d0a82f94fe1f6b41dfdcef913dfbe9b49",
+      "control_id": "edge_sha256:0067ff97a58b036342fe04a6f7ae3e08a17a1c8e5fd49ab1818ba9e6e3327835",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:495bf27a70a0af332fbcc19cca1f322442823b3c87e9b56f5d0099e1aff31d38",
+      "control_id": "edge_sha256:028af638f8e4c518d228d8c6383f59d1bf210a05c87a159cf0342c88c3dba914",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:4f09781a9aa86efb2b08582344ff1db4ac3a35bafc72f7db8700ef737819615a",
+      "control_id": "edge_sha256:014a7533f73b39ae91f5eecc5aac11070cee81add16952da7d31d436782c588a",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:4f39ef11f8b2c0fdfa58405ff8325b2c70160b4162fb4cdca1643671e04ad7db",
+      "control_id": "edge_sha256:0ead5c2638ce94e73704955e7cdb38658a28314de28ca12654d3047628f32643",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:4fc0c81e987c7b940ccf338614305f184b1c429e4e2313a3d944e12959f45e39",
+      "control_id": "edge_sha256:00502179ee87d46a907cde3508522a2767b91f094812ddb4646a103b9d887046",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:530273f7a9ad1b568eb1df116ca1ebe8a3df6c9401cd63caccdaf6632f430ff3",
+      "control_id": "edge_sha256:07c9d898e79a5bd439fab601ae381ceb90f1591877eed12285de463c02ec08ea",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:5685f6e041ed45a735c1a3897a28def3c14d1592b4438ff90a4b40d75584c5e1",
+      "control_id": "edge_sha256:01ad34270990c83e01071e510f3eb3534be35ea3e0d7192b9149d4198f8bf38e",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:5e43b33489a1ca400ee3b373ac41c6fe3655701531a55257b6f972a8b93e35a6",
+      "control_id": "edge_sha256:00f384b1a9573a0c04b6389daf98cdac0a04dda0a88335ba83635d640dc05e36",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:621616c0cadc7fa53f676791573d003494ee9dfc37d555724cc5cfc2cd0acb7d",
+      "control_id": "edge_sha256:00f6fa44b21c2d78a814aa9c24c9520491ccbee356e6936a8a598040c686597d",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:6a98d75be1bf876f47625d92a545d203e69047fd40074ac347a1405da65efd02",
+      "control_id": "edge_sha256:01f7d9837d563dc3545c6ad6e5163c049ea997f54da2c4d4fd620c001ccb91e5",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:705a23cb94f99baf19513a8aecdc2a93c3ddec437cfe3051da4571e32a1ce483",
+      "control_id": "edge_sha256:1ffbabd77738e936f7debd487816795147882a80efa6a5894f975bcb3d2e670b",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:728259aa47bc91c25ff73e14530ef9a78ca600d165e9345f6297b7d945df0607",
+      "control_id": "edge_sha256:000438152cca2d0143cf1b65ed061203d107be7583b4c5bbd30e77df67dacce0",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:7b007514f8ac8c8c9ce5ea9451d60e6dfbd8e4a77cdfb27cff22795b0f5e8cc2",
+      "control_id": "edge_sha256:014c7b3a6338c7296cbee1f6f02a0fcd1dbdc1f20c4e221d0e8ddc93dfca10d4",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:8045128464453dd6635ac2db7e9194008093ac5b50a0a5b4bfb2f4b7804b5283",
+      "control_id": "edge_sha256:010f3ae3dbee76078002b3911ffab4fb26b879a4e63587445fea12a127166588",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:80d4a613a367207d8de22e2e1d7bfd185177d0d29319370e033d102d26792d26",
+      "control_id": "edge_sha256:2b3e1bd230c3f90fbda87f4776f15b0e2541af6f450746e172399f145b8f98dd",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:9945e13dd373b7c3cec9b6657d420f6ba7a51c0ba9cb999a79ffffb274770bb1",
+      "control_id": "edge_sha256:001a82911f68ebe63443ff008afb112e2cb68be1282c0cd852c1eefa222f93b4",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:9c50b0e115e22a1e78fc59cd1bac34f70e993917d7de5e3e3835fc0dc0d6179b",
+      "control_id": "edge_sha256:2f31ec5b8dde132e8a442efceafa40b7ee77e890b0c5d721cc4ed6a5b84e86f6",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:9d5fa188186bae9bdf2ffff231138cddc4cc7abaf4351f442edf0fcb965506f0",
+      "control_id": "edge_sha256:015f39266957aef193f49d04498f02c50cf27e851d604849a813758dd2b4b093",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:9fe8b5546d3858318032d51a6c71b6ab52b1f2d43383b368d2dadedb4eb44cee",
+      "control_id": "edge_sha256:3efac7106b53b5d8d306d2c85bc603ddd44ff945f7bd2ae892a7880e7960cbb5",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:a009fff43f2cf3141a3d1b1644b0eb70c59c5c5042aba299e724b492aba92142",
+      "control_id": "edge_sha256:0061ee180f9caf239fb6310b641f03fe72c805edcca08d06547fe6c9fe7fe6b3",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:a2cfddd2231f9cc7e3cf833f4a704a86625d34048ba4668a6cfd65171c4c34ee",
+      "control_id": "edge_sha256:065df72f28ae66dfb7cba81830334bccf88a93456a6b265498c212cc77a66cda",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:a4ed32cce6700bb8716f90b20af795c85b97958d887710e1a05eb78b7769ac45",
+      "control_id": "edge_sha256:013490bb4f834c6b7dcfc14e5858f4ba8fcd85713498e1083e1ab700c857132f",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:a5157dfdd9499f6e58579e8b81dbf4ea2ca7793bae67ca8a783f6246b884c054",
+      "control_id": "edge_sha256:09609be3abf0ea9392450eb3979b261c93f9552bbeccf6ec36a0265d421aed58",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:a7cc02367f01a005a33ef4c32ce1299fe940030d2699e6e31e1766351e182f32",
+      "control_id": "edge_sha256:202192a97cb898f5f6cd63b588963b88c1ec240636cf1745e1d8492f1654b2b4",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:ac8bf9e6be46cba1607660115520a6be5818da35b653e10fb7c2c1bf66a459a8",
+      "control_id": "edge_sha256:1af941eff33a382ca78c4324b7558b4a34e53e752f81d01823bbe745c71ec008",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:acf0123f83393f71e558d705bd9e5aaf487a9bd56be7af845af29a03408581e2",
+      "control_id": "edge_sha256:02302e14966b5317f50741150e6cd8c20d7c7cda1c27b82c005fdb34a491ba06",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:ad9e3e8c76f8bb60ff56cbc2a9b886af996f3508e94b9b3b9efd58e0b48891e7",
+      "control_id": "edge_sha256:01fa4fa22ba695727b8a7be79c1e14f1db48b59edcf133f975bd7f30bbd5389a",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:b0503fd3b1962324767e5456aca81a7fcc940fb8420fa2c4afad191750294b00",
+      "control_id": "edge_sha256:02010cf705eb96dc687970285635a8d04ff65bfd9bf94bf8327ffb022cb6ec1d",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:b2cf08521085b746aef362a2a40d16d5358b150f13665dbc9d67e4ed826e9cdb",
+      "control_id": "edge_sha256:0a16f6648752e16a2a4a0f1b9b7201eed739fa53bd6d66b39c830b7767c11e35",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:b480a0a913ffdc09e80b946994f059c392a139036daa25b0ab8bd037922eb06e",
+      "control_id": "edge_sha256:05caefb8e7ed36d1f7af4871c378e6645e11d10399281f6282d71f028105d9a6",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:ba73bb691e8d36a37e9454707db4d60ab35611d7a5b41bb21a741b9e75c47d60",
+      "control_id": "edge_sha256:099b76d5673942545661f8b7721c9120332251e48075b2fc964facb3dd447e0b",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:bb195eaa3f6e0511fd505c16fa2ea1cb75e02f7e4a7167ed45f77b7c066f935a",
+      "control_id": "edge_sha256:003432486329739b270be2a451c839488f5d9bc3263b785618147ada07aab3e2",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:bb1ce5d54724a30c01416bfe610888b8022c485d10526ae0e83677eaed0b3e72",
+      "control_id": "edge_sha256:02a5c8d40eee76a0f450119a82f09b019ada707c50d7c21d38198e867e8b43f5",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:bb38bd9e168ea6e52f213faba26b4edaaa2b67f384bf1bed0dd9b6a2a84784c9",
+      "control_id": "edge_sha256:027a250a2e237e49f10c8a66c557dd5dcf21ba5212692f8edf16a1e9e0bbe6fc",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:bc0089e23a4cf4afb7341e497a571dbf6133901a3012331deeb115ba35f7cf80",
+      "control_id": "edge_sha256:028c0553ab65eb34fbdce05641d99928f7896f80c52b43f73e240084c59535a8",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:bd06d70f780cf0e4da64a1d827d06cebd2ce34c4a8a04db950f9419f5ad1a2a9",
+      "control_id": "edge_sha256:04ff70f630442de73ee50b1f02ae87fd84b674445dac0a3d988c6c61e4cc5698",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:c1ac07358c1abbb18535ecc6443b22247e519a5bf05b828943959c9a3f6658dd",
+      "control_id": "edge_sha256:21a44ec89bb88ceec89e0ec58181da392a8d7c77a567e2d4b8d3b1b3a76f2ecb",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:c68198010a04d6687812d78175997b31005f9830d5449e4a64895b6a30f0427a",
+      "control_id": "edge_sha256:0065627e183e084114559cec6a73528a40a449255a086a6b4be254df03a63fd3",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:ccb839136930110ece2a9863a5aa8a128649f2f9f31cbc78ce7a12f7f9684103",
+      "control_id": "edge_sha256:00e558c9a4399a7bcb6c87fe9a23a8d4f45cfcbe6052e553d76447be8fd2d09b",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:cfa61de0432ebc57aaa2fac6c6b6e8f33ee02ac6de660e3e3383ffd35288b1d0",
+      "control_id": "edge_sha256:03a8b3a4d5e59f9396d5651e5008599ed1c28cbab6c209b9f9035823925409c6",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:d192b958afff2be6f3d33e14a781a3b6305606e73d7943beabd8b4e1dedfd205",
+      "control_id": "edge_sha256:03b903ae4168e3559bdf007824ef9a127e73b07726400b24c6c5498b2cbaaff5",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:d5fdcf2f2e646dfa53a37a3cc0c86fe2bf113e378de7aaddc69e3838c5f769ef",
+      "control_id": "edge_sha256:012b7ba9bfcf968706bdc31586a17050112fde105bd34829fa729c37e81800f7",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:d8883944b26e9e26decc7d4122ac8c591c3a0f46e9e77bd02cdebb09712b5cbe",
+      "control_id": "edge_sha256:020e58ca1f3e2d2446115da8fdf5dbcc7951e60af6f03a4727a8c54623822ee0",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:df81c82178a9364bd99f21ad921dfcaf6311fce9ad2b5ed4efddfaa4a759ec45",
+      "control_id": "edge_sha256:04141fbdc9cd8f4e1d261573431aa6dc9c777a50aec984b6c00254c6d2698d56",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:e66989634380855786ccfc4cc0c4c8bdb75c0cf98555daecd22a01f256c31c42",
+      "control_id": "edge_sha256:2554572ee982a39d8251ae035b03324bb1c71f0956c71c35b92400203ad009bb",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:e8545abd08f6bec132fdc639e4354252677f536463e01e230b5620e879c5fa8e",
+      "control_id": "edge_sha256:01690a1284c58b73d8a20ce4247b58f54980c898700051beeb7aa26187319359",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:ec9bfba57b6c460db66f17090fd463541083aa5079abe61dbde70bc8a8fa9882",
+      "control_id": "edge_sha256:0226947eb31d1dc89d91fc308f8acc407a6e9a66a4ddc2a302cc48f933b1f117",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:ecd932869575c4268de147b007b7d106542af932f686453b37ff3464c40bcf56",
+      "control_id": "edge_sha256:02c0607aa2b832f212cd636e4ee89856a8e176236bf75a7a4eeaa3cbf2b314d5",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:edb619ad390bb6878df964f97bda0fe06e0690942704e09d1ec1b0e351fae74a",
+      "control_id": "edge_sha256:0b46a6107404c67bf39740237ebb9dcf815e470a6bb48d7b7bd802b552b4b125",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:edd0b90803b63291fcb7302347fc359b1f2f0de3540dd0c8f9106a775db8b6e2",
+      "control_id": "edge_sha256:18fd5bbf7e87a4b36ffab0afbce0e40a37101b65718f660e432f40422ad74153",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:f14ce563812b237b47599245f30b3156a7ae0e7afddcd4fbd591ed8f77451828",
+      "control_id": "edge_sha256:05352fcb9458d4d4840cea7440c8f3325bbf8ca51f27d57ff29bd5bc0a1f8524",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:f6959772e97f380fbed271c24a34e306664d5a03c143dbf03bc39bd2b17c0b76",
+      "control_id": "edge_sha256:04dc7d78392393443aa6255ab9c4c3aeefdec1b89189b0186b82b2432bb10abe",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:f935710c0ab809f0309c5306c2377925ebd49876e193281149ab2de959ca4010",
+      "control_id": "edge_sha256:60680fcdfc13d275ca835a6ef40ab7434af5ef8d5946ff63ffe24557203dac3e",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:f93578a5bea487570dc82832ccd7afdfcbb5ee9729d5dd36ecd293eec76f2e68",
+      "control_id": "edge_sha256:02e2915bbc8561f9fcb90954f62ccae393773e9527288b385d70723cc51adc0a",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:f958d2e43b8edd9541db7003408539754a73e633cded50e0b98e6143d6b7b9e3",
+      "control_id": "edge_sha256:017eb3358abe72daf3d3e775b305911fc982062ed9ab56d6f0485c0a24a7f487",
+      "label": 0,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:fb8c7b96d1e1d813a03d335f14a78a7947277af75b8832800fc8e286c6067576",
+      "control_id": "edge_sha256:020b8628fa02223469ad4b4d2e8ef7410429e687d5a9e947a599c692df1de8dd",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:fe787df54a49b6cc4a819923b49a946e0fdbf720f49ca6ff8abe4fdab8e32ec5",
+      "control_id": "edge_sha256:0aa5cca9852fafd0b636080c86108894961efd855ea334ead4fcd8aa5a1c323e",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    },
+    {
+      "error_id": "edge_sha256:ffecc340bdd9378ddca4accd1edcd5baa1839888e83d8c3a77c7fa47c134a05f",
+      "control_id": "edge_sha256:04e1d5a7733a4bcda7627ec6f4cfa574ae358abf61222149c882ed34821c5ba6",
+      "label": 2,
+      "matching_distance": [
+        0,
+        0,
+        0
+      ],
+      "exact_packet_and_longest_segment": true
+    }
+  ]
+}
