@@ -130,14 +130,39 @@ class Checks(unittest.TestCase):
                 child = SimpleNamespace(wait=lambda:0,poll=lambda:0)
                 with patch.object(launcher.subprocess,'Popen',return_value=child), \
                      patch.object(launcher,'lfs_environment',return_value={'PATH':''}), \
-                     patch.object(launcher.publisher,'publish_results',return_value=[0,0]) as publish, \
-                     patch.object(launcher,'uploaded_commit',return_value='f'*40), \
+                     patch.object(launcher,'publish_snapshot',return_value='f'*40) as publish, \
                      patch.object(launcher.subprocess,'run',side_effect=RuntimeError('audit failure') if audit_fails else None) as audit:
                     status = launcher.launch(args)
                 self.assertEqual(status,int(audit_fails))
                 self.assertEqual(publish.call_count,1 if audit_fails else 2)
                 self.assertIn('audit_representation_diagnosis.py',str(audit.call_args[0][0]))
                 self.assertIn('f'*40,audit.call_args[0][0])
+
+    def test_publish_only_retries_failed_snapshot_and_audits_successful_commit(self):
+        with tempfile.TemporaryDirectory(dir=runner.CODE/'tmp') as temp:
+            repo = Path(temp)
+            output = repo/'outputs'/launcher.OUTPUT
+            output.mkdir(parents=True)
+            runner.raw.write(output/'status.json',{'status':'completed'})
+            runner.raw.write(output/'final_verification.json',{'passed':True})
+            args = SimpleNamespace(repo=repo,data_root=None,publish_remote='origin',publish_only=True)
+            calls = []
+            def run(command, **kwargs):
+                calls.append(command)
+                if len(calls) == 1:
+                    kwargs['stdout'].write(b'first upload failed\n')
+                    return SimpleNamespace(returncode=1)
+                if 'audit_representation_diagnosis.py' in Path(command[2]).name:
+                    self.assertIn('f'*40,command)
+                    return SimpleNamespace(returncode=0)
+                kwargs['stdout'].write(json.dumps({'status':'uploaded','commit':'f'*40}).encode()+b'\n')
+                return SimpleNamespace(returncode=0)
+            with patch.object(launcher.subprocess,'Popen',side_effect=AssertionError('Reran diagnosis')), \
+                 patch.object(launcher,'lfs_environment',return_value={'PATH':''}), \
+                 patch.object(launcher.subprocess,'run',side_effect=run):
+                self.assertEqual(launcher.launch(args),0)
+            self.assertEqual(len(calls),4)
+            self.assertEqual(runner.raw.read(repo/'tmp'/(launcher.OUTPUT+'.launcher_exit.json'))['exit_code'],0)
 
     def test_analysis_round_trip_from_tensor_cache_writes_finite_json_and_protocol(self):
         batch = Batch.from_data_list(self.graphs)

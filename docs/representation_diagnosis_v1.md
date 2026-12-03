@@ -91,6 +91,9 @@ Benign、Spoofing、WebBased、Recon、BruteForce各自F1相对锁定Ordered下�
 启动器在正常结束、可捕获异常和SIGINT/SIGTERM后自动上传本目录，成功后从上传提交读回Git/LFS字节，
 独立复算邻居、配对、位置判断和50轮协议，再上传审计收据。SIGKILL/断电无法保证执行finally，须重启复用分片。
 只有status completed、final_verification passed、publication中audit passed且启动器exit0，才算全链路完成。
+若诊断已完成而上传或读回失败，使用同一服务器入口并附加 `--publish-only`。入口会检查本地完成记录，
+发布已有产物，从成功上传的提交读回复算，再发布审计收据。该模式无需原图路径或GPU推理。
+`publication/*.log` 保留各次上传日志，`publication_failure.json` 中的 `stage` 标识失败阶段。
 本地CPU合成检查不代替服务器原图诊断；若连接不可用，插入位置及正式结果必须明确待执行。
 
 本次本地预检见representation_diagnosis_v1_preflight.json：72组均按报文数、最长片段和片段数完全匹配；
