@@ -99,8 +99,18 @@ class Checks(unittest.TestCase):
                 graphs.append(g)
         models,reference,_ = run.make_models(self.source,self.ordered,self.device,self.settings)
         receipt = run.gradient_probe(models,reference,TinyGraphs(graphs),rows,self.device)
-        self.assertTrue(receipt['exact_source_logits'])
+        self.assertTrue(all(r['bitwise_equal'] for r in receipt['source_score_comparison']['arms'].values()))
         self.assertEqual(receipt['optimizer_updates'],0)
+
+    def test_fp32_score_comparison_accepts_roundoff_and_rejects_material_difference(self):
+        original = torch.tensor([[-.02,-3.9]])
+        near = torch.nextafter(original,torch.zeros_like(original))
+        check = run.probe_score_comparison(near,original)
+        self.assertTrue(check['passed'])
+        self.assertFalse(check['bitwise_equal'])
+        self.assertEqual(check['argmax_differences'],0)
+        self.assertFalse(run.probe_score_comparison(near+.001,original)['passed'])
+        self.assertFalse(run.probe_score_comparison(torch.full_like(original,float('nan')),original)['passed'])
 
     def test_four_arm_transaction_and_resume(self):
         settings = {**self.settings,'epochs':1,'batch_size':4,'workers':0,'eval_batch_size':4}

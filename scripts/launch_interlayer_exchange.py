@@ -14,7 +14,7 @@ from launch_representation_diagnosis import publish_snapshot
 from sync_server_outputs import lfs_environment
 
 
-OUTPUT = 'interlayer_exchange_v1'
+OUTPUT = 'interlayer_exchange_v1_r1'
 
 
 def launch(args):

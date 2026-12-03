@@ -71,6 +71,11 @@ def verify(inputs,repo,remote):
     structural,preflight = inputs.json('structural_preflight.json'),inputs.json('preflight.json')
     run.require(all(r['passed'] and r['test_graph_loads']==0 and r['binding']==binding for r in (structural,preflight))
                 and preflight['zero_optimizer_updates'] is True,'Missing scope or epoch-zero preflight')
+    source_score_comparison = structural['source_score_comparison']
+    run.require(source_score_comparison==inputs.json('zero_initialization_scores.json')
+                and (source_score_comparison['rtol'],source_score_comparison['atol'])==(1e-5,1e-5)
+                and set(source_score_comparison['arms'])==set(run.ARMS)
+                and all(r['passed'] for r in source_score_comparison['arms'].values()),'Missing source score comparison')
     aligned,source_report,old_metrics = run.overlap.load_inputs(repo,remote)
     run.overlap.calculate(aligned,source_report['class_order'],old_metrics)
     names = source_report['class_order']

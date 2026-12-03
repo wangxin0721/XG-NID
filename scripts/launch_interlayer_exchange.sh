@@ -13,15 +13,16 @@ if [ -e "$code" ]; then
 else
   git worktree add --detach "$code" "$revision"
 fi
-output="$repo/outputs/interlayer_exchange_v1"
+run_name=interlayer_exchange_v1_r1
+output="$repo/outputs/$run_name"
 mkdir -p "$repo/tmp" "$output"
 if [ -f "$output/launcher.pid" ] && kill -0 "$(cat "$output/launcher.pid")" 2>/dev/null; then
   echo 'An interlayer exchange launcher is still running' >&2
   exit 1
 fi
 nohup python -u -B "$code/scripts/launch_interlayer_exchange.py" --repo "$repo" "$@" \
-  >> "$repo/tmp/interlayer_exchange_v1.launcher.log" 2>&1 < /dev/null &
+  >> "$repo/tmp/$run_name.launcher.log" 2>&1 < /dev/null &
 echo $! > "$output/launcher.pid"
 echo "Launcher PID: $(cat "$output/launcher.pid")"
 echo "Training log: $output/publication/training.log"
-echo "Launcher log: $repo/tmp/interlayer_exchange_v1.launcher.log"
+echo "Launcher log: $repo/tmp/$run_name.launcher.log"

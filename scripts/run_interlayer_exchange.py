@@ -20,9 +20,9 @@ from xgnid.flow_packet_node_modulation import FlowPacketNodeClassifier
 from xgnid.interlayer_exchange import ARMS, COMMON, Exchange, InterlayerClassifier
 
 
-OUTPUT = 'interlayer_exchange_v1'
+OUTPUT = 'interlayer_exchange_v1_r1'
 CODE = Path(__file__).resolve().parents[1]
-CONFIG = CODE/'configs'/(OUTPUT+'.json')
+CONFIG = CODE/'configs/interlayer_exchange_v1.json'
 raw, archive, require = sources.raw, sources.archive, sources.require
 training = diagnostic.training
 transaction = training.transaction
@@ -102,7 +102,18 @@ def check_exchange_boundaries(device):
             'nonuniform_packet_attention':True,'C1_branch_independent':True}
 
 
-def gradient_probe(models,reference,data,subset,device):
+def probe_score_comparison(actual, expected):
+    """Check FP32 forward equivalence separately from the exact validation gate."""
+    actual, expected = actual.detach(), expected.detach()
+    require(actual.shape==expected.shape, 'Zero-residual score shape differs')
+    finite = bool(torch.isfinite(actual).all() and torch.isfinite(expected).all())
+    return {'passed':finite and torch.allclose(actual, expected, rtol=1e-5, atol=1e-5),
+            'bitwise_equal':torch.equal(actual, expected),
+            'max_abs_log_probability_difference':float((actual-expected).abs().max()) if finite else None,
+            'argmax_differences':int((actual.argmax(-1)!=expected.argmax(-1)).sum()) if finite else None}
+
+
+def gradient_probe(models,reference,data,subset,device,score_receipt=None):
     rows = [r for label in range(8) for r in [x for x in subset if x['label']==label][:6]]
     require(len(rows)==48 and all(r['partition']=='train' for r in rows),'Invalid training-only gradient probe')
     batch = Batch.from_data_list([data.load(r) for r in rows])
@@ -111,12 +122,20 @@ def gradient_probe(models,reference,data,subset,device):
     batch = batch.to(device)
     with torch.no_grad():
         expected = reference(batch,links)
+        repeat = probe_score_comparison(reference(batch,links),expected)
     norms = {}
+    score_checks = {'rtol':1e-5,'atol':1e-5,'reference_repeat':repeat,'arms':{}}
     for n,original in models.items():
         model = deepcopy(original).eval()
-        initial = model(batch,links)
-        require(torch.equal(initial,expected),'Zero-residual raw graph scores differ: '+n)
-        F.nll_loss(initial,batch.y.flatten()).backward()
+        with torch.no_grad():
+            comparison = probe_score_comparison(model(batch,links),expected)
+        score_checks['arms'][n] = comparison
+        if score_receipt is not None:
+            raw.write(score_receipt,score_checks)
+        require(comparison['passed'], f'Zero-residual scores exceed FP32 tolerance: {n}: {comparison}')
+        loss = F.nll_loss(model(batch,links),batch.y.flatten())
+        require(bool(torch.isfinite(loss)),'Nonfinite gradient-probe loss: '+n)
+        loss.backward()
 
         def get_norms(selected):
             result = {}
@@ -143,7 +162,7 @@ def gradient_probe(models,reference,data,subset,device):
             require(any(k.startswith(prefix) and value > 0 for k,value in interior.items()),
                     'No loss gradient through registered module: '+n+'/'+prefix)
         norms[n] = {'zero_residual_projection_gradients':first,'after_opening_projection_gradients':interior}
-    return {'batch_samples':len(rows),'exact_source_logits':True,'optimizer_updates':0,'gradient_norms':norms}
+    return {'batch_samples':len(rows),'source_score_comparison':score_checks,'optimizer_updates':0,'gradient_norms':norms}
 
 
 def comparison(records, after, before):
@@ -258,7 +277,7 @@ def run(args,output):
         require(not (output/'recovery.pt').exists(),'A training run already exists; resume without --preflight-only')
     raw.write(output/'status.json',{'status':'preflight','test_access':False})
     structural = check_exchange_boundaries(device)
-    structural.update(gradient_probe(models,reference,data,subset,device))
+    structural.update(gradient_probe(models,reference,data,subset,device,output/'zero_initialization_scores.json'))
     structural.update({'passed':True,'device':str(device),'test_graph_loads':guard['test'],'binding':binding})
     raw.write(output/'structural_preflight.json',structural)
 
