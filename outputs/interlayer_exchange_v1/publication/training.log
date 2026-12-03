@@ -1,0 +1,12 @@
+/home/nzxn/miniconda3/envs/wx/lib/python3.9/site-packages/torch_geometric/typing.py:99: UserWarning: An issue occurred while importing 'torch-spline-conv'. Disabling its usage. Stacktrace: /home/nzxn/miniconda3/envs/wx/lib/python3.9/site-packages/torch_spline_conv/_version_cuda.so: undefined symbol: _ZN3c1017RegisterOperatorsD1Ev
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/nzxn/下载/WX/load/XG-NID-interlayer-exchange-v1-c830b0f3af91/scripts/run_interlayer_exchange.py", line 342, in <module>
+    run(args,output)
+  File "/home/nzxn/下载/WX/load/XG-NID-interlayer-exchange-v1-c830b0f3af91/scripts/run_interlayer_exchange.py", line 261, in run
+    structural.update(gradient_probe(models,reference,data,subset,device))
+  File "/home/nzxn/下载/WX/load/XG-NID-interlayer-exchange-v1-c830b0f3af91/scripts/run_interlayer_exchange.py", line 118, in gradient_probe
+    require(torch.equal(initial,expected),'Zero-residual raw graph scores differ: '+n)
+  File "/home/nzxn/下载/WX/load/XG-NID-interlayer-exchange-v1-c830b0f3af91/scripts/summarize_attention_operator_pair.py", line 12, in require
+    raise ValueError(message)
+ValueError: Zero-residual raw graph scores differ: C0
