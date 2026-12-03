@@ -18,11 +18,11 @@ from sync_server_outputs import lfs_environment
 OUTPUT = 'representation_diagnosis_v1'
 
 
-def publish_snapshot(code, repo, receipts, env, remote, stage):
+def publish_snapshot(code, repo, receipts, env, remote, stage, *, output_name=OUTPUT):
     """Read the commit from the successful attempt and keep closed logs."""
     command = [sys.executable, '-B', str(code/'scripts/sync_server_outputs.py'),
-               'publish', '--repo', str(repo), '--only', OUTPUT, '--remote', remote]
-    with tempfile.TemporaryDirectory(prefix=OUTPUT+'-', dir=repo/'tmp') as directory:
+               'publish', '--repo', str(repo), '--only', output_name, '--remote', remote]
+    with tempfile.TemporaryDirectory(prefix=output_name+'-', dir=repo/'tmp') as directory:
         for attempt in (1, 2):
             logfile = Path(directory)/'upload.log'
             with logfile.open('wb') as log:
