@@ -1,0 +1,120 @@
+{
+  "result_commit": "9200c0a077c3b7588ffdb64339d38fbd2be5edd2",
+  "input_bytes_sha256_verified": true,
+  "passed": true,
+  "source_based_neighbor_recomputation": true,
+  "raw_graphs_replayed_during_audit": false,
+  "raw_graph_replay_server_receipt_verified": true,
+  "new_optimizer_updates": 0,
+  "test_access": false,
+  "matched_pairs": 72,
+  "decision": {
+    "priority": "between_graph_layers",
+    "evidence_strength": "observational_flag",
+    "selected_transition": {
+      "kind": "encoding",
+      "before": "input.packet",
+      "after": "h2.packet",
+      "mean_error_drop": 0.1355186287477954,
+      "mean_control_drop": -0.09414315108759554,
+      "excess_drop": 0.22966177983539093,
+      "cases_with_drop": 36,
+      "mean_error_centroid_margin_drop": 0.04864954899522333,
+      "flagged": true
+    },
+    "transitions": [
+      {
+        "kind": "encoding",
+        "before": "input.packet",
+        "after": "h2.packet",
+        "mean_error_drop": 0.1355186287477954,
+        "mean_control_drop": -0.09414315108759554,
+        "excess_drop": 0.22966177983539093,
+        "cases_with_drop": 36,
+        "mean_error_centroid_margin_drop": 0.04864954899522333,
+        "flagged": true
+      },
+      {
+        "kind": "encoding",
+        "before": "h1.packet",
+        "after": "h2.packet",
+        "mean_error_drop": 0.073681841563786,
+        "mean_control_drop": -0.07902704291593181,
+        "excess_drop": 0.1527088844797178,
+        "cases_with_drop": 36,
+        "mean_error_centroid_margin_drop": 0.0446074965264813,
+        "flagged": false
+      },
+      {
+        "kind": "encoding",
+        "before": "input.flow",
+        "after": "h2.flow",
+        "mean_error_drop": -0.00925925925925927,
+        "mean_control_drop": -0.047839506172839504,
+        "excess_drop": 0.03858024691358024,
+        "cases_with_drop": 31,
+        "mean_error_centroid_margin_drop": 0.04447190358015583,
+        "flagged": false
+      },
+      {
+        "kind": "encoding",
+        "before": "h1.flow",
+        "after": "h2.flow",
+        "mean_error_drop": 0.05709876543209877,
+        "mean_control_drop": -0.06327160493827161,
+        "excess_drop": 0.12037037037037038,
+        "cases_with_drop": 36,
+        "mean_error_centroid_margin_drop": 0.05973213122783695,
+        "flagged": false
+      },
+      {
+        "kind": "pooling",
+        "before": "h2.packet",
+        "after": "pool.packet",
+        "mean_error_drop": -0.014974647266313923,
+        "mean_control_drop": 0.07773919753086421,
+        "excess_drop": -0.09271384479717813,
+        "cases_with_drop": 21,
+        "mean_error_centroid_margin_drop": 0.017559146509746524,
+        "flagged": false
+      },
+      {
+        "kind": "pooling",
+        "before": "h2.packet",
+        "after": "ordered.packet",
+        "mean_error_drop": -0.01806106701940034,
+        "mean_control_drop": 0.076195987654321,
+        "excess_drop": -0.09425705467372135,
+        "cases_with_drop": 22,
+        "mean_error_centroid_margin_drop": 0.018854613288165914,
+        "flagged": false
+      },
+      {
+        "kind": "pooling",
+        "before": "h2.flow",
+        "after": "pool.flow",
+        "mean_error_drop": 0.0,
+        "mean_control_drop": 0.0,
+        "excess_drop": 0.0,
+        "cases_with_drop": 0,
+        "mean_error_centroid_margin_drop": 0.0,
+        "flagged": false
+      },
+      {
+        "kind": "fusion",
+        "before": "prefusion",
+        "after": "fused",
+        "mean_error_drop": 0.08333333333333333,
+        "mean_control_drop": -0.06481481481481481,
+        "excess_drop": 0.14814814814814814,
+        "cases_with_drop": 37,
+        "mean_error_centroid_margin_drop": 0.09233421134345182,
+        "flagged": false
+      }
+    ],
+    "all_zero_payload_errors": 0,
+    "all_zero_payload_controls": 0,
+    "input_flag_requires_upstream_verification": false,
+    "caveat": "Neighborhood changes locate a candidate bottleneck; they do not identify causation. If inconclusive, before_pooling is a bounded experimental hypothesis, not a diagnosed defect."
+  }
+}

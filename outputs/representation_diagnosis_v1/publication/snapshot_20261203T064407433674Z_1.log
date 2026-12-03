@@ -1,0 +1,130 @@
+{"files": 107, "GiB": 0.36337502021342516, "staging_directory": "/home/nzxn/下载/WX/load/XG-NID/.outputs-publish-fiwrl6vj"}
+提示：使用 'master' 作为初始分支的名称。这个默认分支名称可能会更改。要在新仓库中
+提示：配置使用初始分支名，并消除这条警告，请执行：
+提示：
+提示：	git config --global init.defaultBranch <名称>
+提示：
+提示：除了 'master' 之外，通常选定的名字有 'main'、'trunk' 和 'development'。
+提示：可以通过以下命令重命名刚创建的分支：
+提示：
+提示：	git branch -m <name>
+已初始化空的 Git 仓库于 /home/nzxn/下载/WX/load/XG-NID/.outputs-publish-fiwrl6vj/.git/
+来自 github.com:wangxin0721/XG-NID
+ * branch            codex/server-outputs -> FETCH_HEAD
+ * [新分支]          codex/server-outputs -> origin/codex/server-outputs
+Updated Git hooks.
+Git LFS initialized.
+[codex/server-outputs 9200c0a] Update selected server outputs
+ 109 files changed, 12880 insertions(+), 6 deletions(-)
+ create mode 100644 outputs/representation_diagnosis_v1/.diagnosis.lock
+ create mode 100644 outputs/representation_diagnosis_v1/config.json
+ create mode 100644 outputs/representation_diagnosis_v1/evidence.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/train_ref_000000.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/train_ref_000000.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/train_ref_000512.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/train_ref_000512.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_000000.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_000000.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_000512.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_000512.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_001024.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_001024.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_001536.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_001536.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_002048.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_002048.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_002560.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_002560.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_003072.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_003072.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_003584.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_003584.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_004096.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_004096.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_004608.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_004608.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_005120.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_005120.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_005632.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_005632.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_006144.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_006144.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_006656.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_006656.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_007168.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_007168.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_007680.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_007680.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_008192.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_008192.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_008704.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_008704.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_009216.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_009216.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_009728.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_009728.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_010240.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_010240.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_010752.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_010752.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_011264.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_011264.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_011776.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_011776.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_012288.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_012288.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_012800.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_012800.pt
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_013312.json
+ create mode 100644 outputs/representation_diagnosis_v1/extraction/val_013312.pt
+ create mode 100644 outputs/representation_diagnosis_v1/final_verification.json
+ create mode 100644 outputs/representation_diagnosis_v1/input_profiles.json
+ create mode 100644 outputs/representation_diagnosis_v1/launcher.pid
+ create mode 100644 outputs/representation_diagnosis_v1/next_50_epoch_protocol.json
+ create mode 100644 outputs/representation_diagnosis_v1/ordered_validation_replay.jsonl.gz
+ create mode 100644 outputs/representation_diagnosis_v1/progress.json
+ create mode 100644 outputs/representation_diagnosis_v1/provenance.json
+ create mode 100644 outputs/representation_diagnosis_v1/publication/diagnosis.log
+ create mode 100644 outputs/representation_diagnosis_v1/publication/diagnosis_exit.json
+ create mode 100644 outputs/representation_diagnosis_v1/publication/exit_codes.json
+ create mode 100644 outputs/representation_diagnosis_v1/publication/publication_failure.json
+ create mode 100644 outputs/representation_diagnosis_v1/publication/upload.log
+ create mode 100644 outputs/representation_diagnosis_v1/reference_predictions_sources.json
+ create mode 100644 outputs/representation_diagnosis_v1/registration.json
+ create mode 100644 outputs/representation_diagnosis_v1/report.md
+ create mode 100644 outputs/representation_diagnosis_v1/representations.pt
+ create mode 100644 outputs/representation_diagnosis_v1/selection.json
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/configs/representation_diagnosis_v1.json
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/docs/representation_diagnosis_v1.md
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/docs/representation_diagnosis_v1_preflight.json
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/scripts/audit_representation_diagnosis.py
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/scripts/launch_representation_diagnosis.py
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/scripts/launch_representation_diagnosis.sh
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/scripts/representation_diagnosis.py
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/scripts/run_representation_diagnosis.py
+ create mode 100644 outputs/representation_diagnosis_v1/source_code/scripts/test_representation_diagnosis.py
+ create mode 100644 outputs/representation_diagnosis_v1/sources/config.json
+ create mode 100644 outputs/representation_diagnosis_v1/sources/protocol_lock.json
+ create mode 100644 outputs/representation_diagnosis_v1/sources/seed42/provenance.json
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed42/base_C.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed42/frozen_single.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed42/joint_ordered.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed42/joint_single.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed43/base_C.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed43/frozen_single.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed43/joint_ordered.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed43/joint_single.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed44/base_C.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed44/frozen_single.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed44/joint_ordered.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_checkpoints/seed44/joint_single.pt
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_lock.json
+ create mode 100644 outputs/representation_diagnosis_v1/sources/source_lock_receipt.json
+ create mode 100644 outputs/representation_diagnosis_v1/status.json
+ create mode 100644 outputs/representation_diagnosis_v1/summary.json
+ create mode 100644 outputs/representation_diagnosis_v1/training_selection_population.jsonl.gz
+Uploading LFS objects: 100% (44/44), 384 MB | 14 MB/s, done.
+Uploading LFS objects: 100% (32/32), 372 MB | 0 B/s, done.
+To github.com:wangxin0721/XG-NID.git
+   7bda765..9200c0a  HEAD -> codex/server-outputs
+{"status": "uploaded", "branch": "codex/server-outputs", "commit": "9200c0a077c3b7588ffdb64339d38fbd2be5edd2", "files": 107, "symlinks": 0, "bytes": 390170957, "staging_directory_preserved": "/home/nzxn/下载/WX/load/XG-NID/.outputs-publish-fiwrl6vj"}
