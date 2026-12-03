@@ -1,0 +1,23 @@
+{"files": 104, "GiB": 0.3633731761947274, "staging_directory": "/home/nzxn/下载/WX/load/XG-NID/.outputs-publish-d8jshdly"}
+提示：使用 'master' 作为初始分支的名称。这个默认分支名称可能会更改。要在新仓库中
+提示：配置使用初始分支名，并消除这条警告，请执行：
+提示：
+提示：	git config --global init.defaultBranch <名称>
+提示：
+提示：除了 'master' 之外，通常选定的名字有 'main'、'trunk' 和 'development'。
+提示：可以通过以下命令重命名刚创建的分支：
+提示：
+提示：	git branch -m <name>
+已初始化空的 Git 仓库于 /home/nzxn/下载/WX/load/XG-NID/.outputs-publish-d8jshdly/.git/
+fatal: 'origin' does not appear to be a git repository
+fatal: 无法读取远程仓库。
+
+请确认您有正确的访问权限并且仓库存在。
+Traceback (most recent call last):
+  File "/home/nzxn/下载/WX/load/XG-NID-representation-diagnosis-v1-eed2896cdaa3/scripts/sync_server_outputs.py", line 251, in <module>
+    if args.action=='publish':publish(args)
+  File "/home/nzxn/下载/WX/load/XG-NID-representation-diagnosis-v1-eed2896cdaa3/scripts/sync_server_outputs.py", line 140, in publish
+    require(exists.returncode in (0,2),'Cannot inspect remote output branch')
+  File "/home/nzxn/下载/WX/load/XG-NID-representation-diagnosis-v1-eed2896cdaa3/scripts/sync_server_outputs.py", line 20, in require
+    if not ok:raise RuntimeError(message)
+RuntimeError: Cannot inspect remote output branch

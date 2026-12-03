@@ -1,0 +1,22 @@
+{
+  "schema": "xgnid.representation-diagnosis.v1",
+  "seed": 42,
+  "reference_per_class": 128,
+  "monitor_per_class": 64,
+  "eval_batch_size": 16,
+  "workers": 0,
+  "neighbors": [
+    1,
+    9,
+    21
+  ],
+  "primary_neighbors": 9,
+  "standard_deviation_floor": 1e-06,
+  "distance_round_decimals": 8,
+  "diagnostic_drop": 0.1,
+  "excess_drop_over_controls": 0.05,
+  "minimum_cases_with_drop": 18,
+  "new_optimizer_updates": 0,
+  "test_access": false,
+  "automatic_training": false
+}

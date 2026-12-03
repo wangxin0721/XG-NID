@@ -1,0 +1,46 @@
+{
+  "schema": "xgnid.token-screen-protocol.v1",
+  "status": "draft_requires_token_preflight",
+  "insertion_priority": "between_graph_layers",
+  "diagnostic_evidence_strength": "observational_flag",
+  "input_audit_blocks_training": false,
+  "seed": 42,
+  "epochs": 50,
+  "batch_size": 512,
+  "updates_per_epoch": 211,
+  "updates_per_arm": 10550,
+  "reference": "locked Ordered; archived P1 and T0 remain external references",
+  "arms": [
+    "M0 fair continuation",
+    "M1 independent same-token processing",
+    "M2 packet queries flow",
+    "M3 bidirectional cross attention"
+  ],
+  "internal_position_controls": [
+    "same-range unfreezing without interaction",
+    "last-layer interaction",
+    "between-layer interaction followed by next graph layer"
+  ],
+  "gain_over_strongest_fair_control_pp": 0.05,
+  "gain_over_P1_required": true,
+  "P1_macro_f1_percent": 97.951719,
+  "focus_classes": [
+    "Benign",
+    "Spoofing",
+    "WebBased",
+    "Recon",
+    "BruteForce"
+  ],
+  "maximum_class_drop_vs_Ordered_pp": 0.2,
+  "selection": "full validation Macro-F1 including epoch 0, earliest exact tie; compare selected checkpoints",
+  "loss": "original eight-class NLL",
+  "test_access": false,
+  "automatic_training": false,
+  "prerequisites": [
+    "verify multiple meaningful Flow tokens; single Flow node is insufficient",
+    "lock token groups from verified field schema or actual valid nodes",
+    "lock exact trainable tensors, BN, learning rates and parameter counts before any updates",
+    "epoch-0 source replay; masks, empty groups, sample boundaries, optimizer and recovery checks"
+  ],
+  "diagnostic_summary_sha256": "7a66919e5077fd949fd86a0167a97b8f1e3b21fb23bed06003d4f707704c9e2d"
+}

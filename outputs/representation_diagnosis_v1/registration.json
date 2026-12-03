@@ -1,0 +1,37 @@
+{
+  "code_commit": "eed2896cdaa3898aab3224c2b85a84436002f54d",
+  "files_sha256": {
+    "configs/representation_diagnosis_v1.json": "5e12c2549ac731d6ad40a583938a72da063645f4e919cdb83c41aef8b5e01997",
+    "scripts/representation_diagnosis.py": "56ac16fcbc2ae9525d5de263c3cc139a8d80aba52a9b48becc45039be14b777b",
+    "scripts/run_representation_diagnosis.py": "f8ddc0b1186ebb0052ecc07eded4b1393861cbe12d32c7c19560f80761e38a80",
+    "scripts/audit_representation_diagnosis.py": "2786bd6772f1c89d140bf552befef0e099f19ab4b2e9e1fcef07b2ac363d035b",
+    "scripts/launch_representation_diagnosis.py": "1249727fc32355f3485d486e2e3b60522f8cdb0de47636e371c64a2274d6807b",
+    "scripts/launch_representation_diagnosis.sh": "e959adb74c1c6694c95bb47595ecf28186b367f5ef930c18f5461b935b05896e",
+    "scripts/test_representation_diagnosis.py": "9bdfafc14752450aa61c5638937ad7736de3a744184fa6939f89bc61ccb21305",
+    "docs/representation_diagnosis_v1.md": "ba131bdd55536c86f29e47d1dc6f3f9d3f6495be1df318a999e6848c4a99fafb",
+    "docs/representation_diagnosis_v1_preflight.json": "cbad3a74cbce39ff79e5413fac6b31b8de56fda069ae4c9090ad1510e9e37d95"
+  },
+  "settings": {
+    "schema": "xgnid.representation-diagnosis.v1",
+    "seed": 42,
+    "reference_per_class": 128,
+    "monitor_per_class": 64,
+    "eval_batch_size": 16,
+    "workers": 0,
+    "neighbors": [
+      1,
+      9,
+      21
+    ],
+    "primary_neighbors": 9,
+    "standard_deviation_floor": 1e-06,
+    "distance_round_decimals": 8,
+    "diagnostic_drop": 0.1,
+    "excess_drop_over_controls": 0.05,
+    "minimum_cases_with_drop": 18,
+    "new_optimizer_updates": 0,
+    "test_access": false,
+    "automatic_training": false
+  },
+  "test_access": false
+}
