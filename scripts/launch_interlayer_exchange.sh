@@ -14,6 +14,11 @@ else
   git worktree add --detach "$code" "$revision"
 fi
 run_name=interlayer_exchange_v1_r1
+for argument in "$@"; do
+  if [[ "$argument" == --extend-200 ]]; then
+    run_name=interlayer_exchange_200_v1
+  fi
+done
 output="$repo/outputs/$run_name"
 mkdir -p "$repo/tmp" "$output"
 if [ -f "$output/launcher.pid" ] && kill -0 "$(cat "$output/launcher.pid")" 2>/dev/null; then

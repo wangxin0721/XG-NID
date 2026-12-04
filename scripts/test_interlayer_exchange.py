@@ -146,6 +146,42 @@ class Checks(unittest.TestCase):
             summary = run.summarize(records,{}, {},settings,{'P1':97.951719,'T0':97.940761})
             self.assertFalse(summary['decision']['candidates']['C3']['promote'])
 
+    def test_review_boundary_preserves_resume_trajectory_and_parent_history(self):
+        data = TinyGraphs(self.graphs)
+        rows = {part:[{'sample_id':g.sample_id,'label':int(g.y),'partition':part} for g in self.graphs]
+                for part in ('train','val')}
+        base = {**self.settings,'epochs':1,'training_samples':8,'updates_per_arm':2,'batch_size':4,'workers':0}
+        extended = {**base,'epochs':2,'updates_per_arm':4}
+        old_binding = {'source':'fixture','protocol_sha256':'old'}
+        new_binding = {'source':'fixture','protocol_sha256':'review'}
+        review = run.raw.read(run.extension.CONFIG)
+        with tempfile.TemporaryDirectory(dir=run.CODE/'tmp') as tmp:
+            root = Path(tmp)
+            original = run.training.fit(self.models,data,rows,base,old_binding,self.device,root/'parent',
+                                        optimizer_fn=run.optimizer)
+            # Read the persisted snapshot to avoid aliasing in-memory optimizer states.
+            parent_file = root/'parent/recovery.pt'
+            parent_sha256 = run.raw.sha(parent_file)
+            parent = torch.load(parent_file,map_location='cpu',weights_only=True)
+            run.extension.check_boundary(parent,base,new_binding)
+            with self.assertRaisesRegex(ValueError,'cohort differs'):
+                run.extension.check_boundary(parent,base,{**new_binding,'source':'different'})
+            resumed = root/'review'
+            resumed.mkdir()
+            run.extension.install_boundary(parent,resumed,extended,new_binding,review)
+            models,_,_ = run.make_models(self.source,self.ordered,self.device,self.settings)
+            final = run.training.fit(models,data,rows,extended,new_binding,self.device,resumed,optimizer_fn=run.optimizer)
+            uninterrupted,_,_ = run.make_models(self.source,self.ordered,self.device,self.settings)
+            direct = run.training.fit(uninterrupted,data,rows,extended,new_binding,self.device,root/'direct',optimizer_fn=run.optimizer)
+            self.assertEqual(final['history'][:2],original['history'])
+            self.assertEqual(final['updates'],4)
+            self.assertEqual(final['history'][-1]['order_sha256'],direct['history'][-1]['order_sha256'])
+            self.assertEqual(final['history'][-1]['train_nll'],direct['history'][-1]['train_nll'])
+            for name in run.ARMS:
+                self.assertEqual(run.raw.state_digest(final['models'][name]),run.raw.state_digest(direct['models'][name]))
+                self.assertEqual(final['best'][name]['epoch'],direct['best'][name]['epoch'])
+            self.assertEqual(run.raw.sha(parent_file),parent_sha256)
+
 
 if __name__=='__main__':
     unittest.main()

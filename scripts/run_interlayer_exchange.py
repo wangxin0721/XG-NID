@@ -16,6 +16,7 @@ from torch_geometric.data import Batch
 import node_training_diagnostic as diagnostic
 import ordered_error_overlap as overlap
 import prepare_conditional_complement as sources
+import interlayer_exchange_extension as extension
 from xgnid.flow_packet_node_modulation import FlowPacketNodeClassifier
 from xgnid.interlayer_exchange import ARMS, COMMON, Exchange, InterlayerClassifier
 
@@ -29,14 +30,14 @@ transaction = training.transaction
 NAMES = ('Ordered', *ARMS)
 
 
-def validate_settings(settings):
+def validate_settings(settings, review=False):
     expected = {'arms':list(ARMS), 'backbone_seed':42, 'sampling_seed':42, 'module_seed':42,
                 'mode':'flow_queries_packets_then_packetwise_conditioned_gate', 'interaction_width':16,
                 'common_trainable_prefixes':list(COMMON), 'new_parameters_each_of_C1_C2_C3':5568,
-                'epochs':50, 'batch_size':512, 'eval_batch_size':16, 'training_samples':107621,
-                'validation_samples':13446, 'updates_per_epoch':211, 'updates_per_arm':10550,
-                'total_updates':42200, 'loss':'eight_class_nll', 'test_access':False,
-                'minimum_gain_pp':.05, 'maximum_class_drop_pp':.20, 'historical_p1_percent':97.951719,
+                'epochs':200 if review else 50, 'batch_size':512, 'eval_batch_size':16, 'training_samples':107621,
+                'validation_samples':13446, 'updates_per_epoch':211, 'updates_per_arm':42200 if review else 10550,
+                'total_updates':168800 if review else 42200, 'loss':'eight_class_nll', 'test_access':False,
+                'minimum_gain_pp':.10 if review else .05, 'maximum_class_drop_pp':.20, 'historical_p1_percent':97.951719,
                 'automatic_extension':False}
     require(all(settings.get(k) == v for k,v in expected.items()), 'Registered C0–C3 screen differs')
 
@@ -212,7 +213,7 @@ def summarize(records, models, groups, settings, historical):
             'comparisons':comparisons,'original_common_errors':original_errors,
             'historical_reference_macro_f1_percent':historical,
             'decision':{'best_noninteraction_control':best_control,'candidates':outcomes,
-                        'C3_minus_C2_pp':delta('C3','C2'),'extension_started':False},'test_evaluated':False}
+                        'C3_minus_C2_pp':delta('C3','C2'),'extension_started':settings['epochs']>50},'test_evaluated':False}
 
 
 def verify_budget(state,settings):
@@ -233,8 +234,10 @@ def verify_budget(state,settings):
 
 
 def run(args,output):
-    settings = raw.read(CONFIG)
-    validate_settings(settings)
+    base = raw.read(CONFIG)
+    review = raw.read(extension.CONFIG) if args.extend_200 else None
+    settings = extension.settings_for_review(base,review) if review is not None else base
+    validate_settings(settings,review is not None)
     raw.seed_all(settings['backbone_seed'])
     revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=CODE,text=True).strip()
     code_files = ('src/xgnid/interlayer_exchange.py','scripts/run_interlayer_exchange.py',
@@ -243,8 +246,13 @@ def run(args,output):
                   'scripts/launch_representation_diagnosis.py','scripts/flow_packet_node_training.py',
                   'scripts/joint_transition_training.py','scripts/node_training_diagnostic.py',
                   'configs/interlayer_exchange_v1.json','docs/interlayer_exchange_v1.md')
+    if review is not None:
+        code_files += ('scripts/interlayer_exchange_extension.py','configs/interlayer_exchange_200_v1.json',
+                       'docs/interlayer_exchange_200_v1.md')
     protocol = {'code_commit':revision,'code_sha256':{n:hashlib.sha256((CODE/n).read_bytes().replace(b'\r\n',b'\n')).hexdigest()
                                                     for n in code_files},'settings':settings}
+    if review is not None:
+        protocol['budget_review'] = review
     sources.immutable(output/'protocol_lock.json',protocol)
     sources.immutable(output/'config.json',settings)
     if (output/'final_verification.json').exists() and raw.read(output/'status.json')['status']=='completed':
@@ -273,13 +281,21 @@ def run(args,output):
     sources.immutable(output/'diagnostic_subset.json',subset)
     sources.immutable(output/'ordered_reference.json',archived_sources)
 
-    if args.preflight_only:
-        require(not (output/'recovery.pt').exists(),'A training run already exists; resume without --preflight-only')
-    raw.write(output/'status.json',{'status':'preflight','test_access':False})
-    structural = check_exchange_boundaries(device)
-    structural.update(gradient_probe(models,reference,data,subset,device,output/'zero_initialization_scores.json'))
-    structural.update({'passed':True,'device':str(device),'test_graph_loads':guard['test'],'binding':binding})
-    raw.write(output/'structural_preflight.json',structural)
+    if review is not None:
+        raw.write(output/'status.json',{'status':'checking_epoch_50_boundary','test_access':False})
+        parent = extension.read_parent(args.repo,args.remote,review,base)
+        boundary = extension.load_boundary(parent,review,base,binding,trainable,verify_budget)
+        extension.install_boundary(boundary,output,settings,binding,review)
+        raw.progress(output,'epoch_50_boundary_verified',completed_epoch=50,updates_per_arm=10550)
+        del boundary
+    else:
+        if args.preflight_only:
+            require(not (output/'recovery.pt').exists(),'A training run already exists; resume without --preflight-only')
+        raw.write(output/'status.json',{'status':'preflight','test_access':False})
+        structural = check_exchange_boundaries(device)
+        structural.update(gradient_probe(models,reference,data,subset,device,output/'zero_initialization_scores.json'))
+        structural.update({'passed':True,'device':str(device),'test_graph_loads':guard['test'],'binding':binding})
+        raw.write(output/'structural_preflight.json',structural)
 
     def observe(current,epoch):
         records, measured = diagnostic.observe(current,reference,initial,data,rows,subset,settings,device,output,epoch)
@@ -297,10 +313,10 @@ def run(args,output):
         sources.locked.verify_frozen(source,references,before)
         raw.write(output/'status.json',{'status':'preflight_passed','test_access':False})
         return
-    if (output/'recovery.pt').exists():
+    if review is None and (output/'recovery.pt').exists():
         prior = raw.read(output/'preflight.json')
         require(prior['passed'] and prior['binding']==binding,'Recovery lacks a matching full epoch-zero gate')
-    raw.write(output/'status.json',{'status':'screening','test_access':False})
+    raw.write(output/'status.json',{'status':'budget_review' if review is not None else 'screening','test_access':False})
     state = training.fit(models,data,rows,settings,binding,device,output,resume=True,
                          optimizer_fn=optimizer,evaluate_fn=observe)
     verify_budget(state,settings)
@@ -324,16 +340,21 @@ def run(args,output):
     sources.locked.verify_frozen(source,references,before)
     sources.frozen.evaluation.verify_inputs(paths)
     summary = summarize(records,metadata,groups,settings,historical)
+    if review is not None:
+        summary['budget_review'] = raw.read(output/'budget_review_resume.json')
     raw.write(output/'summary.json',summary)
     raw.save_predictions(output/'selected_validation.jsonl.gz',records)
     (output/'changes').mkdir(exist_ok=True)
     for a,b in PAIRS:
         raw.save_predictions(output/'changes'/f'{a}-{b}.jsonl.gz',comparison(records,a,b)[1])
-    lines = ['# 层间 Flow–Packet 交互筛选', '', '| 模型 | 最佳轮 | 验证 Macro-F1 % |', '|---|---:|---:|']
+    title = '# 层间 Flow–Packet 交互 200 轮预算复核' if review is not None else '# 层间 Flow–Packet 交互筛选'
+    lines = [title, '', '| 模型 | 最佳轮 | 验证 Macro-F1 % |', '|---|---:|---:|']
     for n in NAMES:
         lines.append(f"| {n} | {metadata[n]['best_epoch']} | {100*summary['metrics'][n]['macro_f1']:.9f} |")
     lines.extend(['',f"C3 对 C2 的验证 Macro-F1 差为 {summary['decision']['C3_minus_C2_pp']:+.6f} 个百分点。",
                   '晋级条件、逐类指标及重点错误见 `summary.json`，配对变化见 `changes/`。'])
+    if review is not None:
+        lines.extend(['','第 50 轮筛选结果保留。四组从已审计的第 50 轮恢复，选择范围为第 0–200 轮。'])
     (output/'report.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     raw.write(output/'final_verification.json',{'passed':True,'test_graph_loads':0,'updates_per_arm':state['updates'],
         'total_updates':len(ARMS)*state['updates'],'selected_raw_replay':True,'frozen_tensors_and_bn_unchanged':True})
@@ -345,10 +366,13 @@ if __name__ == '__main__':
     p.add_argument('--repo',type=Path,required=True)
     p.add_argument('--data-root',type=Path)
     p.add_argument('--remote',default='origin')
-    p.add_argument('--preflight-only',action='store_true')
+    group = p.add_mutually_exclusive_group()
+    group.add_argument('--preflight-only',action='store_true')
+    group.add_argument('--extend-200',action='store_true')
     args = p.parse_args()
     args.repo = args.repo.resolve()
-    output = args.repo/'outputs'/OUTPUT
+    output_name = extension.OUTPUT if args.extend_200 else OUTPUT
+    output = args.repo/'outputs'/output_name
     output.mkdir(parents=True,exist_ok=True)
 
     def interrupt(signum, frame):
@@ -356,7 +380,7 @@ if __name__ == '__main__':
 
     for sig in (signal.SIGINT,signal.SIGTERM):
         signal.signal(sig,interrupt)
-    with FileLock(str(args.repo/'tmp'/(OUTPUT+'.runner.lock')),timeout=0):
+    with FileLock(str(args.repo/'tmp'/(output_name+'.runner.lock')),timeout=0):
         try:
             run(args,output)
         except BaseException:

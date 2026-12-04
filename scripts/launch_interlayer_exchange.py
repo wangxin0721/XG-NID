@@ -15,12 +15,14 @@ from sync_server_outputs import lfs_environment
 
 
 OUTPUT = 'interlayer_exchange_v1_r1'
+REVIEW_OUTPUT = 'interlayer_exchange_200_v1'
 
 
 def launch(args):
     code = Path(__file__).resolve().parents[1]
     repo = args.repo.resolve()
-    root = repo/'outputs'/OUTPUT
+    output_name = REVIEW_OUTPUT if args.extend_200 else OUTPUT
+    root = repo/'outputs'/output_name
     receipts = root/'publication'
     receipts.mkdir(parents=True,exist_ok=True)
     (repo/'tmp').mkdir(exist_ok=True)
@@ -35,7 +37,7 @@ def launch(args):
         if child is not None and child.poll() is None:
             os.killpg(child.pid,signum) if os.name=='posix' else child.terminate()
 
-    with FileLock(str(repo/'tmp'/(OUTPUT+'.launcher.lock')),timeout=0):
+    with FileLock(str(repo/'tmp'/(output_name+'.launcher.lock')),timeout=0):
         handlers = {sig:signal.signal(sig,stop) for sig in (signal.SIGINT,signal.SIGTERM)}
         try:
             if args.publish_only:
@@ -51,6 +53,8 @@ def launch(args):
                     command += ['--data-root',str(args.data_root.resolve())]
                 if args.preflight_only:
                     command.append('--preflight-only')
+                if args.extend_200:
+                    command.append('--extend-200')
                 with (receipts/'training.log').open('ab',buffering=0) as log:
                     child = subprocess.Popen(command,cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT,
                                              start_new_session=os.name=='posix')
@@ -72,15 +76,17 @@ def launch(args):
             try:
                 if status==0 or not args.publish_only:
                     env['PATH'] = lfs_environment(repo)['PATH']
-                    commit = publish_snapshot(code,repo,receipts,env,args.remote,phase,output_name=OUTPUT)
+                    commit = publish_snapshot(code,repo,receipts,env,args.remote,phase,output_name=output_name)
                 if status == 0:
                     phase = 'audit'
                     cmd = [sys.executable,'-B',str(code/'scripts/audit_interlayer_exchange.py'),'--repo',str(repo),
                            '--commit',commit,'--remote',args.remote,'--output',str(receipts/'github_audit.json')]
+                    if args.extend_200:
+                        cmd.append('--extend-200')
                     with (receipts/'audit.log').open('wb') as log:
                         subprocess.run(cmd,cwd=repo,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
                     phase = 'audit_receipt'
-                    publish_snapshot(code,repo,receipts,env,args.remote,phase,output_name=OUTPUT)
+                    publish_snapshot(code,repo,receipts,env,args.remote,phase,output_name=output_name)
             except BaseException as exc:
                 publication_error = 1
                 write(receipts/'publication_failure.json',{'stage':phase,'error':repr(exc),'screen_exit_code':status})
@@ -88,7 +94,7 @@ def launch(args):
             finally:
                 for sig,handler in handlers.items():
                     signal.signal(sig,handler)
-            write(repo/'tmp'/(OUTPUT+'.launcher_exit.json'),{'exit_code':status or publication_error,
+            write(repo/'tmp'/(output_name+'.launcher_exit.json'),{'exit_code':status or publication_error,
                   'screen_exit_code':status,'publication_error':publication_error})
     return status or publication_error
 
@@ -98,7 +104,11 @@ if __name__ == '__main__':
     p.add_argument('--repo',type=Path,required=True)
     p.add_argument('--data-root',type=Path)
     p.add_argument('--remote',default='git@github.com:wangxin0721/XG-NID.git')
+    p.add_argument('--extend-200',action='store_true')
     group = p.add_mutually_exclusive_group()
     group.add_argument('--preflight-only',action='store_true')
     group.add_argument('--publish-only',action='store_true')
-    sys.exit(launch(p.parse_args()))
+    args = p.parse_args()
+    if args.extend_200 and args.preflight_only:
+        p.error('--extend-200 resumes the audited parent, so --preflight-only is inapplicable')
+    sys.exit(launch(args))
