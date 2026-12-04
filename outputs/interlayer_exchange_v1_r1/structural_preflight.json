@@ -1,0 +1,227 @@
+{
+  "zero_residual": true,
+  "sample_isolation": true,
+  "empty_packet_bypass": true,
+  "nonuniform_packet_attention": true,
+  "C1_branch_independent": true,
+  "batch_samples": 48,
+  "source_score_comparison": {
+    "rtol": 1e-05,
+    "atol": 1e-05,
+    "reference_repeat": {
+      "passed": true,
+      "bitwise_equal": false,
+      "max_abs_log_probability_difference": 7.62939453125e-06,
+      "argmax_differences": 0
+    },
+    "arms": {
+      "C0": {
+        "passed": true,
+        "bitwise_equal": false,
+        "max_abs_log_probability_difference": 7.62939453125e-06,
+        "argmax_differences": 0
+      },
+      "C1": {
+        "passed": true,
+        "bitwise_equal": false,
+        "max_abs_log_probability_difference": 7.62939453125e-06,
+        "argmax_differences": 0
+      },
+      "C2": {
+        "passed": true,
+        "bitwise_equal": false,
+        "max_abs_log_probability_difference": 7.62939453125e-06,
+        "argmax_differences": 0
+      },
+      "C3": {
+        "passed": true,
+        "bitwise_equal": false,
+        "max_abs_log_probability_difference": 7.62939453125e-06,
+        "argmax_differences": 0
+      }
+    }
+  },
+  "optimizer_updates": 0,
+  "gradient_norms": {
+    "C0": {
+      "zero_residual_projection_gradients": {},
+      "after_opening_projection_gradients": {
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_src.weight": 2.100564956665039,
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_dst.weight": 3.992180452883076e-08,
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_edge.weight": 0.002476080786436796,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_src.weight": 0.7275243401527405,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_dst.weight": 0.0,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_edge.weight": 0.0,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_src.weight": 1.236762285232544,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_dst.weight": 1.995523319919812e-07,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_edge.weight": 4.171109321760014e-05,
+        "cross_layer.weight": 4.981760501861572,
+        "packet_pool.query.weight": 0.023158617317676544,
+        "packet_pool.key.weight": 0.006387700326740742,
+        "fusion.flow_projection.weight": 0.68571537733078,
+        "fusion.packet_projection.weight": 1.2742093801498413,
+        "fusion.gate.0.weight": 0.6939501762390137,
+        "fusion.gate.2.weight": 1.3165408372879028,
+        "fusion.shared_head.0.weight": 0.6899293065071106,
+        "fusion.shared_head.2.weight": 0.6958906054496765,
+        "readout.edge.weight": 1.512131690979004,
+        "readout.query.weight": 0.03729279339313507,
+        "readout.output.weight": 0.1655830293893814,
+        "readout.context.weight": 0.06650879234075546
+      }
+    },
+    "C1": {
+      "zero_residual_projection_gradients": {
+        "exchange.flow_output.weight": 5.488612941917381e-08,
+        "exchange.packet_output.weight": 0.5885363817214966
+      },
+      "after_opening_projection_gradients": {
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_src.weight": 2.266303300857544,
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_dst.weight": 3.0599760947325194e-08,
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_edge.weight": 0.0025121066719293594,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_src.weight": 0.7768279314041138,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_dst.weight": 0.0,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_edge.weight": 0.0,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_src.weight": 1.3372604846954346,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_dst.weight": 1.798292430521542e-07,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_edge.weight": 3.567575186025351e-05,
+        "cross_layer.weight": 5.354043960571289,
+        "packet_pool.query.weight": 0.02324279397726059,
+        "packet_pool.key.weight": 0.006990931462496519,
+        "fusion.flow_projection.weight": 0.7746908068656921,
+        "fusion.packet_projection.weight": 1.347416877746582,
+        "fusion.gate.0.weight": 0.7327712774276733,
+        "fusion.gate.2.weight": 1.5076158046722412,
+        "fusion.shared_head.0.weight": 0.74922114610672,
+        "fusion.shared_head.2.weight": 0.7531318068504333,
+        "readout.edge.weight": 1.593482494354248,
+        "readout.query.weight": 0.053697776049375534,
+        "readout.output.weight": 0.1723216325044632,
+        "readout.context.weight": 0.07233159244060516,
+        "exchange.query.weight": 2.1330417432352533e-09,
+        "exchange.key.weight": 0.013996158726513386,
+        "exchange.value.weight": 0.04834893345832825,
+        "exchange.condition.weight": 0.003603279124945402,
+        "exchange.flow_output.weight": 4.146152221551347e-08,
+        "exchange.packet_output.weight": 0.6204817295074463
+      }
+    },
+    "C2": {
+      "zero_residual_projection_gradients": {
+        "exchange.flow_output.weight": 1.128273367881775,
+        "exchange.packet_output.weight": 0.5883371829986572
+      },
+      "after_opening_projection_gradients": {
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_src.weight": 1.6383299827575684,
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_dst.weight": 2.7943267699725993e-09,
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_edge.weight": 0.0008656028658151627,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_src.weight": 0.5937362313270569,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_dst.weight": 0.0,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_edge.weight": 0.0,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_src.weight": 1.0287606716156006,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_dst.weight": 4.783029083910151e-08,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_edge.weight": 1.5339863239205442e-05,
+        "cross_layer.weight": 4.078923225402832,
+        "packet_pool.query.weight": 0.0070968554355204105,
+        "packet_pool.key.weight": 0.004499627277255058,
+        "fusion.flow_projection.weight": 0.5603178143501282,
+        "fusion.packet_projection.weight": 1.0200778245925903,
+        "fusion.gate.0.weight": 0.49321702122688293,
+        "fusion.gate.2.weight": 0.9943868517875671,
+        "fusion.shared_head.0.weight": 0.5829833745956421,
+        "fusion.shared_head.2.weight": 0.5757635235786438,
+        "readout.edge.weight": 1.2184712886810303,
+        "readout.query.weight": 0.027844740077853203,
+        "readout.output.weight": 0.13241027295589447,
+        "readout.context.weight": 0.041593268513679504,
+        "exchange.query.weight": 0.0882115364074707,
+        "exchange.key.weight": 0.021711399778723717,
+        "exchange.value.weight": 0.07887348532676697,
+        "exchange.condition.weight": 0.007367950864136219,
+        "exchange.flow_output.weight": 0.8781413435935974,
+        "exchange.packet_output.weight": 0.4710312485694885
+      }
+    },
+    "C3": {
+      "zero_residual_projection_gradients": {
+        "exchange.flow_output.weight": 6.140179209523922e-08,
+        "exchange.packet_output.weight": 0.585330069065094
+      },
+      "after_opening_projection_gradients": {
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_src.weight": 2.278242588043213,
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_dst.weight": 1.0731963762111718e-08,
+        "flow_encoder.convs2.convs.<packet___rev_contain___flow>.lin_edge.weight": 0.0025082461070269346,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_src.weight": 0.7790922522544861,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_dst.weight": 0.0,
+        "packet_encoder.convs2.convs.<flow___contain___packet>.lin_edge.weight": 0.0,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_src.weight": 1.3425064086914062,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_dst.weight": 1.0480484746722141e-07,
+        "packet_encoder.convs2.convs.<packet___link___packet>.lin_edge.weight": 7.726663898210973e-05,
+        "cross_layer.weight": 5.375393867492676,
+        "packet_pool.query.weight": 0.023150477558374405,
+        "packet_pool.key.weight": 0.007023010868579149,
+        "fusion.flow_projection.weight": 0.7811172604560852,
+        "fusion.packet_projection.weight": 1.3504514694213867,
+        "fusion.gate.0.weight": 0.7344112992286682,
+        "fusion.gate.2.weight": 1.518614411354065,
+        "fusion.shared_head.0.weight": 0.7524797320365906,
+        "fusion.shared_head.2.weight": 0.7573868632316589,
+        "readout.edge.weight": 1.5968623161315918,
+        "readout.query.weight": 0.05468078702688217,
+        "readout.output.weight": 0.17253686487674713,
+        "readout.context.weight": 0.07268577814102173,
+        "exchange.query.weight": 0.004500523675233126,
+        "exchange.key.weight": 0.01418694294989109,
+        "exchange.value.weight": 0.047944340854883194,
+        "exchange.condition.weight": 0.005454857833683491,
+        "exchange.flow_output.weight": 4.9102940380407745e-08,
+        "exchange.packet_output.weight": 0.6167919039726257
+      }
+    }
+  },
+  "passed": true,
+  "device": "cuda:0",
+  "test_graph_loads": 0,
+  "binding": {
+    "protocol_sha256": "6f1d34e8bbdee7cb4846b99c75c96134e14b15dd1e2ac15a5f7c10f6c6436918",
+    "source": {
+      "backbone_seed": 42,
+      "frozen_c_sha256": "c29a6433880f6e5ad8a45d387abef07cf54f895277f9f89b313edecfa7feedc6",
+      "split_id": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+      "manifest_sha256": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+      "validation_digest": "396bd22c4004ecf6d283ac36f99ddada3845038ccd7d365a82e46208b1cc0974"
+    },
+    "backbone_seed": 42,
+    "source_weights": {
+      "base_C": "3070acd40203ee3a3944dc5805452eb3a2d73218aa24b31379bdfd5cbb523568",
+      "frozen_single": "004d35cf5e89fb998c30ded1c97b6daf49e8e9b92a487f33282b8ef21fad88ab",
+      "joint_single": "95a9cdca596c129236c4678070fa45ec5e2bf19754f61a67d382ba19987ebcd5",
+      "joint_ordered": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c"
+    },
+    "graph_root": "/home/nzxn/下载/WX/load/XG-NID/data/processed/CICIoT2023_processed/processed",
+    "environment": {
+      "python": "3.9.23",
+      "torch": "2.3.1+cu118",
+      "pyg": "2.5.3",
+      "cuda": "11.8",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "device": "Tesla T4"
+    },
+    "input_sha256": {
+      "data/processed/ciciot2023_grouped_input_v1/split.json": "2f6a7c307121454b881520379f0a298b7e2a179b1db4a7cb03741b7f648a774a",
+      "outputs/joint_cross_layer_query_s42_v1/C/best.pt": "3070acd40203ee3a3944dc5805452eb3a2d73218aa24b31379bdfd5cbb523568",
+      "outputs/joint_cross_layer_query_s42_v1/C/metrics.json": "834f4b9cd970ab41be54599a7e73cbaa5fd1469ac5201912ee366d34565a0039",
+      "outputs/joint_cross_layer_query_s42_v1/C/validation_predictions.jsonl.gz": "91d7765e52a9eca289f3bf0591bcaa06090bb6b1e2ac2319958ffe8df6a7028f",
+      "data/processed/ciciot2023_grouped_input_v1/samples.jsonl": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827"
+    },
+    "sample_identity_sha256": {
+      "train": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+      "val": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de"
+    },
+    "eval_batch_size": 16,
+    "screen_protocol_sha256": "0af551ad8da7d524359d812662e4ab6bfc7b83cd4564543ec3fa757ecf3ec3da",
+    "fixed_train_sha256": "cff1a6eaa5879d3ec9507853c81871f48756f339e6761468c771238c221bd11f",
+    "source_state_sha256": "b65430d3a7ff20af0e30c3517ef63f04f1b42b33cd8808ce189118aeb3af9f1e",
+    "common_error_cohort_sha256": "f6ee40776a4bae9ae53349b4c92ba2c63e40d01b19f6249a43aee310a429aee6"
+  }
+}
