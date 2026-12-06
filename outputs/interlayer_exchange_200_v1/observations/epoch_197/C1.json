@@ -1,0 +1,231 @@
+{
+  "accuracy": 0.9837126282909415,
+  "macro_f1": 0.9778654853690635,
+  "weighted_f1": 0.9837356522630742,
+  "per_class": {
+    "Benign": {
+      "precision": 0.9691923397169026,
+      "recall": 0.9744663038928422,
+      "f1-score": 0.9718221665623044,
+      "support": 2389
+    },
+    "WebBased": {
+      "precision": 0.9205776173285198,
+      "recall": 0.9375,
+      "f1-score": 0.9289617486338798,
+      "support": 544
+    },
+    "Spoofing": {
+      "precision": 0.9682448036951501,
+      "recall": 0.9643473260494537,
+      "f1-score": 0.9662921348314607,
+      "support": 1739
+    },
+    "Recon": {
+      "precision": 0.9845542806707855,
+      "recall": 0.979367866549605,
+      "f1-score": 0.9819542253521126,
+      "support": 2278
+    },
+    "Mirai": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 2400
+    },
+    "Dos": {
+      "precision": 0.9966101694915255,
+      "recall": 0.9966101694915255,
+      "f1-score": 0.9966101694915255,
+      "support": 1475
+    },
+    "DDos": {
+      "precision": 0.9995805369127517,
+      "recall": 0.9979061976549414,
+      "f1-score": 0.998742665549036,
+      "support": 2388
+    },
+    "BruteForce": {
+      "precision": 0.9785407725321889,
+      "recall": 0.9785407725321889,
+      "f1-score": 0.9785407725321889,
+      "support": 233
+    }
+  },
+  "confusion_matrix": [
+    [
+      2328,
+      12,
+      41,
+      6,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      9,
+      510,
+      5,
+      16,
+      0,
+      2,
+      0,
+      2
+    ],
+    [
+      48,
+      7,
+      1677,
+      5,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      14,
+      22,
+      9,
+      2231,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2400,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      4,
+      0,
+      1470,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      4,
+      0,
+      0,
+      2383,
+      0
+    ],
+    [
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      228
+    ]
+  ],
+  "samples": 13446,
+  "nll": 0.18415543108141258,
+  "source_comparison": {
+    "counts": {
+      "repaired": 28,
+      "regressed": 37,
+      "wrong_changed": 10
+    },
+    "per_class": {
+      "Benign": {
+        "repaired": 9,
+        "regressed": 5,
+        "wrong_changed": 2
+      },
+      "WebBased": {
+        "repaired": 6,
+        "regressed": 14,
+        "wrong_changed": 0
+      },
+      "Spoofing": {
+        "repaired": 4,
+        "regressed": 10,
+        "wrong_changed": 3
+      },
+      "Recon": {
+        "repaired": 7,
+        "regressed": 7,
+        "wrong_changed": 2
+      },
+      "Mirai": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      },
+      "Dos": {
+        "repaired": 2,
+        "regressed": 0,
+        "wrong_changed": 0
+      },
+      "DDos": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 1
+      },
+      "BruteForce": {
+        "repaired": 0,
+        "regressed": 1,
+        "wrong_changed": 2
+      }
+    }
+  },
+  "fixed_train_nll": 0.009998668492870788,
+  "parameter_delta": {
+    "flow_encoder": {
+      "absolute_l2": 2.2930500428261364,
+      "relative_l2": 0.028927428547965067,
+      "changed_elements": 8703
+    },
+    "packet_encoder": {
+      "absolute_l2": 0.0,
+      "relative_l2": 0.0,
+      "changed_elements": 0
+    },
+    "packet2": {
+      "absolute_l2": 2.740057679924195,
+      "relative_l2": 0.10140180344418091,
+      "changed_elements": 12671
+    },
+    "cross_layer": {
+      "absolute_l2": 1.1884922159713003,
+      "relative_l2": 0.1414407506193052,
+      "changed_elements": 8256
+    },
+    "packet_pool": {
+      "absolute_l2": 1.1993118967982872,
+      "relative_l2": 0.607399728858128,
+      "changed_elements": 1024
+    },
+    "fusion": {
+      "absolute_l2": 2.471691295332877,
+      "relative_l2": 0.11824817617096771,
+      "changed_elements": 7144
+    },
+    "readout": {
+      "absolute_l2": 2.3248088279747576,
+      "relative_l2": 0.1109151614022432,
+      "changed_elements": 3728
+    },
+    "exchange": {
+      "absolute_l2": 2.0816568220798968,
+      "relative_l2": 0.45013615521396394,
+      "changed_elements": 5568
+    }
+  }
+}

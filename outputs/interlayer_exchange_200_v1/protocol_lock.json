@@ -1,0 +1,116 @@
+{
+  "code_commit": "3e92dcbb3bb87daf49a952f62dc3f6d279a6f188",
+  "code_sha256": {
+    "src/xgnid/interlayer_exchange.py": "eb8e149f378236c9799dad970f6999bf83d4113b6fe043e9dcb83d7f600bbfe6",
+    "scripts/run_interlayer_exchange.py": "f0cb5c0ce433a2546b64fb14d3b48b5d810d545d090e2e0292f0d7c4d22a979a",
+    "scripts/audit_interlayer_exchange.py": "404665199de401f037069f369d22abb6b439a4acfac57bba46359a68b84dd52b",
+    "scripts/launch_interlayer_exchange.py": "81a48760902eae43680cfb4ab4d9c72949702bab33fc900b0a8369347784a9c5",
+    "scripts/launch_interlayer_exchange.sh": "fe8de5a7848db866c357cd9cc2df2edc21667928f486f5a0320b1b5faab3aaa2",
+    "scripts/test_interlayer_exchange.py": "38592d79eee86075281a1d0d785ee00b8b4e27a114f3c472e1dc7e5d5726aab8",
+    "scripts/launch_representation_diagnosis.py": "9dedecd1c681c93d6b36686bf866fce7419e0df123e5b733a60287c1cfc59c40",
+    "scripts/flow_packet_node_training.py": "bb022108e412f6d173d2d35eed9eda0d9bef02a15b8153452019abc8c7defa66",
+    "scripts/joint_transition_training.py": "cd3f5147b70d08fa03e726541fc9a1dc1c23c297ed0af3f06fc1ed942cd6865e",
+    "scripts/node_training_diagnostic.py": "68b78dc989eccdc3b5f7a4cc923143f725243bcbd03af0ab08e14f5261eaa406",
+    "configs/interlayer_exchange_v1.json": "a0d21bc0f4ff0b893dbf856f5d24eddd110d92dfe1aafd8240be15eabf328a67",
+    "docs/interlayer_exchange_v1.md": "2f4bf721a592d1ddd4daac825854481e3b6ac106bef81002b883eb21e33528b6",
+    "scripts/interlayer_exchange_extension.py": "b0e85c0fea53ea7b69ca81afd42c363a21965b6a9d47f2c249ccb90c1a7d4ea2",
+    "configs/interlayer_exchange_200_v1.json": "291c3e957b88fe5268de5306c954c11aa0dfcfb4cc60a181019de2bb5bf7b942",
+    "docs/interlayer_exchange_200_v1.md": "3d3ec0be322408d3abfa6c4dbc6b0323940b73edb83b79154ed7305c85b2b8f4"
+  },
+  "settings": {
+    "schema": "xgnid.interlayer-exchange.v1",
+    "backbone_seed": 42,
+    "sampling_seed": 42,
+    "module_seed": 42,
+    "arms": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "mode": "flow_queries_packets_then_packetwise_conditioned_gate",
+    "input_width": 64,
+    "interaction_width": 16,
+    "new_parameters_each_of_C1_C2_C3": 5568,
+    "epochs": 200,
+    "training_samples": 107621,
+    "validation_samples": 13446,
+    "batch_size": 512,
+    "eval_batch_size": 16,
+    "workers": 0,
+    "updates_per_epoch": 211,
+    "updates_per_arm": 42200,
+    "total_updates": 168800,
+    "diagnostic_samples_per_class": 64,
+    "diagnostic_sampling_seed": 420064,
+    "learning_rate": 0.0001,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "weight_decay": 0.0,
+    "loss": "eight_class_nll",
+    "common_trainable_prefixes": [
+      "flow_encoder.convs2.convs.<packet___rev_contain___flow>.",
+      "packet_encoder.convs2.convs.<flow___contain___packet>.",
+      "packet_encoder.convs2.convs.<packet___link___packet>.",
+      "cross_layer.",
+      "packet_pool.",
+      "readout.",
+      "fusion."
+    ],
+    "selection": "full_validation_macro_f1_earliest_exact_tie_including_epoch_zero",
+    "field_audit": {
+      "visible_csv_flow_fields": 82,
+      "groups_by_prefix": {
+        "src2dst_": 19,
+        "dst2src_": 19,
+        "bidirectional_": 8,
+        "Rolling_": 27,
+        "proto_": 5,
+        "Exp_": 2
+      },
+      "remaining_fields": [
+        "packet_size_variation",
+        "Unique_Ports_In_SourceDestinationIP"
+      ],
+      "csv_header_sha256": "d2667fe68a25e98814b214629a90f10ff8a901a5c8adffef0f24cfcdb9c2f9da",
+      "reconstructed_training_csv_rows": 64,
+      "reconstructed_matches_to_locked_train_node_hash": 0,
+      "field_order_bound_to_locked_graphs": false,
+      "single_flow_graphs_in_representation_diagnosis": 14470,
+      "diagnosis_audited_result_commit": "9200c0a077c3b7588ffdb64339d38fbd2be5edd2"
+    },
+    "minimum_gain_pp": 0.1,
+    "historical_p1_percent": 97.951719,
+    "focus_classes": [
+      "Benign",
+      "Spoofing",
+      "WebBased",
+      "Recon",
+      "BruteForce"
+    ],
+    "maximum_class_drop_pp": 0.2,
+    "planned_cumulative_epochs": 200,
+    "planned_extended_gain_pp": 0.1,
+    "automatic_extension": false,
+    "test_access": false
+  },
+  "budget_review": {
+    "schema": "xgnid.interlayer-exchange.budget-review.v1",
+    "parent_output": "interlayer_exchange_v1_r1",
+    "parent_result_commit": "cbe14e036a0d5a222a9fbd9f99e84ce53943373d",
+    "parent_receipt_commit": "106b2126f8d72be16e65cd4717f12f64947ae4b9",
+    "parent_code_commit": "04af50a94ac04828ebba9d110e3b2c14618b5d6d",
+    "parent_recovery_sha256": "e95836b3e39d193494520d2d1268d19ee2f94f05f59c65a05edde78639461a8a",
+    "parent_epoch": 50,
+    "parent_updates_per_arm": 10550,
+    "cumulative_epochs": 200,
+    "cumulative_updates_per_arm": 42200,
+    "cumulative_total_updates": 168800,
+    "additional_total_updates": 126600,
+    "minimum_gain_pp": 0.1,
+    "test_access": false
+  }
+}

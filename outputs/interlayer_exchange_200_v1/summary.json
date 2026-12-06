@@ -1,0 +1,1236 @@
+{
+  "schema": "xgnid.interlayer-exchange.v1",
+  "settings": {
+    "schema": "xgnid.interlayer-exchange.v1",
+    "backbone_seed": 42,
+    "sampling_seed": 42,
+    "module_seed": 42,
+    "arms": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "mode": "flow_queries_packets_then_packetwise_conditioned_gate",
+    "input_width": 64,
+    "interaction_width": 16,
+    "new_parameters_each_of_C1_C2_C3": 5568,
+    "epochs": 200,
+    "training_samples": 107621,
+    "validation_samples": 13446,
+    "batch_size": 512,
+    "eval_batch_size": 16,
+    "workers": 0,
+    "updates_per_epoch": 211,
+    "updates_per_arm": 42200,
+    "total_updates": 168800,
+    "diagnostic_samples_per_class": 64,
+    "diagnostic_sampling_seed": 420064,
+    "learning_rate": 0.0001,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "weight_decay": 0.0,
+    "loss": "eight_class_nll",
+    "common_trainable_prefixes": [
+      "flow_encoder.convs2.convs.<packet___rev_contain___flow>.",
+      "packet_encoder.convs2.convs.<flow___contain___packet>.",
+      "packet_encoder.convs2.convs.<packet___link___packet>.",
+      "cross_layer.",
+      "packet_pool.",
+      "readout.",
+      "fusion."
+    ],
+    "selection": "full_validation_macro_f1_earliest_exact_tie_including_epoch_zero",
+    "field_audit": {
+      "visible_csv_flow_fields": 82,
+      "groups_by_prefix": {
+        "src2dst_": 19,
+        "dst2src_": 19,
+        "bidirectional_": 8,
+        "Rolling_": 27,
+        "proto_": 5,
+        "Exp_": 2
+      },
+      "remaining_fields": [
+        "packet_size_variation",
+        "Unique_Ports_In_SourceDestinationIP"
+      ],
+      "csv_header_sha256": "d2667fe68a25e98814b214629a90f10ff8a901a5c8adffef0f24cfcdb9c2f9da",
+      "reconstructed_training_csv_rows": 64,
+      "reconstructed_matches_to_locked_train_node_hash": 0,
+      "field_order_bound_to_locked_graphs": false,
+      "single_flow_graphs_in_representation_diagnosis": 14470,
+      "diagnosis_audited_result_commit": "9200c0a077c3b7588ffdb64339d38fbd2be5edd2"
+    },
+    "minimum_gain_pp": 0.1,
+    "historical_p1_percent": 97.951719,
+    "focus_classes": [
+      "Benign",
+      "Spoofing",
+      "WebBased",
+      "Recon",
+      "BruteForce"
+    ],
+    "maximum_class_drop_pp": 0.2,
+    "planned_cumulative_epochs": 200,
+    "planned_extended_gain_pp": 0.1,
+    "automatic_extension": false,
+    "test_access": false
+  },
+  "metrics": {
+    "Ordered": {
+      "accuracy": 0.9843819723337796,
+      "macro_f1": 0.9791403291717622,
+      "weighted_f1": 0.9844226528462848,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9168141592920354,
+          "recall": 0.9522058823529411,
+          "f1-score": 0.9341749323715058,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9845542806707855,
+          "recall": 0.979367866549605,
+          "f1-score": 0.9819542253521126,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          518,
+          4,
+          13,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.13456574229618218,
+      "source_comparison": {
+        "counts": {
+          "repaired": 0,
+          "regressed": 0,
+          "wrong_changed": 0
+        },
+        "per_class": {
+          "Benign": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "WebBased": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Spoofing": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Recon": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Mirai": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Dos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "DDos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "BruteForce": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          }
+        }
+      }
+    },
+    "C0": {
+      "accuracy": 0.9843819723337796,
+      "macro_f1": 0.9791403291717622,
+      "weighted_f1": 0.9844226528462848,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9168141592920354,
+          "recall": 0.9522058823529411,
+          "f1-score": 0.9341749323715058,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9845542806707855,
+          "recall": 0.979367866549605,
+          "f1-score": 0.9819542253521126,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          518,
+          4,
+          13,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.13456574183955983,
+      "source_comparison": {
+        "counts": {
+          "repaired": 0,
+          "regressed": 0,
+          "wrong_changed": 0
+        },
+        "per_class": {
+          "Benign": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "WebBased": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Spoofing": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Recon": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Mirai": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Dos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "DDos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "BruteForce": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          }
+        }
+      }
+    },
+    "C1": {
+      "accuracy": 0.9843819723337796,
+      "macro_f1": 0.9791403291717622,
+      "weighted_f1": 0.9844226528462848,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9168141592920354,
+          "recall": 0.9522058823529411,
+          "f1-score": 0.9341749323715058,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9845542806707855,
+          "recall": 0.979367866549605,
+          "f1-score": 0.9819542253521126,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          518,
+          4,
+          13,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.13456574160624432,
+      "source_comparison": {
+        "counts": {
+          "repaired": 0,
+          "regressed": 0,
+          "wrong_changed": 0
+        },
+        "per_class": {
+          "Benign": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "WebBased": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Spoofing": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Recon": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Mirai": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Dos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "DDos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "BruteForce": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          }
+        }
+      }
+    },
+    "C2": {
+      "accuracy": 0.9843819723337796,
+      "macro_f1": 0.9791403291717622,
+      "weighted_f1": 0.9844226528462848,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9168141592920354,
+          "recall": 0.9522058823529411,
+          "f1-score": 0.9341749323715058,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9845542806707855,
+          "recall": 0.979367866549605,
+          "f1-score": 0.9819542253521126,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          518,
+          4,
+          13,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.13456574256974,
+      "source_comparison": {
+        "counts": {
+          "repaired": 0,
+          "regressed": 0,
+          "wrong_changed": 0
+        },
+        "per_class": {
+          "Benign": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "WebBased": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Spoofing": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Recon": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Mirai": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Dos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "DDos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "BruteForce": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          }
+        }
+      }
+    },
+    "C3": {
+      "accuracy": 0.9843819723337796,
+      "macro_f1": 0.9791403291717622,
+      "weighted_f1": 0.9844226528462848,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9168141592920354,
+          "recall": 0.9522058823529411,
+          "f1-score": 0.9341749323715058,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9845542806707855,
+          "recall": 0.979367866549605,
+          "f1-score": 0.9819542253521126,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          518,
+          4,
+          13,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.13456574183232176,
+      "source_comparison": {
+        "counts": {
+          "repaired": 0,
+          "regressed": 0,
+          "wrong_changed": 0
+        },
+        "per_class": {
+          "Benign": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "WebBased": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Spoofing": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Recon": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Mirai": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "Dos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "DDos": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          },
+          "BruteForce": {
+            "repaired": 0,
+            "regressed": 0,
+            "wrong_changed": 0
+          }
+        }
+      }
+    }
+  },
+  "models": {
+    "Ordered": {
+      "best_epoch": 0,
+      "updates": 0,
+      "new_parameters": 0
+    },
+    "C0": {
+      "best_epoch": 0,
+      "updates": 42200,
+      "new_parameters": 0,
+      "training_seconds": 7911.845795583446
+    },
+    "C1": {
+      "best_epoch": 0,
+      "updates": 42200,
+      "new_parameters": 5568,
+      "training_seconds": 8749.92287427187
+    },
+    "C2": {
+      "best_epoch": 0,
+      "updates": 42200,
+      "new_parameters": 5568,
+      "training_seconds": 9018.105872744229
+    },
+    "C3": {
+      "best_epoch": 0,
+      "updates": 42200,
+      "new_parameters": 5568,
+      "training_seconds": 9081.811419985723
+    }
+  },
+  "comparisons": {
+    "C0-Ordered": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "C1-Ordered": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "C2-Ordered": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "C3-Ordered": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "C2-C0": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "C2-C1": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "C3-C0": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "C3-C1": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "C3-C2": {
+      "delta_macro_f1_pp": 0.0,
+      "counts": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    }
+  },
+  "original_common_errors": {
+    "shared_173": {
+      "C0": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      },
+      "C1": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      },
+      "C2": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      },
+      "C3": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    },
+    "focus_72": {
+      "C0": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      },
+      "C1": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      },
+      "C2": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      },
+      "C3": {
+        "repaired": 0,
+        "regressed": 0,
+        "wrong_changed": 0
+      }
+    }
+  },
+  "historical_reference_macro_f1_percent": {
+    "P1": 97.95171890268803,
+    "T0": 97.94076128956016
+  },
+  "decision": {
+    "best_noninteraction_control": "C0",
+    "candidates": {
+      "C2": {
+        "gain_over_best_control_pp": 0.0,
+        "gain_over_p1_pp": -0.037686082823782385,
+        "class_drop_vs_ordered_pp": {
+          "Benign": 0.0,
+          "Spoofing": 0.0,
+          "WebBased": 0.0,
+          "Recon": 0.0,
+          "BruteForce": 0.0
+        },
+        "promote": false
+      },
+      "C3": {
+        "gain_over_best_control_pp": 0.0,
+        "gain_over_p1_pp": -0.037686082823782385,
+        "class_drop_vs_ordered_pp": {
+          "Benign": 0.0,
+          "Spoofing": 0.0,
+          "WebBased": 0.0,
+          "Recon": 0.0,
+          "BruteForce": 0.0
+        },
+        "promote": false
+      }
+    },
+    "C3_minus_C2_pp": 0.0,
+    "extension_started": true
+  },
+  "test_evaluated": false,
+  "budget_review": {
+    "passed": true,
+    "parent_result_commit": "cbe14e036a0d5a222a9fbd9f99e84ce53943373d",
+    "parent_receipt_commit": "106b2126f8d72be16e65cd4717f12f64947ae4b9",
+    "parent_recovery_sha256": "e95836b3e39d193494520d2d1268d19ee2f94f05f59c65a05edde78639461a8a",
+    "start_completed_epoch": 50,
+    "start_updates_per_arm": 10550,
+    "next_epoch": 51,
+    "parent_history_sha256": "d716ee5575c2ea4a4ad58a97967606ac532c515ec5d60678e81090aec06fc243",
+    "parent_sampler_order_sha256": "7a6771352b56984fe788e40f985505527557b8c989b3411c290055bdeae864d5",
+    "restored": [
+      "last_weights",
+      "Adam",
+      "Python/NumPy/CPU/CUDA RNG",
+      "sampler generator/order/cursor",
+      "best checkpoints",
+      "epoch ledger"
+    ],
+    "training_partitions": [
+      "train",
+      "val"
+    ],
+    "prior_screen_promoted": false
+  }
+}
