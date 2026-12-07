@@ -1,0 +1,116 @@
+{
+  "train": {
+    "binding": {
+      "code_commit": "aa17c05503a9afa77a4e3d4e52301c251700a679",
+      "code_sha256": {
+        "configs/class_query_screen_v1.json": "76e935d6a086d30146de0d1c370e2d85b5c8a28996b077615fdb2afcd60b1fd2",
+        "scripts/run_class_query_screen.py": "f22ac3802e888dc7e324cbfbc10ec4087eb3b8bba75b9d09dfe256bf63bc981b",
+        "scripts/class_query_screen_cache.py": "df74f083368e89004116e2e85d5f008b2f082c3d9ef99e600d5ed09fe93dd36c",
+        "scripts/run_class_query_preflight.py": "f321d411d5a520952452fde1fde71c7800bcf62d2c28e583ef008582db6431d6",
+        "src/xgnid/class_query_preflight.py": "1f29916c9feff8fb1e1c0461a706b7cd358f5825c6ebbdc17800fb44b02fddee",
+        "scripts/conditional_complement_training.py": "f7343860b41f78fe6f0c368eefe51fc32f3c2e229368fcf7ebe66e4ca4f19cdd",
+        "scripts/launch_class_query_screen.sh": "18098b062578a92d640759ccbf150b0e9c2bc065814f845572f1f4364f9ca491"
+      },
+      "settings_sha256": "6d8e3b12b5d92595396afa7f8ac47067da05d24e6974ec6d8074a8b1aee033a9",
+      "preflight_audit_commit": "695b8ae1d2062b298cd6cf46df965d22e185f7fc",
+      "weights": {
+        "Ordered": "b65430d3a7ff20af0e30c3517ef63f04f1b42b33cd8808ce189118aeb3af9f1e",
+        "Flow_head": "154d5085923a99022503e5ef1bcb6ad8b5266865fbb39051cc2c2a769cbd16cd",
+        "Q0": "e7e79dd90af04bea3d3ae5ac8f6c339d3980d069176703138b980e105b15de79",
+        "Q1": "0cc5dfec8556159e62d69033014ba68ea1deaa43f1bae8385541195613baeba9",
+        "Q2": "0cc5dfec8556159e62d69033014ba68ea1deaa43f1bae8385541195613baeba9"
+      },
+      "cohort_sha256": {
+        "val": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+        "train": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755"
+      },
+      "frozen_sources": {
+        "code_commit": "775226970a284b1e41c2f138835ac406bfc393a8",
+        "code_sha256": {
+          "scripts/run_class_query_preflight.py": "f321d411d5a520952452fde1fde71c7800bcf62d2c28e583ef008582db6431d6",
+          "src/xgnid/class_query_preflight.py": "1f29916c9feff8fb1e1c0461a706b7cd358f5825c6ebbdc17800fb44b02fddee",
+          "scripts/launch_class_query_preflight.sh": "c6e74695aff88cbd7cc14f0f787b3db05835c3c9f02e9829c46d109c4caeb21d"
+        },
+        "stage0_commit": "c5bb73d0b8bb4a58c7554a7300315aa94bcff4f7",
+        "cohort_sha256": {
+          "train": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+          "val": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de"
+        },
+        "backbone_seed": 42,
+        "ordered_epoch": 191,
+        "ordered_weight_sha256": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c",
+        "flow_teacher_sha256": "46b24fae030c58d96bf52b0edec50117df772d3f62a59347ff4e73c073c74682"
+      },
+      "environment": {
+        "python": "3.9.23",
+        "torch": "2.3.1+cu118",
+        "pyg": "2.5.3",
+        "cuda": "11.8",
+        "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+        "device": "Tesla T4"
+      },
+      "partition": "train"
+    },
+    "sha256": "f67af4b95f51a3267d3ae4a7b35c4b9b97dfb1f6b55f6953cdd28c3a80d22b9d",
+    "samples": 107621,
+    "valid_windows": 1063099,
+    "test_graph_reads": 0
+  },
+  "val": {
+    "binding": {
+      "code_commit": "aa17c05503a9afa77a4e3d4e52301c251700a679",
+      "code_sha256": {
+        "configs/class_query_screen_v1.json": "76e935d6a086d30146de0d1c370e2d85b5c8a28996b077615fdb2afcd60b1fd2",
+        "scripts/run_class_query_screen.py": "f22ac3802e888dc7e324cbfbc10ec4087eb3b8bba75b9d09dfe256bf63bc981b",
+        "scripts/class_query_screen_cache.py": "df74f083368e89004116e2e85d5f008b2f082c3d9ef99e600d5ed09fe93dd36c",
+        "scripts/run_class_query_preflight.py": "f321d411d5a520952452fde1fde71c7800bcf62d2c28e583ef008582db6431d6",
+        "src/xgnid/class_query_preflight.py": "1f29916c9feff8fb1e1c0461a706b7cd358f5825c6ebbdc17800fb44b02fddee",
+        "scripts/conditional_complement_training.py": "f7343860b41f78fe6f0c368eefe51fc32f3c2e229368fcf7ebe66e4ca4f19cdd",
+        "scripts/launch_class_query_screen.sh": "18098b062578a92d640759ccbf150b0e9c2bc065814f845572f1f4364f9ca491"
+      },
+      "settings_sha256": "6d8e3b12b5d92595396afa7f8ac47067da05d24e6974ec6d8074a8b1aee033a9",
+      "preflight_audit_commit": "695b8ae1d2062b298cd6cf46df965d22e185f7fc",
+      "weights": {
+        "Ordered": "b65430d3a7ff20af0e30c3517ef63f04f1b42b33cd8808ce189118aeb3af9f1e",
+        "Flow_head": "154d5085923a99022503e5ef1bcb6ad8b5266865fbb39051cc2c2a769cbd16cd",
+        "Q0": "e7e79dd90af04bea3d3ae5ac8f6c339d3980d069176703138b980e105b15de79",
+        "Q1": "0cc5dfec8556159e62d69033014ba68ea1deaa43f1bae8385541195613baeba9",
+        "Q2": "0cc5dfec8556159e62d69033014ba68ea1deaa43f1bae8385541195613baeba9"
+      },
+      "cohort_sha256": {
+        "val": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+        "train": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755"
+      },
+      "frozen_sources": {
+        "code_commit": "775226970a284b1e41c2f138835ac406bfc393a8",
+        "code_sha256": {
+          "scripts/run_class_query_preflight.py": "f321d411d5a520952452fde1fde71c7800bcf62d2c28e583ef008582db6431d6",
+          "src/xgnid/class_query_preflight.py": "1f29916c9feff8fb1e1c0461a706b7cd358f5825c6ebbdc17800fb44b02fddee",
+          "scripts/launch_class_query_preflight.sh": "c6e74695aff88cbd7cc14f0f787b3db05835c3c9f02e9829c46d109c4caeb21d"
+        },
+        "stage0_commit": "c5bb73d0b8bb4a58c7554a7300315aa94bcff4f7",
+        "cohort_sha256": {
+          "train": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+          "val": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de"
+        },
+        "backbone_seed": 42,
+        "ordered_epoch": 191,
+        "ordered_weight_sha256": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c",
+        "flow_teacher_sha256": "46b24fae030c58d96bf52b0edec50117df772d3f62a59347ff4e73c073c74682"
+      },
+      "environment": {
+        "python": "3.9.23",
+        "torch": "2.3.1+cu118",
+        "pyg": "2.5.3",
+        "cuda": "11.8",
+        "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+        "device": "Tesla T4"
+      },
+      "partition": "val"
+    },
+    "sha256": "c716a7881f4abe5b5b624e31726cbf63ae82164b3d909cc0a233ff9be7222a83",
+    "samples": 13446,
+    "valid_windows": 134039,
+    "test_graph_reads": 0
+  }
+}

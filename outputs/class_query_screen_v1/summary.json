@@ -1,0 +1,1129 @@
+{
+  "schema": "xgnid.class-query-screen.v1",
+  "settings": {
+    "schema": "xgnid.class-query-screen.v1",
+    "arms": [
+      "Q0",
+      "Q1",
+      "Q2"
+    ],
+    "seed": 42,
+    "sampling_seed": 42,
+    "ordered_epoch": 191,
+    "preflight_result_commit": "c8a35034b456660bfc5dcd20c154c632ba8f532b",
+    "preflight_audit_commit": "695b8ae1d2062b298cd6cf46df965d22e185f7fc",
+    "training_samples": 107621,
+    "validation_samples": 13446,
+    "batch_size": 512,
+    "eval_batch_size": 512,
+    "raw_batch_size": 16,
+    "epochs": 30,
+    "updates_per_epoch": 211,
+    "updates_per_arm": 6330,
+    "total_updates": 18990,
+    "learning_rate": 0.0001,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "weight_decay": 0.0,
+    "loss": "eight_class_NLL_after_normalizing_additive_scores",
+    "window": "ordered_valid_h2_one_step_only",
+    "parameter_counts": {
+      "Q0": 808,
+      "Q1": 8296,
+      "Q2": 8296
+    },
+    "selection": "full_validation_macro_f1_earliest_tie_including_epoch_zero",
+    "min_q2_minus_q1_pp": 0.05,
+    "max_focus_f1_drop_pp": 0.2,
+    "focus_classes": [
+      "Benign",
+      "Spoofing",
+      "WebBased",
+      "Recon",
+      "BruteForce"
+    ],
+    "automatic_extension": false,
+    "automatic_feedback": false,
+    "test_access": false
+  },
+  "selected_epochs": {
+    "Ordered": 0,
+    "Q0": 1,
+    "Q1": 1,
+    "Q2": 1
+  },
+  "validation": {
+    "Ordered": {
+      "accuracy": 0.9843819723337796,
+      "macro_f1": 0.9791403291717622,
+      "weighted_f1": 0.9844226528462848,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9168141592920354,
+          "recall": 0.9522058823529411,
+          "f1-score": 0.9341749323715058,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9845542806707855,
+          "recall": 0.979367866549605,
+          "f1-score": 0.9819542253521126,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          518,
+          4,
+          13,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.1345657412042366
+    },
+    "Q0": {
+      "accuracy": 0.9844563438940949,
+      "macro_f1": 0.9792600093608332,
+      "weighted_f1": 0.9844912861804112,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9199288256227758,
+          "recall": 0.9503676470588235,
+          "f1-score": 0.9349005424954792,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9841339797267519,
+          "recall": 0.9802458296751536,
+          "f1-score": 0.9821860567407081,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          517,
+          4,
+          14,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          23,
+          10,
+          2233,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.1346121280542458
+    },
+    "Q1": {
+      "accuracy": 0.9844563438940949,
+      "macro_f1": 0.9792873728483118,
+      "weighted_f1": 0.9844981200758927,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9169611307420494,
+          "recall": 0.9540441176470589,
+          "f1-score": 0.9351351351351351,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9849889624724062,
+          "recall": 0.979367866549605,
+          "f1-score": 0.9821703720008804,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          519,
+          4,
+          12,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.13458426286696779
+    },
+    "Q2": {
+      "accuracy": 0.9844563438940949,
+      "macro_f1": 0.9792873728483118,
+      "weighted_f1": 0.9844981200758927,
+      "per_class": {
+        "Benign": {
+          "precision": 0.9744234800838575,
+          "recall": 0.972791963164504,
+          "f1-score": 0.9736070381231672,
+          "support": 2389
+        },
+        "WebBased": {
+          "precision": 0.9169611307420494,
+          "recall": 0.9540441176470589,
+          "f1-score": 0.9351351351351351,
+          "support": 544
+        },
+        "Spoofing": {
+          "precision": 0.9672413793103448,
+          "recall": 0.9677975848188615,
+          "f1-score": 0.967519402127048,
+          "support": 1739
+        },
+        "Recon": {
+          "precision": 0.9849889624724062,
+          "recall": 0.979367866549605,
+          "f1-score": 0.9821703720008804,
+          "support": 2278
+        },
+        "Mirai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2400
+        },
+        "Dos": {
+          "precision": 0.9979605710401088,
+          "recall": 0.9952542372881356,
+          "f1-score": 0.9966055668703326,
+          "support": 1475
+        },
+        "DDos": {
+          "precision": 0.9991614255765199,
+          "recall": 0.9979061976549414,
+          "f1-score": 0.9985334171380683,
+          "support": 2388
+        },
+        "BruteForce": {
+          "precision": 0.9786324786324786,
+          "recall": 0.9828326180257511,
+          "f1-score": 0.9807280513918629,
+          "support": 233
+        }
+      },
+      "confusion_matrix": [
+        [
+          2324,
+          14,
+          41,
+          8,
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          6,
+          519,
+          4,
+          12,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          43,
+          7,
+          1683,
+          3,
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          11,
+          25,
+          10,
+          2231,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2400,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          6,
+          0,
+          1468,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          2383,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          229
+        ]
+      ],
+      "samples": 13446,
+      "nll": 0.134584422861068
+    }
+  },
+  "historical_P1": {
+    "epoch": 49,
+    "macro_f1": 0.9795171890268803,
+    "per_class": {
+      "Benign": {
+        "precision": 0.9752412924884599,
+        "recall": 0.972791963164504,
+        "f1-score": 0.9740150880134115,
+        "support": 2389
+      },
+      "WebBased": {
+        "precision": 0.9200710479573713,
+        "recall": 0.9522058823529411,
+        "f1-score": 0.935862691960253,
+        "support": 544
+      },
+      "Spoofing": {
+        "precision": 0.9672789896670494,
+        "recall": 0.9689476710753306,
+        "f1-score": 0.9681126113185866,
+        "support": 1739
+      },
+      "Recon": {
+        "precision": 0.9850022055580062,
+        "recall": 0.9802458296751536,
+        "f1-score": 0.9826182618261826,
+        "support": 2278
+      },
+      "Mirai": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2400
+      },
+      "Dos": {
+        "precision": 0.9972826086956522,
+        "recall": 0.9952542372881356,
+        "f1-score": 0.996267390566678,
+        "support": 1475
+      },
+      "DDos": {
+        "precision": 0.9991614255765199,
+        "recall": 0.9979061976549414,
+        "f1-score": 0.9985334171380683,
+        "support": 2388
+      },
+      "BruteForce": {
+        "precision": 0.9786324786324786,
+        "recall": 0.9828326180257511,
+        "f1-score": 0.9807280513918629,
+        "support": 233
+      }
+    },
+    "result_commit": "e03cd4ba65ebd49bea2318a01b74a853e52b45f9"
+  },
+  "comparisons": {
+    "Q1-Ordered": {
+      "samples": 13446,
+      "before_correct": 13236,
+      "before_errors": 210,
+      "repair": 1,
+      "regression": 0,
+      "wrong_to_wrong": 0,
+      "repair_rate": 0.004761904761904762,
+      "regression_rate": 0.0,
+      "net_correct": 1,
+      "macro_f1_pp": 0.014704367654960748,
+      "by_window_count": {
+        "zero": {
+          "samples": 1898,
+          "before_correct": 1885,
+          "before_errors": 13,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        },
+        "one": {
+          "samples": 3211,
+          "before_correct": 3149,
+          "before_errors": 62,
+          "repair": 1,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.016129032258064516,
+          "regression_rate": 0.0,
+          "net_correct": 1
+        },
+        "multiple": {
+          "samples": 8337,
+          "before_correct": 8202,
+          "before_errors": 135,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        }
+      }
+    },
+    "Q2-Ordered": {
+      "samples": 13446,
+      "before_correct": 13236,
+      "before_errors": 210,
+      "repair": 1,
+      "regression": 0,
+      "wrong_to_wrong": 0,
+      "repair_rate": 0.004761904761904762,
+      "regression_rate": 0.0,
+      "net_correct": 1,
+      "macro_f1_pp": 0.014704367654960748,
+      "by_window_count": {
+        "zero": {
+          "samples": 1898,
+          "before_correct": 1885,
+          "before_errors": 13,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        },
+        "one": {
+          "samples": 3211,
+          "before_correct": 3149,
+          "before_errors": 62,
+          "repair": 1,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.016129032258064516,
+          "regression_rate": 0.0,
+          "net_correct": 1
+        },
+        "multiple": {
+          "samples": 8337,
+          "before_correct": 8202,
+          "before_errors": 135,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        }
+      }
+    },
+    "Q0-Ordered": {
+      "samples": 13446,
+      "before_correct": 13236,
+      "before_errors": 210,
+      "repair": 2,
+      "regression": 1,
+      "wrong_to_wrong": 0,
+      "repair_rate": 0.009523809523809525,
+      "regression_rate": 7.555152614082804e-05,
+      "net_correct": 1,
+      "macro_f1_pp": 0.01196801890710475,
+      "by_window_count": {
+        "zero": {
+          "samples": 1898,
+          "before_correct": 1885,
+          "before_errors": 13,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        },
+        "one": {
+          "samples": 3211,
+          "before_correct": 3149,
+          "before_errors": 62,
+          "repair": 1,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.016129032258064516,
+          "regression_rate": 0.0,
+          "net_correct": 1
+        },
+        "multiple": {
+          "samples": 8337,
+          "before_correct": 8202,
+          "before_errors": 135,
+          "repair": 1,
+          "regression": 1,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.007407407407407408,
+          "regression_rate": 0.000121921482565228,
+          "net_correct": 0
+        }
+      }
+    },
+    "Q1-Q0": {
+      "samples": 13446,
+      "before_correct": 13237,
+      "before_errors": 209,
+      "repair": 2,
+      "regression": 2,
+      "wrong_to_wrong": 0,
+      "repair_rate": 0.009569377990430622,
+      "regression_rate": 0.00015109163707788774,
+      "net_correct": 0,
+      "macro_f1_pp": 0.002736348747855999,
+      "by_window_count": {
+        "zero": {
+          "samples": 1898,
+          "before_correct": 1885,
+          "before_errors": 13,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        },
+        "one": {
+          "samples": 3211,
+          "before_correct": 3150,
+          "before_errors": 61,
+          "repair": 1,
+          "regression": 1,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.01639344262295082,
+          "regression_rate": 0.00031746031746031746,
+          "net_correct": 0
+        },
+        "multiple": {
+          "samples": 8337,
+          "before_correct": 8202,
+          "before_errors": 135,
+          "repair": 1,
+          "regression": 1,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.007407407407407408,
+          "regression_rate": 0.000121921482565228,
+          "net_correct": 0
+        }
+      }
+    },
+    "Q2-Q0": {
+      "samples": 13446,
+      "before_correct": 13237,
+      "before_errors": 209,
+      "repair": 2,
+      "regression": 2,
+      "wrong_to_wrong": 0,
+      "repair_rate": 0.009569377990430622,
+      "regression_rate": 0.00015109163707788774,
+      "net_correct": 0,
+      "macro_f1_pp": 0.002736348747855999,
+      "by_window_count": {
+        "zero": {
+          "samples": 1898,
+          "before_correct": 1885,
+          "before_errors": 13,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        },
+        "one": {
+          "samples": 3211,
+          "before_correct": 3150,
+          "before_errors": 61,
+          "repair": 1,
+          "regression": 1,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.01639344262295082,
+          "regression_rate": 0.00031746031746031746,
+          "net_correct": 0
+        },
+        "multiple": {
+          "samples": 8337,
+          "before_correct": 8202,
+          "before_errors": 135,
+          "repair": 1,
+          "regression": 1,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.007407407407407408,
+          "regression_rate": 0.000121921482565228,
+          "net_correct": 0
+        }
+      }
+    },
+    "Q2-Q1": {
+      "samples": 13446,
+      "before_correct": 13237,
+      "before_errors": 209,
+      "repair": 0,
+      "regression": 0,
+      "wrong_to_wrong": 0,
+      "repair_rate": 0.0,
+      "regression_rate": 0.0,
+      "net_correct": 0,
+      "macro_f1_pp": 0.0,
+      "by_window_count": {
+        "zero": {
+          "samples": 1898,
+          "before_correct": 1885,
+          "before_errors": 13,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        },
+        "one": {
+          "samples": 3211,
+          "before_correct": 3150,
+          "before_errors": 61,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        },
+        "multiple": {
+          "samples": 8337,
+          "before_correct": 8202,
+          "before_errors": 135,
+          "repair": 0,
+          "regression": 0,
+          "wrong_to_wrong": 0,
+          "repair_rate": 0.0,
+          "regression_rate": 0.0,
+          "net_correct": 0
+        }
+      }
+    }
+  },
+  "focus_f1": {
+    "Ordered": {
+      "Benign": 0.9736070381231672,
+      "Spoofing": 0.967519402127048,
+      "WebBased": 0.9341749323715058,
+      "Recon": 0.9819542253521126,
+      "BruteForce": 0.9807280513918629
+    },
+    "Q0": {
+      "Benign": 0.9736070381231672,
+      "Spoofing": 0.967519402127048,
+      "WebBased": 0.9349005424954792,
+      "Recon": 0.9821860567407081,
+      "BruteForce": 0.9807280513918629
+    },
+    "Q1": {
+      "Benign": 0.9736070381231672,
+      "Spoofing": 0.967519402127048,
+      "WebBased": 0.9351351351351351,
+      "Recon": 0.9821703720008804,
+      "BruteForce": 0.9807280513918629
+    },
+    "Q2": {
+      "Benign": 0.9736070381231672,
+      "Spoofing": 0.967519402127048,
+      "WebBased": 0.9351351351351351,
+      "Recon": 0.9821703720008804,
+      "BruteForce": 0.9807280513918629
+    },
+    "P1": {
+      "Benign": 0.9740150880134115,
+      "Spoofing": 0.9681126113185866,
+      "WebBased": 0.935862691960253,
+      "Recon": 0.9826182618261826,
+      "BruteForce": 0.9807280513918629
+    }
+  },
+  "directional_errors": {
+    "Benign→Spoofing": {
+      "Ordered": 41,
+      "Q0": 41,
+      "Q1": 41,
+      "Q2": 41
+    },
+    "Spoofing→Benign": {
+      "Ordered": 43,
+      "Q0": 43,
+      "Q1": 43,
+      "Q2": 43
+    }
+  },
+  "stage0_diagnostic_cohorts": {
+    "focus54": {
+      "Q0": {
+        "samples": 54,
+        "before_correct": 0,
+        "before_errors": 54,
+        "repair": 0,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.0,
+        "regression_rate": null,
+        "net_correct": 0
+      },
+      "Q1": {
+        "samples": 54,
+        "before_correct": 0,
+        "before_errors": 54,
+        "repair": 0,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.0,
+        "regression_rate": null,
+        "net_correct": 0
+      },
+      "Q2": {
+        "samples": 54,
+        "before_correct": 0,
+        "before_errors": 54,
+        "repair": 0,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.0,
+        "regression_rate": null,
+        "net_correct": 0
+      }
+    },
+    "all119": {
+      "Q0": {
+        "samples": 119,
+        "before_correct": 0,
+        "before_errors": 119,
+        "repair": 1,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.008403361344537815,
+        "regression_rate": null,
+        "net_correct": 1
+      },
+      "Q1": {
+        "samples": 119,
+        "before_correct": 0,
+        "before_errors": 119,
+        "repair": 1,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.008403361344537815,
+        "regression_rate": null,
+        "net_correct": 1
+      },
+      "Q2": {
+        "samples": 119,
+        "before_correct": 0,
+        "before_errors": 119,
+        "repair": 1,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.008403361344537815,
+        "regression_rate": null,
+        "net_correct": 1
+      }
+    },
+    "focus72": {
+      "Q0": {
+        "samples": 72,
+        "before_correct": 0,
+        "before_errors": 72,
+        "repair": 0,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.0,
+        "regression_rate": null,
+        "net_correct": 0
+      },
+      "Q1": {
+        "samples": 72,
+        "before_correct": 0,
+        "before_errors": 72,
+        "repair": 0,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.0,
+        "regression_rate": null,
+        "net_correct": 0
+      },
+      "Q2": {
+        "samples": 72,
+        "before_correct": 0,
+        "before_errors": 72,
+        "repair": 0,
+        "regression": 0,
+        "wrong_to_wrong": 0,
+        "repair_rate": 0.0,
+        "regression_rate": null,
+        "net_correct": 0
+      }
+    }
+  },
+  "decision": {
+    "minimum_gain_vs_q1_pp": 0.05,
+    "gain_vs_q1_pp": 0.0,
+    "gain_vs_ordered_pp": 0.014704367654960748,
+    "maximum_allowed_focus_drop_pp": 0.2,
+    "focus_drops_vs_ordered_pp": {
+      "Benign": 0.0,
+      "Spoofing": 0.0,
+      "WebBased": -0.0960202763629292,
+      "Recon": -0.02161466487677899,
+      "BruteForce": 0.0
+    },
+    "promote_to_feedback": false,
+    "feedback_started": false
+  },
+  "test_evaluated": false
+}
