@@ -1,0 +1,388 @@
+{
+  "schema": "xgnid.candidate-evidence.v1",
+  "coverage": {
+    "全验证集": {
+      "all": {
+        "samples": 13446,
+        "true_top2_hits": 13213,
+        "true_top2_hit_rate": 0.9826714264465268,
+        "ordered_errors": 210,
+        "dual_class_hits": 125,
+        "dual_class_hit_rate": 0.5952380952380952,
+        "valid_step_graphs": 11548,
+        "cached_node_graphs": 649,
+        "dual_class_with_valid_step": 119
+      },
+      "by_transition": {
+        "none": {
+          "samples": 1898,
+          "true_top2_hits": 1880,
+          "true_top2_hit_rate": 0.9905163329820864,
+          "ordered_errors": 13,
+          "dual_class_hits": 6,
+          "dual_class_hit_rate": 0.46153846153846156,
+          "valid_step_graphs": 0,
+          "cached_node_graphs": 78,
+          "dual_class_with_valid_step": 0
+        },
+        "one_step_only": {
+          "samples": 3211,
+          "true_top2_hits": 3165,
+          "true_top2_hit_rate": 0.9856742447835565,
+          "ordered_errors": 62,
+          "dual_class_hits": 41,
+          "dual_class_hit_rate": 0.6612903225806451,
+          "valid_step_graphs": 3211,
+          "cached_node_graphs": 164,
+          "dual_class_with_valid_step": 41
+        },
+        "two_step": {
+          "samples": 8337,
+          "true_top2_hits": 8168,
+          "true_top2_hit_rate": 0.9797289192755188,
+          "ordered_errors": 135,
+          "dual_class_hits": 78,
+          "dual_class_hit_rate": 0.5777777777777777,
+          "valid_step_graphs": 8337,
+          "cached_node_graphs": 407,
+          "dual_class_with_valid_step": 78
+        }
+      }
+    },
+    "Ordered全部错例": {
+      "all": {
+        "samples": 210,
+        "true_top2_hits": 145,
+        "true_top2_hit_rate": 0.6904761904761905,
+        "ordered_errors": 210,
+        "dual_class_hits": 125,
+        "dual_class_hit_rate": 0.5952380952380952,
+        "valid_step_graphs": 197,
+        "cached_node_graphs": 76,
+        "dual_class_with_valid_step": 119
+      },
+      "by_transition": {
+        "none": {
+          "samples": 13,
+          "true_top2_hits": 7,
+          "true_top2_hit_rate": 0.5384615384615384,
+          "ordered_errors": 13,
+          "dual_class_hits": 6,
+          "dual_class_hit_rate": 0.46153846153846156,
+          "valid_step_graphs": 0,
+          "cached_node_graphs": 7,
+          "dual_class_with_valid_step": 0
+        },
+        "one_step_only": {
+          "samples": 62,
+          "true_top2_hits": 43,
+          "true_top2_hit_rate": 0.6935483870967742,
+          "ordered_errors": 62,
+          "dual_class_hits": 41,
+          "dual_class_hit_rate": 0.6612903225806451,
+          "valid_step_graphs": 62,
+          "cached_node_graphs": 24,
+          "dual_class_with_valid_step": 41
+        },
+        "two_step": {
+          "samples": 135,
+          "true_top2_hits": 95,
+          "true_top2_hit_rate": 0.7037037037037037,
+          "ordered_errors": 135,
+          "dual_class_hits": 78,
+          "dual_class_hit_rate": 0.5777777777777777,
+          "valid_step_graphs": 135,
+          "cached_node_graphs": 45,
+          "dual_class_with_valid_step": 78
+        }
+      }
+    },
+    "72例共同错分": {
+      "all": {
+        "samples": 72,
+        "true_top2_hits": 61,
+        "true_top2_hit_rate": 0.8472222222222222,
+        "ordered_errors": 72,
+        "dual_class_hits": 57,
+        "dual_class_hit_rate": 0.7916666666666666,
+        "valid_step_graphs": 66,
+        "cached_node_graphs": 72,
+        "dual_class_with_valid_step": 54
+      },
+      "by_transition": {
+        "none": {
+          "samples": 6,
+          "true_top2_hits": 4,
+          "true_top2_hit_rate": 0.6666666666666666,
+          "ordered_errors": 6,
+          "dual_class_hits": 3,
+          "dual_class_hit_rate": 0.5,
+          "valid_step_graphs": 0,
+          "cached_node_graphs": 6,
+          "dual_class_with_valid_step": 0
+        },
+        "one_step_only": {
+          "samples": 22,
+          "true_top2_hits": 20,
+          "true_top2_hit_rate": 0.9090909090909091,
+          "ordered_errors": 22,
+          "dual_class_hits": 20,
+          "dual_class_hit_rate": 0.9090909090909091,
+          "valid_step_graphs": 22,
+          "cached_node_graphs": 22,
+          "dual_class_with_valid_step": 20
+        },
+        "two_step": {
+          "samples": 44,
+          "true_top2_hits": 37,
+          "true_top2_hit_rate": 0.8409090909090909,
+          "ordered_errors": 44,
+          "dual_class_hits": 34,
+          "dual_class_hit_rate": 0.7727272727272727,
+          "valid_step_graphs": 44,
+          "cached_node_graphs": 44,
+          "dual_class_with_valid_step": 34
+        }
+      }
+    },
+    "Ordered Benign→Spoofing": {
+      "all": {
+        "samples": 41,
+        "true_top2_hits": 35,
+        "true_top2_hit_rate": 0.8536585365853658,
+        "ordered_errors": 41,
+        "dual_class_hits": 34,
+        "dual_class_hit_rate": 0.8292682926829268,
+        "valid_step_graphs": 38,
+        "cached_node_graphs": 34,
+        "dual_class_with_valid_step": 33
+      },
+      "by_transition": {
+        "none": {
+          "samples": 3,
+          "true_top2_hits": 1,
+          "true_top2_hit_rate": 0.3333333333333333,
+          "ordered_errors": 3,
+          "dual_class_hits": 1,
+          "dual_class_hit_rate": 0.3333333333333333,
+          "valid_step_graphs": 0,
+          "cached_node_graphs": 3,
+          "dual_class_with_valid_step": 0
+        },
+        "one_step_only": {
+          "samples": 11,
+          "true_top2_hits": 11,
+          "true_top2_hit_rate": 1.0,
+          "ordered_errors": 11,
+          "dual_class_hits": 11,
+          "dual_class_hit_rate": 1.0,
+          "valid_step_graphs": 11,
+          "cached_node_graphs": 9,
+          "dual_class_with_valid_step": 11
+        },
+        "two_step": {
+          "samples": 27,
+          "true_top2_hits": 23,
+          "true_top2_hit_rate": 0.8518518518518519,
+          "ordered_errors": 27,
+          "dual_class_hits": 22,
+          "dual_class_hit_rate": 0.8148148148148148,
+          "valid_step_graphs": 27,
+          "cached_node_graphs": 22,
+          "dual_class_with_valid_step": 22
+        }
+      }
+    },
+    "共同错分 Benign→Spoofing": {
+      "all": {
+        "samples": 34,
+        "true_top2_hits": 28,
+        "true_top2_hit_rate": 0.8235294117647058,
+        "ordered_errors": 34,
+        "dual_class_hits": 27,
+        "dual_class_hit_rate": 0.7941176470588235,
+        "valid_step_graphs": 31,
+        "cached_node_graphs": 34,
+        "dual_class_with_valid_step": 26
+      },
+      "by_transition": {
+        "none": {
+          "samples": 3,
+          "true_top2_hits": 1,
+          "true_top2_hit_rate": 0.3333333333333333,
+          "ordered_errors": 3,
+          "dual_class_hits": 1,
+          "dual_class_hit_rate": 0.3333333333333333,
+          "valid_step_graphs": 0,
+          "cached_node_graphs": 3,
+          "dual_class_with_valid_step": 0
+        },
+        "one_step_only": {
+          "samples": 9,
+          "true_top2_hits": 9,
+          "true_top2_hit_rate": 1.0,
+          "ordered_errors": 9,
+          "dual_class_hits": 9,
+          "dual_class_hit_rate": 1.0,
+          "valid_step_graphs": 9,
+          "cached_node_graphs": 9,
+          "dual_class_with_valid_step": 9
+        },
+        "two_step": {
+          "samples": 22,
+          "true_top2_hits": 18,
+          "true_top2_hit_rate": 0.8181818181818182,
+          "ordered_errors": 22,
+          "dual_class_hits": 17,
+          "dual_class_hit_rate": 0.7727272727272727,
+          "valid_step_graphs": 22,
+          "cached_node_graphs": 22,
+          "dual_class_with_valid_step": 17
+        }
+      }
+    },
+    "Ordered Spoofing→Benign": {
+      "all": {
+        "samples": 43,
+        "true_top2_hits": 38,
+        "true_top2_hit_rate": 0.8837209302325582,
+        "ordered_errors": 43,
+        "dual_class_hits": 35,
+        "dual_class_hit_rate": 0.813953488372093,
+        "valid_step_graphs": 40,
+        "cached_node_graphs": 38,
+        "dual_class_with_valid_step": 33
+      },
+      "by_transition": {
+        "none": {
+          "samples": 3,
+          "true_top2_hits": 3,
+          "true_top2_hit_rate": 1.0,
+          "ordered_errors": 3,
+          "dual_class_hits": 2,
+          "dual_class_hit_rate": 0.6666666666666666,
+          "valid_step_graphs": 0,
+          "cached_node_graphs": 3,
+          "dual_class_with_valid_step": 0
+        },
+        "one_step_only": {
+          "samples": 16,
+          "true_top2_hits": 14,
+          "true_top2_hit_rate": 0.875,
+          "ordered_errors": 16,
+          "dual_class_hits": 14,
+          "dual_class_hit_rate": 0.875,
+          "valid_step_graphs": 16,
+          "cached_node_graphs": 13,
+          "dual_class_with_valid_step": 14
+        },
+        "two_step": {
+          "samples": 24,
+          "true_top2_hits": 21,
+          "true_top2_hit_rate": 0.875,
+          "ordered_errors": 24,
+          "dual_class_hits": 19,
+          "dual_class_hit_rate": 0.7916666666666666,
+          "valid_step_graphs": 24,
+          "cached_node_graphs": 22,
+          "dual_class_with_valid_step": 19
+        }
+      }
+    },
+    "共同错分 Spoofing→Benign": {
+      "all": {
+        "samples": 38,
+        "true_top2_hits": 33,
+        "true_top2_hit_rate": 0.868421052631579,
+        "ordered_errors": 38,
+        "dual_class_hits": 30,
+        "dual_class_hit_rate": 0.7894736842105263,
+        "valid_step_graphs": 35,
+        "cached_node_graphs": 38,
+        "dual_class_with_valid_step": 28
+      },
+      "by_transition": {
+        "none": {
+          "samples": 3,
+          "true_top2_hits": 3,
+          "true_top2_hit_rate": 1.0,
+          "ordered_errors": 3,
+          "dual_class_hits": 2,
+          "dual_class_hit_rate": 0.6666666666666666,
+          "valid_step_graphs": 0,
+          "cached_node_graphs": 3,
+          "dual_class_with_valid_step": 0
+        },
+        "one_step_only": {
+          "samples": 13,
+          "true_top2_hits": 11,
+          "true_top2_hit_rate": 0.8461538461538461,
+          "ordered_errors": 13,
+          "dual_class_hits": 11,
+          "dual_class_hit_rate": 0.8461538461538461,
+          "valid_step_graphs": 13,
+          "cached_node_graphs": 13,
+          "dual_class_with_valid_step": 11
+        },
+        "two_step": {
+          "samples": 22,
+          "true_top2_hits": 19,
+          "true_top2_hit_rate": 0.8636363636363636,
+          "ordered_errors": 22,
+          "dual_class_hits": 17,
+          "dual_class_hit_rate": 0.7727272727272727,
+          "valid_step_graphs": 22,
+          "cached_node_graphs": 22,
+          "dual_class_with_valid_step": 17
+        }
+      }
+    }
+  },
+  "ordered_replay": {
+    "passed": true,
+    "samples": 13446,
+    "source_epoch": 191,
+    "seed": 42,
+    "new_replay_stage": "locked D32 fusion and classifier on archived CUDA projections",
+    "prediction_mismatches": 0,
+    "cached_ordered_equal": true,
+    "archived_raw_graph_replay_equal": true,
+    "new_raw_graph_forwards": 0,
+    "max_abs_log_probability_difference_vs_projected_archive": 4.57763671875e-05,
+    "ordered_checkpoint_sha256": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c"
+  },
+  "flow_head": {
+    "input": "Ordered pre-fusion 32-dimensional Flow projection",
+    "output_classes": 8,
+    "weights_sha256": "46b24fae030c58d96bf52b0edec50117df772d3f62a59347ff4e73c073c74682",
+    "fit_selection": "fixed_final_epoch_no_validation_selection",
+    "fit_epoch": 20,
+    "archive_top1_mismatches": 0,
+    "new_fit_updates": 0
+  },
+  "packet_cache": {
+    "train_reference_node_graphs": 1024,
+    "validation_node_graphs": 649,
+    "validation_structural_profiles": 13446,
+    "aligned_node_sources": [
+      "h1.packet",
+      "h2.packet"
+    ],
+    "cross_layer_source": "one aggregate vector per graph, unavailable as a per-transition token cache",
+    "cached_edge_metadata": "aggregate graph profiles and segment lengths; no per-edge time/payload values in this cache",
+    "full_train_validation_node_cache_available": false,
+    "payload_vectors_exported": false
+  },
+  "labels": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "new_optimizer_updates": 0,
+  "test_access": false
+}

@@ -1,0 +1,15 @@
+{"files": 5, "GiB": 0.0074936021119356155, "staging_directory": "D:\\XG-NID\\tmp\\conditional-complement-worktree\\.outputs-publish-nn4a1xgm"}
+Initialized empty Git repository in D:/XG-NID/tmp/conditional-complement-worktree/.outputs-publish-nn4a1xgm/.git/
+fatal: 'origin' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+Traceback (most recent call last):
+  File "D:\XG-NID\tmp\conditional-complement-worktree\scripts\sync_server_outputs.py", line 251, in <module>
+    if args.action=='publish':publish(args)
+  File "D:\XG-NID\tmp\conditional-complement-worktree\scripts\sync_server_outputs.py", line 140, in publish
+    require(exists.returncode in (0,2),'Cannot inspect remote output branch')
+  File "D:\XG-NID\tmp\conditional-complement-worktree\scripts\sync_server_outputs.py", line 20, in require
+    if not ok:raise RuntimeError(message)
+RuntimeError: Cannot inspect remote output branch
