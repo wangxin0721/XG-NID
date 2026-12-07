@@ -322,8 +322,11 @@ def main():
         receipts = output/'publication'
         receipts.mkdir(exist_ok=True)
         (repo/'tmp').mkdir(exist_ok=True)
+        # The isolated publisher has no access to the source checkout's remote aliases.
+        lookup = subprocess.run(['git','remote','get-url',remote],cwd=repo,capture_output=True,text=True)
+        publish_remote = lookup.stdout.strip() if lookup.returncode==0 else remote
         publish = partial(publish_snapshot,Path(__file__).resolve().parents[1],repo,receipts,
-                          archive.lfs_environment(repo),remote,output_name=OUTPUT)
+                          archive.lfs_environment(repo),publish_remote,output_name=OUTPUT)
         commit = publish('snapshot')
         (receipts/'github_audit.json').write_bytes(overlap.json_bytes(audit(repo,remote,commit)))
         receipt_commit = publish('audit_receipt')
