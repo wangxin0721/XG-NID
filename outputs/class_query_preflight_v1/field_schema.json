@@ -1,0 +1,28 @@
+{
+  "partitions": [
+    "train",
+    "val"
+  ],
+  "batch_size": 16,
+  "nodes": {
+    "source": "Packet encoder relus2.packet, before all pooling",
+    "dtype": "float32",
+    "width": 64
+  },
+  "edges": {
+    "identity": "sorted unique existing Ordered-valid forward (p,p+1), same sample",
+    "direction": "flow/contain/packet edge_attr[0] for each endpoint",
+    "time_ms": "packet/link/packet edge_attr[0]",
+    "payload_bytes": "flow/contain/packet edge_attr[3] for each endpoint",
+    "stored_zero_policy": "retain stored zero in raw fields; mask as unknown in retrieval where upstream presence is unavailable",
+    "invalid_field_policy": "Ordered eligibility excludes invalid or unverified endpoint/direction/time/payload edges"
+  },
+  "token_width": 75,
+  "two_step_default": false,
+  "two_step_identity": "successive edges with shared middle node in the same sample",
+  "candidate_source": "locked train-only eight-class Flow head, stable descending Top-2",
+  "correction": "eight additive scores, usable only for a graph with a valid one-step edge",
+  "publish": "identity/coverage and metrics only; extract H2 and edge fields by batch from locked graph inputs",
+  "optimizer_updates": 0,
+  "test_access": false
+}

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "scope": "full_raw_train_val",
+  "raw_graph_reads": {
+    "train": 107621,
+    "val": 13446,
+    "test": 0
+  },
+  "validation_predictions_per_arm": 13446,
+  "validation_prediction_differences": {
+    "Q0": 0,
+    "Q1": 0,
+    "Q2": 0
+  },
+  "frozen_state_sha256": {
+    "Ordered": "b65430d3a7ff20af0e30c3517ef63f04f1b42b33cd8808ce189118aeb3af9f1e",
+    "Flow_head": "154d5085923a99022503e5ef1bcb6ad8b5266865fbb39051cc2c2a769cbd16cd",
+    "Q0": "e7e79dd90af04bea3d3ae5ac8f6c339d3980d069176703138b980e105b15de79",
+    "Q1": "0cc5dfec8556159e62d69033014ba68ea1deaa43f1bae8385541195613baeba9",
+    "Q2": "0cc5dfec8556159e62d69033014ba68ea1deaa43f1bae8385541195613baeba9"
+  },
+  "cohort_sha256": {
+    "val": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+    "train": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755"
+  },
+  "raw_source": {
+    "backbone_seed": 42,
+    "frozen_c_sha256": "c29a6433880f6e5ad8a45d387abef07cf54f895277f9f89b313edecfa7feedc6",
+    "split_id": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "manifest_sha256": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "validation_digest": "396bd22c4004ecf6d283ac36f99ddada3845038ccd7d365a82e46208b1cc0974"
+  },
+  "original_weights_and_bn_unchanged": true,
+  "optimizer_updates": 0,
+  "test_access": false,
+  "cached_arm_replay": {
+    "graphs": 649,
+    "with_a_step": 571,
+    "without_a_step": 78,
+    "supplement_verified": true,
+    "focus_graphs": 72,
+    "passed": true,
+    "mode": "real cached H2 with archived segment endpoints; absent per-edge fields masked",
+    "parameter_counts": {
+      "Q0": 808,
+      "Q1": 8296,
+      "Q2": 8296
+    }
+  },
+  "full_raw_train_val_passed": true
+}
