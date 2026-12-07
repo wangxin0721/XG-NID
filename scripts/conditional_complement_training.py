@@ -76,7 +76,8 @@ def save_views(output, state):
 
 
 def fit(models, cache, settings, binding, device, output, loss_fn, evaluate=None,
-        preparation=False, resume=True, stop_after_updates=None, fault=None):
+        preparation=False, resume=True, stop_after_updates=None, fault=None,
+        optimizer_fn=None, evaluate_epoch=None):
     """A failed partial batch never overwrites the last all-arm transaction.
 
     Restart creates fresh models/optimizers then restores every Adam moment, RNG,
@@ -84,7 +85,12 @@ def fit(models, cache, settings, binding, device, output, loss_fn, evaluate=None
     """
     output.mkdir(parents=True, exist_ok=True)
     path = output/'recovery.pt'
-    opts = {n:optimizer(m,settings,preparation) for n,m in models.items()}
+    opts = {n:optimizer_fn(m,settings) if optimizer_fn is not None else optimizer(m,settings,preparation)
+            for n,m in models.items()}
+    observes = evaluate_epoch is not None or evaluate is not None
+
+    def observe(epoch):
+        return evaluate_epoch(models,epoch) if evaluate_epoch is not None else evaluate(models) if evaluate is not None else ({},{})
     sampler = transaction.PairedSampler(len(cache.labels), settings['batch_size'],
         settings['preparation_sampling_seed'] if preparation else settings['sampling_seed'])
     epochs = settings['preparation_epochs'] if preparation else settings['epochs']
@@ -105,12 +111,12 @@ def fit(models, cache, settings, binding, device, output, loss_fn, evaluate=None
             'adam_restored':True,'rng_restored':True,'cursor':sampler.cursor})
     else:
         require(not any(output.glob('*/epochs.jsonl')), 'Ledger exists without recovery')
-        predictions, metrics = evaluate(models) if evaluate else ({},{})
+        predictions, metrics = observe(0)
         state={'schema':'xgnid.conditional-transaction.v1','binding':binding,'settings':settings,
             'completed_epoch':0,'updates':0,'epoch_updates':0,'epoch_samples':0,
             'loss_sums':{n:{} for n in models},'gradient_sums':{n:{} for n in models},
             'training_seconds':{n:0. for n in models},'best':{},'history':[]}
-        if evaluate:
+        if observes:
             for n,m in models.items():
                 state['best'][n]={'epoch':0,'validation':metrics[n],'predictions':predictions[n],
                                   'state':transaction.cpu_state(m)}
@@ -171,9 +177,9 @@ def fit(models, cache, settings, binding, device, output, loss_fn, evaluate=None
             persist()
             if stop_after_updates==state['updates']: return state
         require(state['epoch_samples']==sampler.size and state['epoch_updates']==len(sampler),'Incomplete paired epoch')
-        predictions,metrics=evaluate(models) if evaluate else ({},{})
+        predictions,metrics = observe(epoch)
         for n,m in models.items():
-            if evaluate and metrics[n]['macro_f1']>state['best'][n]['validation']['macro_f1']:
+            if observes and metrics[n]['macro_f1']>state['best'][n]['validation']['macro_f1']:
                 state['best'][n]={'epoch':epoch,'validation':metrics[n],'predictions':predictions[n],
                                   'state':transaction.cpu_state(m)}
         state['history'].append({'epoch':epoch,'updates_per_arm':state['epoch_updates'],
