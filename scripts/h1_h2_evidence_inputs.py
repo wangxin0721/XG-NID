@@ -182,12 +182,13 @@ class FrozenGraphs:
 def make_means(baseline, aligned, nodes, open_graphs, raw_batch_size, output):
     evidence, missing_counts = {}, {}
     for part, values in baseline.items():
+        records = aligned[part]
         eligible = torch.where(values['gate'])[0].tolist()
         archived = [i for i in eligible if values['ids'][i] in nodes[part]]
         missing = [i for i in eligible if values['ids'][i] not in nodes[part]]
         means = {name: torch.zeros(len(values['ids']), 64) for name in ('H1', 'H2')}
         if archived:
-            profiles = [aligned[i] for i in archived]
+            profiles = [records[i] for i in archived]
             cached = [nodes[part][row['sample_id']] for row in profiles]
             require(all(item['label'] == row['label'] and item['features']['h1.packet'].shape
                         == item['features']['h2.packet'].shape == (row['packet_count'], 64)
@@ -198,7 +199,7 @@ def make_means(baseline, aligned, nodes, open_graphs, raw_batch_size, output):
                 layer = torch.cat([r['features'][name.lower() + '.packet'] for r in cached])
                 means[name][archived] = transition_mean(layer, layout)
         if missing:
-            fresh = open_graphs().missing_means(part, missing, values, aligned[part], raw_batch_size, output)
+            fresh = open_graphs().missing_means(part, missing, values, records, raw_batch_size, output)
             for name in means:
                 means[name][missing] = fresh[name]
         evidence[part] = means
