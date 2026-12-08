@@ -1,0 +1,35 @@
+{
+  "schema": "xgnid.h1-h2-evidence.v1",
+  "seed": 42,
+  "sampling_seed": 42,
+  "ordered_epoch": 191,
+  "q2_epoch": 1,
+  "q2_result_commit": "bd2f72fab06a0fc04d2ef9636b0fe7d9cd01aa68",
+  "q2_audit_commit": "3dd7509f8276c03c1079f1b5cfffc96281e6a5b9",
+  "classes": [
+    "Benign",
+    "Spoofing"
+  ],
+  "batch_size": 512,
+  "eval_batch_size": 512,
+  "epochs": 30,
+  "learning_rate": 0.0001,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "weight_decay": 0.0,
+  "swap_change_threshold": 1e-06,
+  "swap_replay_log_probability_atol": 1e-05,
+  "condition": "flow_top2_equals_pair_and_ordered_top1_in_pair_and_has_valid_one_step",
+  "evidence": "mean_destination_minus_source_of_all_audited_one_step_transitions",
+  "loss": "eight_class_NLL",
+  "selection": "full_validation_macro_f1_earliest_tie_including_epoch_zero",
+  "test_access": false,
+  "automatic_feedback": false,
+  "automatic_extension": false,
+  "training_samples": 21711,
+  "updates_per_epoch": 43,
+  "updates_per_arm": 1290
+}
