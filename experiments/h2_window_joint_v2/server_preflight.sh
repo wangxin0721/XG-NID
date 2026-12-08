@@ -22,8 +22,11 @@ if [[ ! -e "$base" && ! -L "$base" ]]; then
     git -C "$repo" cat-file -e "$prereq^{commit}"
   fi
   stage=$(mktemp -d "$root/import.XXXXXXXX")
-  git clone --quiet --shared --no-checkout -- "$repo" "$stage/base"
-  if ! git -C "$stage/base" cat-file -e "$base_rev^{commit}" 2>/dev/null; then
+  git init --quiet "$stage/base"
+  if git -C "$repo" cat-file -e "$base_rev^{commit}" 2>/dev/null; then
+    git -C "$stage/base" fetch --quiet --no-tags --depth=3 "$repo" "$base_rev"
+  else
+    git -C "$stage/base" fetch --quiet --no-tags --depth=1 "$repo" "$prereq:refs/heads/h2-bundle-base"
     bundle="$here/pinned-v1.bundle"
     printf '%s  %s\n' '365fc3bb2d390575b7a8bdf06eb834a2c1c848fe283c11383cf0299eb2adaadc' "$bundle" | sha256sum -c -
     git -C "$stage/base" bundle verify "$bundle"
