@@ -1,0 +1,46 @@
+{
+  "protocol": "h2_window_joint_v2",
+  "base_revision": "e6bb6bcdfda3923a7253c0002f1a348eb4b0f161",
+  "v2_sha256": {
+    "h2_v2_model.py": "ced1ca0e25686682e83bcd75f87efd1e82ff83f037d9287001f7087d2642bb7d",
+    "h2_v2_checks.py": "90613099490539260ee889d8c69969ba41a51dbf8863db24643d59995ea08e48",
+    "preflight.py": "6baff0da03775151b54d9802635b59f1953ff533c1e68388f17901fb91e5ec7e"
+  },
+  "utc": "2026-12-08T08:20:39.193966+00:00",
+  "host": "nepu-Standard-PC-i440FX-PIIX-1996",
+  "python": "3.9.23",
+  "torch": "2.3.1+cu118",
+  "pyg": "2.5.3",
+  "settings": {
+    "seed": 42,
+    "sampling_seed": 42,
+    "batch_size": 512,
+    "eval_batch_size": 512,
+    "epochs": 30,
+    "learning_rate": 0.0001,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "weight_decay": 0.0,
+    "training_samples": 107621,
+    "validation_samples": 13446,
+    "updates_per_arm": 6330,
+    "selection": "full_validation_macro_f1_earliest_tie_including_epoch_zero"
+  },
+  "ordered_seed": 42,
+  "ordered_epoch": 191,
+  "promotion": {
+    "min_A2_minus_A1_pp": 0.05,
+    "strict_A2_above_A0": true,
+    "max_focus_drop_pp": 0.2,
+    "focus_classes": [
+      "Benign",
+      "Spoofing",
+      "WebBased",
+      "Recon",
+      "BruteForce"
+    ]
+  }
+}
