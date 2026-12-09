@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "input_sha256": {
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/preparation/selection.json": "c81a81dfde426173bd8a449503fe6a81c6f40126f0a03209dd6e95e4bbbfd215",
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/preparation/common/last.pt": "46b24fae030c58d96bf52b0edec50117df772d3f62a59347ff4e73c073c74682",
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/projected_train.pt": "c82d900ecd6f4a1dcb60706e28b836d1956bd0bcacac613ee426105a68a41578",
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/projected_train_receipt.json": "7d1fd43da1205e0339d2c744dd8a1741e2fa291596cc405aaffddca11d5114ad",
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/preparation/train_diagnosis.jsonl.gz": "0760cb7676e4f3e8192371e33c4b5f85570c5cf76b65965cedbd2d94c0c09d5a",
+    "47dcb43ddc8e2532d1c26b07766722667ffdc2fd/flow_hard_packet_v1_preflight/train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab",
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/projected_val.pt": "000e0c8aedd5d717686c8324318eb19bd0d0bad751a9920e0558edb588ab7ca2",
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/projected_val_receipt.json": "3c612bb8e853eb75bde98ed241c6b6457dc1730e42d14453252bc26f3b17fcca",
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/preparation/val_diagnosis.jsonl.gz": "eca055fadbfaf877d96fe273ed0f9c929cfd230a07df247e589343e565a71b7f",
+    "066179fc948b9fc746e43c9888735879400b9c02/flow_hard_packet_v1_screen/selected_validation.jsonl.gz": "23bc7960efbc0225a96ae23672e8201eec7307d2865296da14e35cac0cccd98c"
+  },
+  "output_sha256": {
+    "report.md": "bf9e189e7b9b575f188ad970f9cfad0e46ef4295a1f7b97fe361fb0f2f2d8379",
+    "summary.json": "1c7bf0a71632dbd0394d4fa5e69fa36398659f337f00c66d7fa41a1f13ccfc53"
+  },
+  "prior_commit": "e2b12c4ae134b8ec224113b7a90ec8548288a002",
+  "holdout_full_rank_reproduced": true,
+  "fit_map_sha256": [
+    "e6658e1bbc5d5c4fdaecc65667022dab4ef21062098110bb7f43460b1772dfdc",
+    "cee6a8aec9ff40cb9c3016e0f3d689909972c5002e4f3e67ba99bd435952584a"
+  ],
+  "unique_validation_ids_aligned": 13446,
+  "candidate_ids_count": 136,
+  "top10_budget_each": 10,
+  "cross_checks": [
+    "scalar rank and exact AP replay",
+    "per-ID baseline and branch prediction alignment",
+    "simulation vs incremental confusion matrix and independent Macro-F1"
+  ],
+  "validation_evaluations": 1,
+  "formal_prediction_changes": 0,
+  "model_updates": 0,
+  "test_reads": 0
+}
