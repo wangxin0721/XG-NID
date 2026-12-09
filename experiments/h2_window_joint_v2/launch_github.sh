@@ -14,4 +14,9 @@ code=$(mktemp -d "$repo/tmp/h2-window-joint-v2/github-source.XXXXXXXX")
 git -C "$repo" archive "$rev" configs src scripts experiments/h2_window_joint_v2 | tar -x -C "$code"
 cd "$repo"
 export PYTHONPATH="$code/src:$code/scripts"
-exec python -u -B "$code/experiments/h2_window_joint_v2/github_preflight.py" "$repo" "$rev" "$@"
+entry=github_preflight.py
+if [[ ${1:-} == --screen ]]; then
+  entry=screen.py
+  shift
+fi
+exec python -u -B "$code/experiments/h2_window_joint_v2/$entry" "$repo" "$rev" "$@"
