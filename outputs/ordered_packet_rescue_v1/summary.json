@@ -1,0 +1,230 @@
+{
+  "coverage": 13446,
+  "labels": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "ordered_checkpoint": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c",
+  "ordered_checkpoint_commit": "5f3975aeecd41c8c1150b97f88813b7ea703e54d",
+  "ordered_checkpoint_path": "fixed_transition_stability_v1/seed42_import/joint_ordered/best.pt",
+  "split_id": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "cohort_sha256": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+  "packet_source": {
+    "commit": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "directory": "conditional_complement_v1/seed42",
+    "head": "preparation/common/last.pt:teacher_packet",
+    "fit": "train only, fixed epoch 20",
+    "head_checkpoint_sha256": "46b24fae030c58d96bf52b0edec50117df772d3f62a59347ff4e73c073c74682"
+  },
+  "flow_strata_source": {
+    "commit": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "head": "fold_heads.json:diagnostic_only",
+    "fit": "all training samples; no validation fitting",
+    "predictions_commit": "066179fc948b9fc746e43c9888735879400b9c02"
+  },
+  "window_source": "e03cd4ba65ebd49bea2318a01b74a853e52b45f9",
+  "four_cells": {
+    "all": {
+      "both_correct": 12193,
+      "ordered_wrong_packet_correct": 51,
+      "ordered_correct_packet_wrong": 1043,
+      "both_wrong": 159
+    },
+    "flow_wrong": {
+      "both_correct": 593,
+      "ordered_wrong_packet_correct": 32,
+      "ordered_correct_packet_wrong": 173,
+      "both_wrong": 102
+    },
+    "low_margin_correct": {
+      "both_correct": 150,
+      "ordered_wrong_packet_correct": 4,
+      "ordered_correct_packet_wrong": 40,
+      "both_wrong": 20
+    },
+    "confident_correct": {
+      "both_correct": 11450,
+      "ordered_wrong_packet_correct": 15,
+      "ordered_correct_packet_wrong": 830,
+      "both_wrong": 37
+    }
+  },
+  "windows": {
+    "0": {
+      "both_correct": 1574,
+      "ordered_wrong_packet_correct": 0,
+      "ordered_correct_packet_wrong": 311,
+      "both_wrong": 13
+    },
+    "1": {
+      "both_correct": 2837,
+      "ordered_wrong_packet_correct": 16,
+      "ordered_correct_packet_wrong": 312,
+      "both_wrong": 46
+    },
+    "2+": {
+      "both_correct": 7782,
+      "ordered_wrong_packet_correct": 35,
+      "ordered_correct_packet_wrong": 420,
+      "both_wrong": 100
+    }
+  },
+  "ordered_correct_in_flow_wrong": 766,
+  "directions": {
+    "Benign→Spoofing": {
+      "errors": 41,
+      "rescued": 9,
+      "fraction": 0.21951219512195122,
+      "by_window": {
+        "0": {
+          "errors": 3,
+          "rescued": 0,
+          "fraction": 0.0
+        },
+        "1": {
+          "errors": 11,
+          "rescued": 3,
+          "fraction": 0.2727272727272727
+        },
+        "2+": {
+          "errors": 27,
+          "rescued": 6,
+          "fraction": 0.2222222222222222
+        }
+      }
+    },
+    "Spoofing→Benign": {
+      "errors": 43,
+      "rescued": 7,
+      "fraction": 0.16279069767441862,
+      "by_window": {
+        "0": {
+          "errors": 3,
+          "rescued": 0,
+          "fraction": 0.0
+        },
+        "1": {
+          "errors": 16,
+          "rescued": 2,
+          "fraction": 0.125
+        },
+        "2+": {
+          "errors": 24,
+          "rescued": 5,
+          "fraction": 0.20833333333333334
+        }
+      }
+    },
+    "WebBased→Recon": {
+      "errors": 13,
+      "rescued": 4,
+      "fraction": 0.3076923076923077,
+      "by_window": {
+        "0": {
+          "errors": 2,
+          "rescued": 0,
+          "fraction": 0.0
+        },
+        "1": {
+          "errors": 7,
+          "rescued": 0,
+          "fraction": 0.0
+        },
+        "2+": {
+          "errors": 4,
+          "rescued": 4,
+          "fraction": 1.0
+        }
+      }
+    },
+    "Recon→WebBased": {
+      "errors": 25,
+      "rescued": 12,
+      "fraction": 0.48,
+      "by_window": {
+        "0": {
+          "errors": 0,
+          "rescued": 0,
+          "fraction": null
+        },
+        "1": {
+          "errors": 9,
+          "rescued": 7,
+          "fraction": 0.7777777777777778
+        },
+        "2+": {
+          "errors": 16,
+          "rescued": 5,
+          "fraction": 0.3125
+        }
+      }
+    }
+  },
+  "packet_errors_on_ordered_correct": {
+    "Recon→Dos": 261,
+    "WebBased→Recon": 123,
+    "Spoofing→Recon": 123,
+    "Spoofing→Benign": 119,
+    "Benign→Spoofing": 80,
+    "Spoofing→WebBased": 53,
+    "Benign→Dos": 42,
+    "Recon→WebBased": 39,
+    "Benign→Recon": 27,
+    "Dos→Recon": 24,
+    "WebBased→Spoofing": 23,
+    "Recon→Benign": 19,
+    "Recon→Spoofing": 15,
+    "Benign→WebBased": 12,
+    "Spoofing→Dos": 10,
+    "BruteForce→Spoofing": 8,
+    "Benign→BruteForce": 7,
+    "WebBased→Benign": 7,
+    "WebBased→DDos": 5,
+    "WebBased→BruteForce": 5,
+    "BruteForce→Recon": 5,
+    "BruteForce→Benign": 5,
+    "Benign→Mirai": 4,
+    "Dos→Benign": 4,
+    "BruteForce→WebBased": 4,
+    "Dos→WebBased": 3,
+    "WebBased→Dos": 2,
+    "Spoofing→DDos": 2,
+    "Mirai→Recon": 2,
+    "Spoofing→BruteForce": 1,
+    "Recon→DDos": 1,
+    "Recon→BruteForce": 1,
+    "Mirai→Dos": 1,
+    "DDos→Spoofing": 1,
+    "DDos→Recon": 1,
+    "DDos→WebBased": 1,
+    "DDos→Dos": 1,
+    "BruteForce→Dos": 1,
+    "BruteForce→Mirai": 1
+  },
+  "metrics": {
+    "Ordered": {
+      "macro_f1": 0.9791403291717622,
+      "correct": 13236
+    },
+    "Packet": {
+      "macro_f1": 0.8845144376074098,
+      "correct": 12244
+    },
+    "oracle": {
+      "macro_f1": 0.9848184107299411,
+      "correct": 13287
+    }
+  },
+  "oracle_gain_pp": 0.5678081558178949,
+  "oracle_net_correct": 51,
+  "oracle_definition": "Label-selected diagnostic upper bound for switching between these two decisions",
+  "formal_updates": 0,
+  "test_reads": 0,
+  "recommendation": "四个重点方向中，Recon→WebBased 可挽回条数最多（12/25）。当 Ordered 判 WebBased、Packet 判 Recon 时，一律切换会修复 12 条、改错 123 条。下一轮优先验证该方向何时允许 Packet 纠偏；纠偏条件须在训练集确定。"
+}
