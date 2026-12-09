@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "best_replayed": {
+    "A0": 0,
+    "A1": 2,
+    "A2": 2
+  },
+  "updates_per_arm": 6330,
+  "freeze_and_access": {
+    "before": {
+      "state_sha256": "b65430d3a7ff20af0e30c3517ef63f04f1b42b33cd8808ce189118aeb3af9f1e",
+      "bn_buffers": 24,
+      "bn_sha256": "b1159adaa4f6936bbd114a0268797f290aa57b5c9bbf7a8020162f69df2b641f",
+      "eval": true,
+      "trainable_parameters": 0
+    },
+    "after": {
+      "state_sha256": "b65430d3a7ff20af0e30c3517ef63f04f1b42b33cd8808ce189118aeb3af9f1e",
+      "bn_buffers": 24,
+      "bn_sha256": "b1159adaa4f6936bbd114a0268797f290aa57b5c9bbf7a8020162f69df2b641f",
+      "eval": true,
+      "trainable_parameters": 0
+    },
+    "inputs": {
+      "val": {
+        "projection_sha256": "000e0c8aedd5d717686c8324318eb19bd0d0bad751a9920e0558edb588ab7ca2",
+        "cohort_sha256": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+        "edge_source": "1B one-step cache",
+        "edge_sha256": "c716a7881f4abe5b5b624e31726cbf63ae82164b3d909cc0a233ff9be7222a83",
+        "windows": 134039,
+        "samples": 13446
+      },
+      "train": {
+        "projection_sha256": "c82d900ecd6f4a1dcb60706e28b836d1956bd0bcacac613ee426105a68a41578",
+        "cohort_sha256": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+        "edge_source": "1B one-step cache",
+        "edge_sha256": "f67af4b95f51a3267d3ae4a7b35c4b9b97dfb1f6b55f6953cdd28c3a80d22b9d",
+        "windows": 1063099,
+        "samples": 107621
+      }
+    },
+    "access": {
+      "val": "development-cache",
+      "train": "development-cache"
+    },
+    "raw_graph_reads": {
+      "train": 0,
+      "val": 0,
+      "test": 0
+    },
+    "dataset_partitions_opened": [
+      "val",
+      "train"
+    ],
+    "test_access": false
+  }
+}

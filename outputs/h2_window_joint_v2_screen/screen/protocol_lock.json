@@ -1,0 +1,66 @@
+{
+  "code_revision": "9c86c485bc338e38df32c4aca98e059a68def9a1",
+  "preflight_commit": "b3248e80d1fa012bf2f35bdb0cfb41762ac458e9",
+  "inputs": {
+    "val": {
+      "projection_sha256": "000e0c8aedd5d717686c8324318eb19bd0d0bad751a9920e0558edb588ab7ca2",
+      "cohort_sha256": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+      "edge_source": "1B one-step cache",
+      "edge_sha256": "c716a7881f4abe5b5b624e31726cbf63ae82164b3d909cc0a233ff9be7222a83",
+      "windows": 134039,
+      "samples": 13446
+    },
+    "train": {
+      "projection_sha256": "c82d900ecd6f4a1dcb60706e28b836d1956bd0bcacac613ee426105a68a41578",
+      "cohort_sha256": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+      "edge_source": "1B one-step cache",
+      "edge_sha256": "f67af4b95f51a3267d3ae4a7b35c4b9b97dfb1f6b55f6953cdd28c3a80d22b9d",
+      "windows": 1063099,
+      "samples": 107621
+    }
+  },
+  "ordered": {
+    "code_commit": "775226970a284b1e41c2f138835ac406bfc393a8",
+    "code_sha256": {
+      "scripts/run_class_query_preflight.py": "f321d411d5a520952452fde1fde71c7800bcf62d2c28e583ef008582db6431d6",
+      "src/xgnid/class_query_preflight.py": "1f29916c9feff8fb1e1c0461a706b7cd358f5825c6ebbdc17800fb44b02fddee",
+      "scripts/launch_class_query_preflight.sh": "c6e74695aff88cbd7cc14f0f787b3db05835c3c9f02e9829c46d109c4caeb21d"
+    },
+    "stage0_commit": "c5bb73d0b8bb4a58c7554a7300315aa94bcff4f7",
+    "cohort_sha256": {
+      "train": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+      "val": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de"
+    },
+    "backbone_seed": 42,
+    "ordered_epoch": 191,
+    "ordered_weight_sha256": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c",
+    "flow_teacher_sha256": "46b24fae030c58d96bf52b0edec50117df772d3f62a59347ff4e73c073c74682"
+  },
+  "frozen": {
+    "state_sha256": "b65430d3a7ff20af0e30c3517ef63f04f1b42b33cd8808ce189118aeb3af9f1e",
+    "bn_buffers": 24,
+    "bn_sha256": "b1159adaa4f6936bbd114a0268797f290aa57b5c9bbf7a8020162f69df2b641f",
+    "eval": true,
+    "trainable_parameters": 0
+  },
+  "settings": {
+    "seed": 42,
+    "sampling_seed": 42,
+    "batch_size": 512,
+    "eval_batch_size": 512,
+    "epochs": 30,
+    "learning_rate": 0.0001,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "weight_decay": 0.0,
+    "training_samples": 107621,
+    "validation_samples": 13446,
+    "updates_per_arm": 6330,
+    "selection": "full_validation_macro_f1_earliest_tie_including_epoch_zero"
+  },
+  "device": "cpu",
+  "torch": "2.3.1+cu118"
+}
