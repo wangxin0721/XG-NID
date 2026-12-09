@@ -1,0 +1,116 @@
+{
+  "protocol_commit": "44e65fd6a111750f1ca535ab7ef39a2632f87438",
+  "reference_diagnosis": "ad4bb36d68e2946ec4d6d9c111f34c81382f9b86",
+  "seed": 42,
+  "ordered_epoch": 191,
+  "ordered_sha256": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c",
+  "teacher_packet_checkpoint_sha256": "46b24fae030c58d96bf52b0edec50117df772d3f62a59347ff4e73c073c74682",
+  "labels": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "split_id": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "score_source_commit": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "train_groups_source_commit": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+  "fit": {
+    "flows": 86011,
+    "groups": 85971,
+    "candidates": 869,
+    "ids_sha256": "a97d595c86a03f3db81bd54d770ecdaca164182d19914acb777be7e98bf64aee",
+    "groups_sha256": "6aea90dba85f296e41534127d768b99e86321875f7d5623caa0c16db321209f8",
+    "candidate_labels": {
+      "Benign": 2,
+      "WebBased": 799,
+      "Spoofing": 6,
+      "Recon": 60,
+      "DDos": 1,
+      "BruteForce": 1
+    }
+  },
+  "holdout": {
+    "flows": 21610,
+    "groups": 21604,
+    "candidates": 212,
+    "ids_sha256": "b0e5776a163f2a726c17ebda9062b23177594c99d13fd01009c20f11183637be",
+    "groups_sha256": "898bbce1710bba6bb6661bed15aa9804197f3492035b78f25f548278de63c128",
+    "candidate_labels": {
+      "WebBased": 200,
+      "Recon": 12
+    }
+  },
+  "overlapping_group_ids": 0,
+  "threshold_lock": {
+    "protocol_commit": "44e65fd6a111750f1ca535ab7ef39a2632f87438",
+    "fit_ids_sha256": "a97d595c86a03f3db81bd54d770ecdaca164182d19914acb777be7e98bf64aee",
+    "fit_candidate_ids_sha256": "b12cd9e6be8cf6274983be7163fa2c290b4278ffbcf884da85b6b8f469a767f4",
+    "rule": {
+      "R1_a": 0.01645278930664063,
+      "R2_a": 0.01645278930664063,
+      "R2_b": 0.546288013458252,
+      "fit_R1": {
+        "interventions": 3,
+        "repaired": 2,
+        "regressed": 1,
+        "wrong_to_wrong": 0,
+        "net": 1
+      },
+      "fit_R2": {
+        "interventions": 3,
+        "repaired": 2,
+        "regressed": 1,
+        "wrong_to_wrong": 0,
+        "net": 1
+      },
+      "fit_intervention_gap": 0,
+      "fit_rate_R1": 0.0034522439585730723,
+      "fit_rate_R2": 0.0034522439585730723,
+      "unmatched_R1_best_net": 1,
+      "distinct_dO_thresholds": 870,
+      "dP_grid": [
+        8.487701416015625e-05,
+        0.546288013458252,
+        1.0330753326416016,
+        1.6153082847595215,
+        2.062521457672119,
+        2.7321417331695557
+      ]
+    }
+  },
+  "holdout_results": {
+    "R0": {
+      "interventions": 0,
+      "repaired": 0,
+      "regressed": 0,
+      "wrong_to_wrong": 0,
+      "net": 0,
+      "ids": []
+    },
+    "R1": {
+      "interventions": 0,
+      "repaired": 0,
+      "regressed": 0,
+      "wrong_to_wrong": 0,
+      "net": 0,
+      "ids": []
+    },
+    "R2": {
+      "interventions": 0,
+      "repaired": 0,
+      "regressed": 0,
+      "wrong_to_wrong": 0,
+      "net": 0,
+      "ids": []
+    }
+  },
+  "holdout_pass": false,
+  "validation": null,
+  "validation_evaluations": 0,
+  "formal_updates": 0,
+  "test_reads": 0
+}
