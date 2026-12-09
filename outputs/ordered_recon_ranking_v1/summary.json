@@ -1,0 +1,613 @@
+{
+  "previous_result": "fade6285da31ce06023bcc511df55fb638be27e7",
+  "ordered_epoch": 191,
+  "backbone_seed": 42,
+  "ordered_sha256": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c",
+  "packet_head": "teacher_packet, fixed train-only epoch 20",
+  "packet_head_sha256": "46b24fae030c58d96bf52b0edec50117df772d3f62a59347ff4e73c073c74682",
+  "score_source_commit": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "groups_source_commit": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+  "split_id": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "labels": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "groups_overlap": 0,
+  "alignment": {
+    "fit": {
+      "flows": 86011,
+      "groups": 85971,
+      "candidates": 869,
+      "ids_sha256": "a97d595c86a03f3db81bd54d770ecdaca164182d19914acb777be7e98bf64aee",
+      "groups_sha256": "6aea90dba85f296e41534127d768b99e86321875f7d5623caa0c16db321209f8",
+      "candidate_labels": {
+        "Benign": 2,
+        "WebBased": 799,
+        "Spoofing": 6,
+        "Recon": 60,
+        "DDos": 1,
+        "BruteForce": 1
+      },
+      "candidate_ids_sha256": "b12cd9e6be8cf6274983be7163fa2c290b4278ffbcf884da85b6b8f469a767f4",
+      "candidate_ids_labels_sha256": "ba7c23e6db01f1765718d1d918ae974dae3ee6159c2078109a0941b6317218cd"
+    },
+    "holdout": {
+      "flows": 21610,
+      "groups": 21604,
+      "candidates": 212,
+      "ids_sha256": "b0e5776a163f2a726c17ebda9062b23177594c99d13fd01009c20f11183637be",
+      "groups_sha256": "898bbce1710bba6bb6661bed15aa9804197f3492035b78f25f548278de63c128",
+      "candidate_labels": {
+        "WebBased": 200,
+        "Recon": 12
+      },
+      "candidate_ids_sha256": "3e6a8b931b0a6b06b9deafa2717eca7208dfb6814cb79e73b11a5854b0f5e461",
+      "candidate_ids_labels_sha256": "572eaacb53b213889e31cbe6e0794180074474f8b1363dae9773de5dd264193f"
+    }
+  },
+  "rules": {
+    "pool": "Ordered argmax = WebBased and teacher_packet argmax = Recon",
+    "S1": "descending -dO",
+    "S2": "descending dP",
+    "S3": "mean(F_fit(-dO), F_fit(dP)); F_fit(x) = count(reference <= x)/869",
+    "tie_break": "ascending sample_id",
+    "positive": "true Recon",
+    "AP": "mean of precision at each positive rank in the full tie-broken list",
+    "gate": "holdout top10 Recon count >= S1 + 2 and AP >= S1"
+  },
+  "mapping": {
+    "fit_candidate_ids_sha256": "b12cd9e6be8cf6274983be7163fa2c290b4278ffbcf884da85b6b8f469a767f4",
+    "n": 869,
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "reference_sha256": [
+      "e6658e1bbc5d5c4fdaecc65667022dab4ef21062098110bb7f43460b1772dfdc",
+      "cee6a8aec9ff40cb9c3016e0f3d689909972c5002e4f3e67ba99bd435952584a"
+    ]
+  },
+  "rankings": {
+    "fit": {
+      "S1": {
+        "AP": 0.27294690359259366,
+        "AP_exact": "1048191697127188002911480562431411104111/3840276930533497549203552337070136960000",
+        "positive_ranks": [
+          2,
+          3,
+          8,
+          13,
+          18,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          31,
+          43,
+          44,
+          46,
+          49,
+          51,
+          64,
+          80,
+          82,
+          83,
+          85,
+          88,
+          92,
+          95,
+          98,
+          99,
+          102,
+          108,
+          119,
+          123,
+          125,
+          126,
+          128,
+          129,
+          131,
+          132,
+          133,
+          146,
+          147,
+          152,
+          153,
+          182,
+          192,
+          196,
+          203,
+          217,
+          235,
+          242,
+          243,
+          244,
+          247,
+          256,
+          285,
+          292,
+          417,
+          427,
+          448,
+          477,
+          541
+        ],
+        "top": {
+          "5": {
+            "Recon": 2,
+            "WebBased": 3,
+            "other": 0,
+            "precision": 0.4
+          },
+          "10": {
+            "Recon": 3,
+            "WebBased": 7,
+            "other": 0,
+            "precision": 0.3
+          },
+          "20": {
+            "Recon": 6,
+            "WebBased": 14,
+            "other": 0,
+            "precision": 0.3
+          }
+        },
+        "top20_ids": [
+          "edge_sha256:357d5bcb78aa3d309030b990d10409304d1df1a793fd2de255bc02e63e47656f",
+          "edge_sha256:594270d18cbeb0f2ad9d3aec03e2942fc4828dbde29886b587acb3fdf68545f9",
+          "edge_sha256:3938942b956350cbdcc57586c69b8b52d6ec23981f781bb1cef2390652012536",
+          "edge_sha256:d06a0f95139a276033fd1038cbb94b9e18a10c5ea84d171df806b5c898a29165",
+          "edge_sha256:dbbc261f348c23e1ef102334942dc7b84c8d17dc5f75ae62828c4afe24c9031c",
+          "edge_sha256:cac63141533f596a0c00d72ea4a38cf1984446f00a1744e8b95a871c7c24b3c1",
+          "edge_sha256:17c9b2e1f36c495c7e698ddee39ccb7b78cd875dec271c509aa3ee3579c78570",
+          "edge_sha256:65700a216a7f23b8d8f445cdabbeaaa3c94593cd2baf12c915ac560858e51848",
+          "edge_sha256:152197a40401f1a5ec5695d50015adec3021a54d4c3b24fb91ce01863d7f9584",
+          "edge_sha256:e8612ccc04579079597895738a2fd247d033ab52d0d1775bd68204e38e7dd607",
+          "edge_sha256:0c9618d0716d6f4990861b30293c43b887aa14237dfea4cb9b82b20ce37d6a88",
+          "edge_sha256:7b12ed09aaabf92979cfc3f216a0c539ec810e84513a892cc2deebc1af9870d8",
+          "edge_sha256:3e6cae889f79b78495b918423a2351948adfb7de3cb07bc789ffaefca1b40621",
+          "edge_sha256:6a784dfb09a1e3044cd748479a600917d22b8ab291ed723f6417147a16e92950",
+          "edge_sha256:f5dccd695f131a8ee4500bd594560d62bb7cd541761133c28903eee6da9db658",
+          "edge_sha256:e21792eb672196b9298a5d8fe1f2aa5796b5a1f72689daa8323fda201d943131",
+          "edge_sha256:0552a55763435ebca290e84ad787604d1cc07b6d6c13c07aa23b4bb95d8b6f2f",
+          "edge_sha256:26e096c24383089d02604c672d0ae39cf7a8ff4e2f7c4b43cfdf73e891c66927",
+          "edge_sha256:2fe7a2b6e81e9bf37ad21bf08dd21db156e48cbbee50e9a5df7fb3a3c110b3d0",
+          "edge_sha256:d4b3fb1031af8e307c797a105542f0ffc8fa080c5af3b95af249fc2169061b4c"
+        ],
+        "ranking_ids_sha256": "e3cd7753abc55d53e2568e77e7d459622be7a8a832bf1a4fc28c31fc3fa95c18"
+      },
+      "S2": {
+        "AP": 0.11278835343796838,
+        "AP_exact": "14378343021390185764914161907744376568866872342731788060741671758856791/127480742320598055406612688287751576088325905303417334656439170492019200",
+        "positive_ranks": [
+          3,
+          4,
+          32,
+          47,
+          54,
+          55,
+          57,
+          61,
+          64,
+          68,
+          70,
+          73,
+          86,
+          91,
+          125,
+          133,
+          135,
+          138,
+          150,
+          159,
+          175,
+          176,
+          183,
+          237,
+          255,
+          259,
+          278,
+          283,
+          285,
+          304,
+          309,
+          349,
+          367,
+          404,
+          407,
+          438,
+          459,
+          461,
+          463,
+          475,
+          479,
+          489,
+          498,
+          511,
+          516,
+          537,
+          541,
+          571,
+          576,
+          584,
+          603,
+          618,
+          640,
+          643,
+          646,
+          647,
+          659,
+          683,
+          685,
+          747
+        ],
+        "top": {
+          "5": {
+            "Recon": 2,
+            "WebBased": 3,
+            "other": 0,
+            "precision": 0.4
+          },
+          "10": {
+            "Recon": 2,
+            "WebBased": 6,
+            "other": 2,
+            "precision": 0.2
+          },
+          "20": {
+            "Recon": 2,
+            "WebBased": 14,
+            "other": 4,
+            "precision": 0.1
+          }
+        },
+        "top20_ids": [
+          "edge_sha256:d06a0f95139a276033fd1038cbb94b9e18a10c5ea84d171df806b5c898a29165",
+          "edge_sha256:5623ffecf4688e95479d6b5832d2111993214e75616d140bbde8ee8f1b8e1a91",
+          "edge_sha256:3e6cae889f79b78495b918423a2351948adfb7de3cb07bc789ffaefca1b40621",
+          "edge_sha256:06dec9f64af983386dbb1637052e8c3971a424d9126ec6e2f02b34318341c6d9",
+          "edge_sha256:8fecdc1955265e12c9a23b0ac5171fb5194022ac2b4e79b3ccae2c7ae6b7bb5b",
+          "edge_sha256:c38d48dd84e6c8a391ea1810925e02376fd86a49f81d11edb79229ce94ef255a",
+          "edge_sha256:44099add923594bcfc9027a2938dd992903974abfff39658769513a044c59f7e",
+          "edge_sha256:2d9b1b9bf99d2ddfb8d8eab9653e80b02e4a1164cc5d95de82176a6c60a1d453",
+          "edge_sha256:ec8b8fdd1bb92ee9d72976929d27748fbdfbbc93bede90bf48e97a4d61f7197f",
+          "edge_sha256:c589073b1e0af79bdae8e5a8829935b689363f2d3f850cae1995bffa07fe5218",
+          "edge_sha256:12b825a715df3e2febda0c25720f53ac24889863d9f8f223ae2f54c97279d7eb",
+          "edge_sha256:425de19cdc11f7655e4a48fd8f1570a3b85df81431cb652a130afb5cd90cf383",
+          "edge_sha256:044633291f003cc20fc90d1ad48a0328b9ce4cc53a3cf554d10f33dfd97aef40",
+          "edge_sha256:a4ab916ddbfb8621e55861ed1a82daa9cdb04dcd7c964977350760244e202024",
+          "edge_sha256:3d5ef79d652e8431bf3651922d3f0af385a7e174db1a17aebe0fb38402f7577c",
+          "edge_sha256:d1b97bb8846a37f0609580ea22a35536d700b245bd69e57fe8a02f5b30e20c6f",
+          "edge_sha256:b72fc87ae20a1bd02a78ff889332dc2c33adf3045b8e6bb69d5cf883b7c9fff7",
+          "edge_sha256:29b16299fc42fcf98feba0ad60856343bf98b504a4c7bd2eb7fb3f4963f84b77",
+          "edge_sha256:be652abb3dac03af33c8197634a8f5ac44f953287a22ba5cd533d4bd8249601c",
+          "edge_sha256:dac5c064023ea499c62aa58d9768fdc1d1f563d3d776fbd4fa0f1dbcbbddca3e"
+        ],
+        "ranking_ids_sha256": "eecbbc30126ed82de56b34d77ac791f45cdfcb401797ce67e2bfcbd096d5aa04"
+      },
+      "S3": {
+        "AP": 0.24403622599813657,
+        "AP_exact": "17049571381346418815509537321626651275230110422393/69864919897083672448098744498218746520258794963200",
+        "positive_ranks": [
+          2,
+          3,
+          7,
+          14,
+          19,
+          20,
+          23,
+          24,
+          28,
+          29,
+          32,
+          34,
+          40,
+          42,
+          43,
+          47,
+          50,
+          51,
+          59,
+          62,
+          64,
+          68,
+          75,
+          86,
+          91,
+          93,
+          97,
+          98,
+          110,
+          134,
+          136,
+          163,
+          170,
+          172,
+          181,
+          205,
+          219,
+          232,
+          235,
+          237,
+          246,
+          247,
+          268,
+          279,
+          291,
+          294,
+          302,
+          311,
+          339,
+          343,
+          345,
+          350,
+          363,
+          422,
+          435,
+          444,
+          496,
+          501,
+          513,
+          735
+        ],
+        "top": {
+          "5": {
+            "Recon": 2,
+            "WebBased": 3,
+            "other": 0,
+            "precision": 0.4
+          },
+          "10": {
+            "Recon": 3,
+            "WebBased": 7,
+            "other": 0,
+            "precision": 0.3
+          },
+          "20": {
+            "Recon": 6,
+            "WebBased": 14,
+            "other": 0,
+            "precision": 0.3
+          }
+        },
+        "top20_ids": [
+          "edge_sha256:d06a0f95139a276033fd1038cbb94b9e18a10c5ea84d171df806b5c898a29165",
+          "edge_sha256:3e6cae889f79b78495b918423a2351948adfb7de3cb07bc789ffaefca1b40621",
+          "edge_sha256:06dec9f64af983386dbb1637052e8c3971a424d9126ec6e2f02b34318341c6d9",
+          "edge_sha256:5623ffecf4688e95479d6b5832d2111993214e75616d140bbde8ee8f1b8e1a91",
+          "edge_sha256:be652abb3dac03af33c8197634a8f5ac44f953287a22ba5cd533d4bd8249601c",
+          "edge_sha256:7b12ed09aaabf92979cfc3f216a0c539ec810e84513a892cc2deebc1af9870d8",
+          "edge_sha256:ec82ed5c914ff00bf0f68d894e4280d35b8109359264e3e96957368071999b73",
+          "edge_sha256:ed827f3a0cbe144b30944a01363e2f1e690c63c9c61fc646ab4d942980e5340c",
+          "edge_sha256:8de968bced14b47c571556c5ecc3dc37faa614baa5c7de1b9b4a7249444fcefa",
+          "edge_sha256:dac5c064023ea499c62aa58d9768fdc1d1f563d3d776fbd4fa0f1dbcbbddca3e",
+          "edge_sha256:85688a8520309d8a64767df520bb29363c41bda68b5709e127245ef2dac9be03",
+          "edge_sha256:b9cb491d55c0b09b7af7327c687eddafcac37019924df67a97ef67e271072bdd",
+          "edge_sha256:f5dccd695f131a8ee4500bd594560d62bb7cd541761133c28903eee6da9db658",
+          "edge_sha256:17a38bb0bae5efec2336286872e87bc16040ccfea16cb5432f608969cfc717e6",
+          "edge_sha256:318e2a9b11e34e1c2b5ba196f5322b605fd343b7b94affe16a2aa59fd94ccaef",
+          "edge_sha256:152197a40401f1a5ec5695d50015adec3021a54d4c3b24fb91ce01863d7f9584",
+          "edge_sha256:c01cada207df0a189b5c1d985f2067bef3914a05562685b2ba2beb1ddbbcf1cf",
+          "edge_sha256:2fb2d29be388749b72a240a2f8fc1252004ab794dbdf94883b9451f9ca6fb858",
+          "edge_sha256:5faff4a86f477cb5115582e3f644238e72e00564640847a2f1861bae31be5442",
+          "edge_sha256:296a16095401aba2f90e5b91fb705cf0d532cf1de78220791f78b776932dfc45"
+        ],
+        "ranking_ids_sha256": "530617b4d86389858a0343dc20df7b139008b01f285484f241941f8fe3c093a7"
+      }
+    },
+    "holdout": {
+      "S1": {
+        "AP": 0.26748622978794184,
+        "AP_exact": "34035736877/127242949680",
+        "positive_ranks": [
+          2,
+          3,
+          10,
+          22,
+          28,
+          29,
+          31,
+          37,
+          42,
+          45,
+          69,
+          87
+        ],
+        "top": {
+          "5": {
+            "Recon": 2,
+            "WebBased": 3,
+            "other": 0,
+            "precision": 0.4
+          },
+          "10": {
+            "Recon": 3,
+            "WebBased": 7,
+            "other": 0,
+            "precision": 0.3
+          },
+          "20": {
+            "Recon": 3,
+            "WebBased": 17,
+            "other": 0,
+            "precision": 0.15
+          }
+        },
+        "top20_ids": [
+          "edge_sha256:dc64ce7644916ea019e7f771415b905d358f19861c152c023caa0be55674d451",
+          "edge_sha256:6a507e08f330943dd9d176cb85f974943281c7082faa1f18e2035da9464a4b67",
+          "edge_sha256:e9641183da63876dd2d92b4ece3a87c0341abb36f0e6a183c4a86f0977a3dbc8",
+          "edge_sha256:3d97e3a795d13efa3405f2fe86e124aaca6ac63eedcf62f32b50f1b520b3f468",
+          "edge_sha256:d16026c342f63dca8ef65c7c8ca8cb3b32a6dab95c9f036726c574fa33686dea",
+          "edge_sha256:3dd37a5a2735790138740625d5f937e2347e796501be34b7dd044657bbd71e8c",
+          "edge_sha256:8fd5bf05adaffe958ecfe85c987229ad5a022ef258011a67889a8d995fe9227e",
+          "edge_sha256:0056389b95c6247dac5b4bd00e29e8c4bafd1a0ee48f918b1510f03ecdc7eb58",
+          "edge_sha256:e76d402dba60695b2a964e93a945a98c0a54429add7c6e566d41ba8617d0d9cb",
+          "edge_sha256:253727495ac7c167c062505f345afec6c93be9364b7d359f84038394f257ffd5",
+          "edge_sha256:4f2d852b687898b4637178f6cc5db062e032b9f3e05ac73902b94b1882a0ba6f",
+          "edge_sha256:97a0fbba4d44e2a2d059b9e65ea7459099b8e0793dcddbf6f2811e01106bf31b",
+          "edge_sha256:df8cf4158169436f590613549eb6a5478731425fb11ead5d0e0df8e9c69a410d",
+          "edge_sha256:cb94efade7f04200d8fe1e9cdfcdc31e8a7e6f9abaf6edd70e2b9394e439c457",
+          "edge_sha256:9b46310d590e6ed05719d46ceb41c91d398a061a4ce6b6e258590eb7f9fcf771",
+          "edge_sha256:ac62bd6275d9ef544f84ba560e2710cc17658cbf91db9dd3d5d97f854d199f85",
+          "edge_sha256:fcdf6884fab4c2d24bf7ded2239517a78413ba00a823c61795a91b48118d35af",
+          "edge_sha256:0788c5b41d66585ddc55dc595912f1f9588847e6d773160d889918b2b3cdf287",
+          "edge_sha256:ef5aef6f9fbf10c6597984b4f2ed3a240fa95a0976b8ccbee7b8ca83cfc764d5",
+          "edge_sha256:002ea8291810a9835d37ed5267fa52cf5ecd7f41406ad6927ebe36f3e1dc4f6e"
+        ],
+        "ranking_ids_sha256": "32573bdf73f4850e1f12198b5679013235ceebeee766ffbf79933b3af033f9f8"
+      },
+      "S2": {
+        "AP": 0.1433496354846663,
+        "AP_exact": "115931374402391/808731560498400",
+        "positive_ranks": [
+          8,
+          18,
+          19,
+          23,
+          28,
+          29,
+          37,
+          51,
+          55,
+          115,
+          122,
+          150
+        ],
+        "top": {
+          "5": {
+            "Recon": 0,
+            "WebBased": 5,
+            "other": 0,
+            "precision": 0.0
+          },
+          "10": {
+            "Recon": 1,
+            "WebBased": 9,
+            "other": 0,
+            "precision": 0.1
+          },
+          "20": {
+            "Recon": 3,
+            "WebBased": 17,
+            "other": 0,
+            "precision": 0.15
+          }
+        },
+        "top20_ids": [
+          "edge_sha256:47bfff7f52dcf3da707b02d20b99174ace3af9c9bc94bbb274e7622d6e0c7cf8",
+          "edge_sha256:fa84523805aa902e4f6ecdb2c711d73defdddaa222036f896edcef92eabb6538",
+          "edge_sha256:f75fac88878b776f3c04aed5bc45c2a9507a60ed03895adaf9ed4a35375f211e",
+          "edge_sha256:cb94efade7f04200d8fe1e9cdfcdc31e8a7e6f9abaf6edd70e2b9394e439c457",
+          "edge_sha256:753b990bafcfb9338e4a4279f96e3d99c62841c36d0f18e084052e4d29b0438c",
+          "edge_sha256:608b641e01eece3752738e0caf7db3838991652eded9bd47367e8dbc41e1340a",
+          "edge_sha256:a587cef8755f1e7089089a62ee986b3ffd790080771d67c1b50ed4c421670b4f",
+          "edge_sha256:da43a7811792b8a6828daaa1095ad353255cc1a15feab67c53d23cecd6213f29",
+          "edge_sha256:b615b896e932965544435a900c64cddae5d3a18f4d0b39a95613c062b8eee5ae",
+          "edge_sha256:2f4b79731167e942377007cd3109dd271d640c324d2cd3580dd17bee37d86a23",
+          "edge_sha256:39352e9f3421ade5aa35775804f89d8c6e2e5129b87f9e362d976b90dc56312b",
+          "edge_sha256:250dbfd721a368d8d963d873bb993b9a2ee8923662a4b1e05ec095ebdcaee6ec",
+          "edge_sha256:cc0044bab0ef13b1753d3cefaa4f6a1d07687eccf85a45aaaf3dd3ec0fda3194",
+          "edge_sha256:ac348be8b6dbede1cf7ec68b3d094cde757e83fdf6d590c97a35529399d1c9f8",
+          "edge_sha256:66b4a8b96173976551d4a5bf14c0bfc275da614faf29fa91575e2bcab121f730",
+          "edge_sha256:bf723998316cfa025a1fb0ffcc681aeee04a8636ca721ee195b7764e063ad92b",
+          "edge_sha256:482e8d33adf259c4b722aa7aae38681ee31687da5c44256aee91582a587bbbe6",
+          "edge_sha256:253727495ac7c167c062505f345afec6c93be9364b7d359f84038394f257ffd5",
+          "edge_sha256:45b3a371710d931a336a73fc6f881bcad9c3bb04c0da70dbda1e84c312785182",
+          "edge_sha256:eabaed7b4105454892cacf011f591dff798824aaea18b4277a29e4a8779b2b44"
+        ],
+        "ranking_ids_sha256": "902fba18a7347665c7cb702b56fb0078f05819f67fddb21f9eca662649a7b19b"
+      },
+      "S3": {
+        "AP": 0.4286307952668247,
+        "AP_exact": "3819409/8910720",
+        "positive_ranks": [
+          2,
+          3,
+          4,
+          7,
+          9,
+          10,
+          17,
+          18,
+          51,
+          64,
+          70,
+          78
+        ],
+        "top": {
+          "5": {
+            "Recon": 3,
+            "WebBased": 2,
+            "other": 0,
+            "precision": 0.6
+          },
+          "10": {
+            "Recon": 6,
+            "WebBased": 4,
+            "other": 0,
+            "precision": 0.6
+          },
+          "20": {
+            "Recon": 8,
+            "WebBased": 12,
+            "other": 0,
+            "precision": 0.4
+          }
+        },
+        "top20_ids": [
+          "edge_sha256:cb94efade7f04200d8fe1e9cdfcdc31e8a7e6f9abaf6edd70e2b9394e439c457",
+          "edge_sha256:253727495ac7c167c062505f345afec6c93be9364b7d359f84038394f257ffd5",
+          "edge_sha256:e9641183da63876dd2d92b4ece3a87c0341abb36f0e6a183c4a86f0977a3dbc8",
+          "edge_sha256:da43a7811792b8a6828daaa1095ad353255cc1a15feab67c53d23cecd6213f29",
+          "edge_sha256:fa84523805aa902e4f6ecdb2c711d73defdddaa222036f896edcef92eabb6538",
+          "edge_sha256:002ea8291810a9835d37ed5267fa52cf5ecd7f41406ad6927ebe36f3e1dc4f6e",
+          "edge_sha256:45b3a371710d931a336a73fc6f881bcad9c3bb04c0da70dbda1e84c312785182",
+          "edge_sha256:ac62bd6275d9ef544f84ba560e2710cc17658cbf91db9dd3d5d97f854d199f85",
+          "edge_sha256:f0666eab1c32f9099a81da35bf4750ab50f0ba3dbe97ffe140f958dc3901d7ba",
+          "edge_sha256:0868d556227525eda9e5d3541cadff9ab427247951583e09f046b28012148a33",
+          "edge_sha256:20e52e46ef1e3a1d1b45af2a7816a178b0890c2b90d0bc096c2b3c66ccfde739",
+          "edge_sha256:0788c5b41d66585ddc55dc595912f1f9588847e6d773160d889918b2b3cdf287",
+          "edge_sha256:a587cef8755f1e7089089a62ee986b3ffd790080771d67c1b50ed4c421670b4f",
+          "edge_sha256:df6e4e468d0ef6952cb853d33d2ab5adbd49356ec76ca332a0faf48c01b7f254",
+          "edge_sha256:d945e42fa40d053753333d459e19ba5f7c25bb7b26c7aa5e01321ddf54fee633",
+          "edge_sha256:fa62edae15e3b569cc427d7f1f7aac42b57ca5de480cc0c39406b3526515eb2b",
+          "edge_sha256:0c84a672771252658ad48b18335e98b5ebd557d144492aaab245e2805dcc9093",
+          "edge_sha256:408e3f10d83a902046c44fca309f895c71cd0b47f6e31beca11febb90f14fc0c",
+          "edge_sha256:0840d41bc56d140b54baad3afad11e9947ee741cb05cbbcca1a1cc15c94b862f",
+          "edge_sha256:66b4a8b96173976551d4a5bf14c0bfc275da614faf29fa91575e2bcab121f730"
+        ],
+        "ranking_ids_sha256": "df7c6412875f26ef2ef9fa0215c4a611aca5b2082cf81a3e7a3d7beff578b303"
+      }
+    }
+  },
+  "decision": {
+    "versus_S1": {
+      "S2": {
+        "extra_top10": -2,
+        "delta_AP": -0.12413659430327553
+      },
+      "S3": {
+        "extra_top10": 3,
+        "delta_AP": 0.16114456547888284
+      }
+    },
+    "passed": {
+      "S2": false,
+      "S3": true
+    },
+    "recommendation": "S3 达到相对 S1 的探索门槛，值得再研究如何使用 Packet 分数。"
+  },
+  "actual_changes": 0,
+  "model_updates": 0,
+  "validation_evaluations": 0,
+  "test_reads": 0
+}
