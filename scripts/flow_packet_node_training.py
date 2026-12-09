@@ -84,7 +84,8 @@ def save_views(output, state):
 
 
 def fit(models, data, rows, settings, binding, device, output, resume=True,
-        fault=None, stop_after_updates=None, optimizer_fn=None, evaluate_fn=None, topology_fn=None):
+        fault=None, stop_after_updates=None, optimizer_fn=None, evaluate_fn=None, topology_fn=None,
+        loss_fn=None):
     """No partial group update commits; restarting rolls back to the previous batch."""
     output.mkdir(parents=True, exist_ok=True)
     path = output / 'recovery.pt'
@@ -156,7 +157,8 @@ def fit(models, data, rows, settings, binding, device, output, resume=True,
                     torch.cuda.synchronize(device)
                 started = time.perf_counter()
                 opts[n].zero_grad(set_to_none=True)
-                loss = F.nll_loss(model(batch, links), batch.y.view(-1))
+                loss = (loss_fn(n, model, batch, links, indices) if loss_fn is not None else
+                        F.nll_loss(model(batch, links), batch.y.view(-1)))
                 require(bool(torch.isfinite(loss)), 'Nonfinite NLL: ' + n)
                 loss.backward()
                 require(all(p.grad is None or bool(torch.isfinite(p.grad).all()) for p in model.parameters()),
@@ -189,7 +191,8 @@ def fit(models, data, rows, settings, binding, device, output, resume=True,
         state['history'].append({'epoch': epoch, 'validation': measured,
             'samples_per_arm': state['epoch_samples'], 'updates_per_arm': state['epoch_updates'],
             'cumulative_updates_per_arm': state['updates'], 'order_sha256': sampler.order_sha256,
-            'train_nll': {n: v / sampler.size for n, v in state['loss_sums'].items()}})
+            ('train_nll' if loss_fn is None else 'train_objective'): {
+                n: v / sampler.size for n, v in state['loss_sums'].items()}})
         state['completed_epoch'] = epoch
         state['epoch_updates'] = 0
         persist()
