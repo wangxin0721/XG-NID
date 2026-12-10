@@ -74,7 +74,7 @@ def distribution(values):
                [*np.percentile(values,[0,25,50,75,100]),np.mean(values)])}
 
 
-def nearest(ids,x,groups,anchors,targets,reverse):
+def nearest(ids,x,groups,anchors,targets,reverse,cap=CAP):
     # targets are in lexical sample_id order, so argmin breaks exact ties by ID.
     result = {}
     used = np.zeros(len(targets),dtype=int)
@@ -84,7 +84,7 @@ def nearest(ids,x,groups,anchors,targets,reverse):
         batch = anchors[start:start+64]
         distances = cdist(x[batch],x[targets],metric='sqeuclidean')
         for a,d in zip(batch,distances):
-            d[(target_groups == groups[a]) | (used >= CAP)] = np.inf
+            d[(target_groups == groups[a]) | (used >= cap)] = np.inf
             for t in reverse.get(a,()):
                 d[pos[t]] = np.inf
             j = int(np.argmin(d))
@@ -130,30 +130,33 @@ def histogram(values):
     return {str(k):int(v) for k,v in sorted(Counter(map(int,values)).items())}
 
 
-def run(repo):
+def run(repo, reuse_caps=(CAP, CAP), min_partners=None):
     ids,y,groups,windows,nodes,features,inputs = load(repo)
     bucket = np.digitize(windows,[1,2,4,8])
     reverse = {arm:defaultdict(set) for arm in ('H','C')}
     counts = {arm:Counter() for arm in reverse}
     records,stats = [],{}
     for k,(source,target) in enumerate(((W,R),(R,W))):
+        cap = reuse_caps[k]
         pool = sorted(np.flatnonzero(y==source),key=lambda i:ids[i])
         anchors = sorted(pool,key=lambda i:(hashlib.sha256(('42:'+ids[i]).encode()).digest(),ids[i]))
         targets = np.array(sorted(np.flatnonzero(y==target),key=lambda i:ids[i]))
-        h = nearest(ids,features['flow'],groups,anchors,targets,reverse['H'])
+        h = nearest(ids,features['flow'],groups,anchors,targets,reverse['H'],cap)
         c = controls(h,bucket,groups,reverse['C'],np.random.default_rng(42+k))
         active = [a for a in anchors if a in c]
         aa,hh,cc = [np.array(ix,dtype=int) for ix in (active,[h[a] for a in active],[c[a] for a in active])]
         key = LABELS[source]+' -> '+LABELS[target]
         pos_rng = np.random.default_rng(4200+k)
         require(len(set(groups[pool]))>1, 'No cross-group positive')
-        pp = []
-        for a in active:
+        positives = {}
+        # Keep the seeded positive for each anchor fixed even if a negative is missing.
+        for a in anchors:
             while True:
                 t = pool[int(pos_rng.integers(len(pool)))]
                 if groups[t]!=groups[a]:
-                    pp.append(t)
+                    positives[a] = t
                     break
+        pp = [positives[a] for a in active]
         positive = dist(features['packet'],aa,np.array(pp,dtype=int))
         result = {}
         for arm,partners in [('H',hh),('C',cc)]:
@@ -161,7 +164,7 @@ def run(repo):
             margin = dist(features['packet'],aa,partners)-positive
             uses = Counter(map(int,partners))
             effective = len(partners)**2/sum(v*v for v in uses.values()) if uses else 0
-            require(max(uses.values(),default=0)<=CAP and np.all(groups[aa]!=groups[partners]) and
+            require(max(uses.values(),default=0)<=cap and np.all(groups[aa]!=groups[partners]) and
                     np.all(y[partners]==target), 'Partner constraint failed')
             for a,t in zip(aa,partners):
                 require(t not in reverse[arm][a], 'Duplicate unordered pair')
@@ -178,12 +181,16 @@ def run(repo):
             records.append(dict(direction=key,anchor=ids[a],H=ids[t],C=ids[u],positive=ids[p],
                                 groups=[str(groups[i]) for i in (a,t,u,p)],windows=list(map(int,windows[[a,t,u]]))))
         coverage = len(active)/len(pool)
-        gates = dict(coverage=coverage>=.90, window_match=balanced, both_arms_have_all_H_matches=len(h)==len(c),
+        minimum = min(len(pool),len(targets))/3 if min_partners is None else min_partners
+        gates = dict(coverage=coverage>=.90, window_match=balanced, both_arms_have_all_H_matches=h.keys()==c.keys(),
                      H_closer=bool(len(active) and result['H']['flow_similarity']['mean']>result['C']['flow_similarity']['mean']),
-                     sufficient_diversity=all(r['distinct']>=min(len(pool),len(targets))/3 for r in result.values()))
+                     sufficient_diversity=all(r['distinct']>=minimum for r in result.values()))
         stats[key] = dict(anchors=len(pool),target_pool=len(targets),paired=len(active),coverage=coverage,
                           unmatched_H=len(pool)-len(h),unmatched_control=len(h)-len(c),same_partner=int((hh==cc).sum()),
                           anchor_windows=histogram(windows[aa]),anchor_nodes=histogram(nodes[aa]),gates=gates,**result)
+        if min_partners is not None:
+            stats[key].update(reuse_cap=cap, min_distinct_partners=min_partners, same_anchor_ids=h.keys()==c.keys(),
+                              same_partner_multiset=matched_slots, same_window_bucket_per_anchor=bool(np.array_equal(bucket[hh],bucket[cc])))
     reuse = [dict(sample_id=ids[i],label=LABELS[y[i]],H=counts['H'][i],C=counts['C'][i])
              for i in sorted(np.flatnonzero(np.isin(y,[W,R])),key=lambda i:ids[i])]
     passed = all(all(r['gates'].values()) for r in stats.values())
@@ -214,13 +221,7 @@ def report(s):
     return '\n'.join(lines)+'\n'
 
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--repo',type=Path,required=True)
-    parser.add_argument('--out',type=Path,required=True)
-    args=parser.parse_args()
-    torch.set_num_threads(1)
-    s,rows,reuse=run(args.repo.resolve())
+def audit_export(rows, reuse):
     # Audit the exported identities, independently of neighbour selection.
     require(len(set(r['anchor'] for r in rows))==len(rows),'Repeated anchor')
     for arm,field in [('H',1),('C',2)]:
@@ -229,6 +230,16 @@ def main():
                 all(r['groups'][0]!=r['groups'][field] and r['groups'][0]!=r['groups'][3] for r in rows) and
                 all(r[arm]==endpoints[r['sample_id']] for r in reuse) and
                 sum(endpoints.values())==sum(r[arm] for r in reuse),'Exported pair identities or reuse mismatch')
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo',type=Path,required=True)
+    parser.add_argument('--out',type=Path,required=True)
+    args=parser.parse_args()
+    torch.set_num_threads(1)
+    s,rows,reuse=run(args.repo.resolve())
+    audit_export(rows,reuse)
     def encode(value):
         return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
     files={'summary.json':encode(s),'report.md':report(s).encode(),'pairs.jsonl.gz':rows_blob(rows),
