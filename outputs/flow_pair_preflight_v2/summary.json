@@ -1,0 +1,655 @@
+{
+  "seed": 42,
+  "epoch": 191,
+  "ordered_sha256": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c",
+  "train_identity_sha256": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+  "train_samples": 107621,
+  "labels": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "source_sha256": {
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/projected_train.pt": "c82d900ecd6f4a1dcb60706e28b836d1956bd0bcacac613ee426105a68a41578",
+    "74a3299fd7d14932d97797f3379519d6057de30a/conditional_complement_v1/seed42/projected_train_receipt.json": "7d1fd43da1205e0339d2c744dd8a1741e2fa291596cc405aaffddca11d5114ad",
+    "47dcb43ddc8e2532d1c26b07766722667ffdc2fd/flow_hard_packet_v1_preflight/train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab",
+    "e03cd4ba65ebd49bea2318a01b74a853e52b45f9/packet_temporal_specialization_v1/coverage/train.jsonl.gz": "37a88288f7b500133e404dd605be19fe1e7efe5e0b20ab57c254eec65100a72b",
+    "e03cd4ba65ebd49bea2318a01b74a853e52b45f9/packet_temporal_specialization_v1/coverage/train_receipt.json": "010119904f01f4d777d79da6f991e98705c87b43aa4d9263fdab45b7cd6af4e2"
+  },
+  "internal_holdout": false,
+  "standardization": "all training flows, population SD",
+  "directions": {
+    "WebBased -> Recon": {
+      "anchors": 4359,
+      "target_pool": 18224,
+      "paired": 4359,
+      "coverage": 1.0,
+      "unmatched_H": 0,
+      "unmatched_control": 0,
+      "same_partner": 13,
+      "anchor_windows": {
+        "0": 61,
+        "1": 1135,
+        "2": 363,
+        "3": 219,
+        "4": 30,
+        "5": 154,
+        "6": 80,
+        "7": 60,
+        "8": 74,
+        "9": 1157,
+        "10": 108,
+        "11": 52,
+        "12": 25,
+        "13": 12,
+        "14": 22,
+        "15": 1,
+        "16": 9,
+        "17": 24,
+        "18": 15,
+        "19": 758
+      },
+      "anchor_nodes": {
+        "1": 61,
+        "2": 1135,
+        "3": 363,
+        "4": 219,
+        "5": 30,
+        "6": 154,
+        "7": 80,
+        "8": 60,
+        "9": 74,
+        "10": 1157,
+        "11": 108,
+        "12": 52,
+        "13": 25,
+        "14": 12,
+        "15": 22,
+        "16": 1,
+        "17": 9,
+        "18": 24,
+        "19": 15,
+        "20": 758
+      },
+      "gates": {
+        "coverage": true,
+        "window_match": true,
+        "both_arms_have_all_H_matches": true,
+        "H_closer": true,
+        "sufficient_diversity": true
+      },
+      "H": {
+        "flow_similarity": {
+          "min": 0.3159814,
+          "p25": 0.63458817,
+          "median": 0.77478367,
+          "p75": 0.93787648,
+          "max": 1.0,
+          "mean": 0.77421
+        },
+        "packet_margin": {
+          "min": -2.21354547,
+          "p25": -0.59850953,
+          "median": -0.04493631,
+          "p75": 0.37465626,
+          "max": 2.2728466,
+          "mean": -0.10318633
+        },
+        "packet_negative_closer": 2284,
+        "distinct": 1669,
+        "effective_partners": 1542.4,
+        "reuse": {
+          "0": 16555,
+          "1": 269,
+          "2": 110,
+          "3": 1290
+        },
+        "max_reuse": 3,
+        "top_one_percent_active_share": 0.0117,
+        "target_windows": {
+          "0": 112,
+          "1": 1674,
+          "2": 96,
+          "3": 117,
+          "4": 10,
+          "5": 29,
+          "6": 49,
+          "7": 4,
+          "8": 3,
+          "9": 2139,
+          "10": 12,
+          "11": 6,
+          "12": 6,
+          "13": 11,
+          "14": 12,
+          "15": 13,
+          "16": 9,
+          "17": 9,
+          "18": 12,
+          "19": 36
+        },
+        "target_nodes": {
+          "1": 112,
+          "2": 1674,
+          "3": 96,
+          "4": 117,
+          "5": 10,
+          "6": 29,
+          "7": 49,
+          "8": 4,
+          "9": 3,
+          "10": 2139,
+          "11": 12,
+          "12": 6,
+          "13": 6,
+          "14": 11,
+          "15": 12,
+          "16": 13,
+          "17": 9,
+          "18": 9,
+          "19": 12,
+          "20": 36
+        }
+      },
+      "C": {
+        "flow_similarity": {
+          "min": 0.29062606,
+          "p25": 0.56915015,
+          "median": 0.68987455,
+          "p75": 0.76330717,
+          "max": 0.99832282,
+          "mean": 0.67638691
+        },
+        "packet_margin": {
+          "min": -1.88906495,
+          "p25": -0.30834024,
+          "median": 0.08098647,
+          "p75": 0.40544308,
+          "max": 1.66176223,
+          "mean": 0.04229219
+        },
+        "packet_negative_closer": 1927,
+        "distinct": 1669,
+        "effective_partners": 1542.4,
+        "reuse": {
+          "0": 16555,
+          "1": 269,
+          "2": 110,
+          "3": 1290
+        },
+        "max_reuse": 3,
+        "top_one_percent_active_share": 0.0117,
+        "target_windows": {
+          "0": 112,
+          "1": 1674,
+          "2": 96,
+          "3": 117,
+          "4": 10,
+          "5": 29,
+          "6": 49,
+          "7": 4,
+          "8": 3,
+          "9": 2139,
+          "10": 12,
+          "11": 6,
+          "12": 6,
+          "13": 11,
+          "14": 12,
+          "15": 13,
+          "16": 9,
+          "17": 9,
+          "18": 12,
+          "19": 36
+        },
+        "target_nodes": {
+          "1": 112,
+          "2": 1674,
+          "3": 96,
+          "4": 117,
+          "5": 10,
+          "6": 29,
+          "7": 49,
+          "8": 4,
+          "9": 3,
+          "10": 2139,
+          "11": 12,
+          "12": 6,
+          "13": 6,
+          "14": 11,
+          "15": 12,
+          "16": 13,
+          "17": 9,
+          "18": 9,
+          "19": 12,
+          "20": 36
+        }
+      },
+      "reuse_cap": 3,
+      "min_distinct_partners": 1453,
+      "same_anchor_ids": true,
+      "same_partner_multiset": true,
+      "same_window_bucket_per_anchor": true
+    },
+    "Recon -> WebBased": {
+      "anchors": 18224,
+      "target_pool": 4359,
+      "paired": 18224,
+      "coverage": 1.0,
+      "unmatched_H": 0,
+      "unmatched_control": 0,
+      "same_partner": 25,
+      "anchor_windows": {
+        "0": 2003,
+        "1": 13506,
+        "2": 184,
+        "3": 68,
+        "4": 20,
+        "5": 38,
+        "6": 66,
+        "7": 14,
+        "8": 9,
+        "9": 2055,
+        "10": 10,
+        "11": 5,
+        "12": 4,
+        "13": 9,
+        "14": 9,
+        "15": 8,
+        "16": 12,
+        "17": 16,
+        "18": 4,
+        "19": 184
+      },
+      "anchor_nodes": {
+        "1": 2003,
+        "2": 13506,
+        "3": 184,
+        "4": 68,
+        "5": 20,
+        "6": 38,
+        "7": 66,
+        "8": 14,
+        "9": 9,
+        "10": 2055,
+        "11": 10,
+        "12": 5,
+        "13": 4,
+        "14": 9,
+        "15": 9,
+        "16": 8,
+        "17": 12,
+        "18": 16,
+        "19": 4,
+        "20": 184
+      },
+      "gates": {
+        "coverage": true,
+        "window_match": true,
+        "both_arms_have_all_H_matches": true,
+        "H_closer": true,
+        "sufficient_diversity": true
+      },
+      "H": {
+        "flow_similarity": {
+          "min": 0.30604225,
+          "p25": 0.46723356,
+          "median": 0.52147404,
+          "p75": 0.62858384,
+          "max": 0.9986228,
+          "mean": 0.58138956
+        },
+        "packet_margin": {
+          "min": -2.16093862,
+          "p25": -0.33017531,
+          "median": 0.17579665,
+          "p75": 0.5612787,
+          "max": 2.33946639,
+          "mean": 0.11350524
+        },
+        "packet_negative_closer": 7254,
+        "distinct": 3088,
+        "effective_partners": 3052.3,
+        "reuse": {
+          "0": 1271,
+          "1": 32,
+          "2": 20,
+          "3": 15,
+          "4": 7,
+          "5": 5,
+          "6": 3009
+        },
+        "max_reuse": 6,
+        "top_one_percent_active_share": 0.010206,
+        "target_windows": {
+          "0": 254,
+          "1": 6360,
+          "2": 1202,
+          "3": 618,
+          "4": 108,
+          "5": 386,
+          "6": 368,
+          "7": 148,
+          "8": 145,
+          "9": 5542,
+          "10": 510,
+          "11": 205,
+          "12": 114,
+          "13": 48,
+          "14": 102,
+          "16": 42,
+          "17": 96,
+          "18": 90,
+          "19": 1886
+        },
+        "target_nodes": {
+          "1": 254,
+          "2": 6360,
+          "3": 1202,
+          "4": 618,
+          "5": 108,
+          "6": 386,
+          "7": 368,
+          "8": 148,
+          "9": 145,
+          "10": 5542,
+          "11": 510,
+          "12": 205,
+          "13": 114,
+          "14": 48,
+          "15": 102,
+          "17": 42,
+          "18": 96,
+          "19": 90,
+          "20": 1886
+        }
+      },
+      "C": {
+        "flow_similarity": {
+          "min": 0.27467284,
+          "p25": 0.45410817,
+          "median": 0.50583795,
+          "p75": 0.5966715,
+          "max": 0.99766754,
+          "mean": 0.54314632
+        },
+        "packet_margin": {
+          "min": -2.28289876,
+          "p25": -0.20102291,
+          "median": 0.21713461,
+          "p75": 0.60070654,
+          "max": 2.33832675,
+          "mean": 0.19408288
+        },
+        "packet_negative_closer": 6560,
+        "distinct": 3088,
+        "effective_partners": 3052.3,
+        "reuse": {
+          "0": 1271,
+          "1": 32,
+          "2": 20,
+          "3": 15,
+          "4": 7,
+          "5": 5,
+          "6": 3009
+        },
+        "max_reuse": 6,
+        "top_one_percent_active_share": 0.010206,
+        "target_windows": {
+          "0": 254,
+          "1": 6360,
+          "2": 1202,
+          "3": 618,
+          "4": 108,
+          "5": 386,
+          "6": 368,
+          "7": 148,
+          "8": 145,
+          "9": 5542,
+          "10": 510,
+          "11": 205,
+          "12": 114,
+          "13": 48,
+          "14": 102,
+          "16": 42,
+          "17": 96,
+          "18": 90,
+          "19": 1886
+        },
+        "target_nodes": {
+          "1": 254,
+          "2": 6360,
+          "3": 1202,
+          "4": 618,
+          "5": 108,
+          "6": 386,
+          "7": 368,
+          "8": 148,
+          "9": 145,
+          "10": 5542,
+          "11": 510,
+          "12": 205,
+          "13": 114,
+          "14": 48,
+          "15": 102,
+          "17": 42,
+          "18": 96,
+          "19": 90,
+          "20": 1886
+        }
+      },
+      "reuse_cap": 6,
+      "min_distinct_partners": 1453,
+      "same_anchor_ids": true,
+      "same_partner_multiset": true,
+      "same_window_bucket_per_anchor": true
+    }
+  },
+  "feasible": true,
+  "model_updates": 0,
+  "validation_reads": 0,
+  "test_reads": 0,
+  "version": 2,
+  "v1_commit": "833b2c315661afedc303065c89a084b23b66b1bc",
+  "min_distinct_partners": 1453,
+  "comparison": {
+    "WebBased -> Recon": {
+      "v1": {
+        "paired": 4359,
+        "target_pool": 18224,
+        "distinct_partners": {
+          "H": 1086,
+          "C": 1086
+        },
+        "effective_partners": {
+          "H": 828.32,
+          "C": 828.32
+        },
+        "max_reuse": {
+          "H": 6,
+          "C": 6
+        },
+        "reuse_histogram": {
+          "H": {
+            "0": 17138,
+            "1": 290,
+            "2": 117,
+            "3": 50,
+            "4": 33,
+            "5": 23,
+            "6": 573
+          },
+          "C": {
+            "0": 17138,
+            "1": 290,
+            "2": 117,
+            "3": 50,
+            "4": 33,
+            "5": 23,
+            "6": 573
+          }
+        },
+        "flow_mean": {
+          "H": 0.78751257,
+          "C": 0.67699489
+        },
+        "H_minus_C_flow_mean": 0.11051768,
+        "packet_margin_median": {
+          "H": -0.10841677,
+          "C": 0.04285128
+        },
+        "packet_negative_closer": {
+          "H": 2465,
+          "C": 2042
+        }
+      },
+      "v2": {
+        "paired": 4359,
+        "target_pool": 18224,
+        "distinct_partners": {
+          "H": 1669,
+          "C": 1669
+        },
+        "effective_partners": {
+          "H": 1542.4,
+          "C": 1542.4
+        },
+        "max_reuse": {
+          "H": 3,
+          "C": 3
+        },
+        "reuse_histogram": {
+          "H": {
+            "0": 16555,
+            "1": 269,
+            "2": 110,
+            "3": 1290
+          },
+          "C": {
+            "0": 16555,
+            "1": 269,
+            "2": 110,
+            "3": 1290
+          }
+        },
+        "flow_mean": {
+          "H": 0.77421,
+          "C": 0.67638691
+        },
+        "H_minus_C_flow_mean": 0.09782309,
+        "packet_margin_median": {
+          "H": -0.04493631,
+          "C": 0.08098647
+        },
+        "packet_negative_closer": {
+          "H": 2284,
+          "C": 1927
+        }
+      }
+    },
+    "Recon -> WebBased": {
+      "v1": {
+        "paired": 18224,
+        "target_pool": 4359,
+        "distinct_partners": {
+          "H": 3090,
+          "C": 3090
+        },
+        "effective_partners": {
+          "H": 3052.41,
+          "C": 3052.41
+        },
+        "max_reuse": {
+          "H": 6,
+          "C": 6
+        },
+        "reuse_histogram": {
+          "H": {
+            "0": 1269,
+            "1": 36,
+            "2": 18,
+            "3": 15,
+            "4": 7,
+            "5": 5,
+            "6": 3009
+          },
+          "C": {
+            "0": 1269,
+            "1": 36,
+            "2": 18,
+            "3": 15,
+            "4": 7,
+            "5": 5,
+            "6": 3009
+          }
+        },
+        "flow_mean": {
+          "H": 0.58137624,
+          "C": 0.54226826
+        },
+        "H_minus_C_flow_mean": 0.03910798,
+        "packet_margin_median": {
+          "H": 0.17587593,
+          "C": 0.21953277
+        },
+        "packet_negative_closer": {
+          "H": 7262,
+          "C": 6554
+        }
+      },
+      "v2": {
+        "paired": 18224,
+        "target_pool": 4359,
+        "distinct_partners": {
+          "H": 3088,
+          "C": 3088
+        },
+        "effective_partners": {
+          "H": 3052.3,
+          "C": 3052.3
+        },
+        "max_reuse": {
+          "H": 6,
+          "C": 6
+        },
+        "reuse_histogram": {
+          "H": {
+            "0": 1271,
+            "1": 32,
+            "2": 20,
+            "3": 15,
+            "4": 7,
+            "5": 5,
+            "6": 3009
+          },
+          "C": {
+            "0": 1271,
+            "1": 32,
+            "2": 20,
+            "3": 15,
+            "4": 7,
+            "5": 5,
+            "6": 3009
+          }
+        },
+        "flow_mean": {
+          "H": 0.58138956,
+          "C": 0.54314632
+        },
+        "H_minus_C_flow_mean": 0.03824324,
+        "packet_margin_median": {
+          "H": 0.17579665,
+          "C": 0.21713461
+        },
+        "packet_negative_closer": {
+          "H": 7254,
+          "C": 6560
+        }
+      }
+    }
+  }
+}
