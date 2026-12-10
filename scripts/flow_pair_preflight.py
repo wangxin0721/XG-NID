@@ -203,7 +203,11 @@ def report(s):
         lines.append(f"| {k} | {d['paired']} / {d['anchors']} | {a['flow_similarity'].get('mean')} | {b['flow_similarity'].get('mean')} | {a['distinct']} / {b['distinct']} | {a['max_reuse']} / {b['max_reuse']} | {a['packet_margin'].get('median')} / {b['packet_margin'].get('median')} |")
     lines+=['','Flow 相似度为 1/(1+标准化坐标的均方根距离)。Packet 距离差为到跨类对侧的距离减去到共享同类正例的距离，较小表示更难区分。两种距离均在冻结投影上测量。','']
     for k,d in s['directions'].items():
-        lines.append(f"- {k} 的覆盖率为 {d['coverage']:.2%}，H 无匹配 {d['unmatched_H']} 条，C 额外缺配 {d['unmatched_control']} 条，H/C 为同一对侧的有 {d['same_partner']} 条。门槛逐项结果为 {d['gates']}。")
+        required = (min(d['anchors'],d['target_pool'])+2)//3
+        h = d['H']
+        lines.append(f"- {k} 覆盖 {d['coverage']:.2%}，H 无匹配 {d['unmatched_H']} 条，C 额外缺配 {d['unmatched_control']} 条，两臂取到相同伙伴 {d['same_partner']} 条。"
+                     f"对侧共有 {d['target_pool']} 条，实际使用 {h['distinct']} 条，事前多样性下限为 {required} 条。"
+                     f"H 使用频次最高的前 1% 已用伙伴承担 {h['top_one_percent_active_share']:.2%} 配对，按复用次数计算的有效伙伴数为 {h['effective_partners']:.2f}。")
     lines+=['','每个方向的相似度四分位数、窗口数和报文数分布、复用直方图见 summary.json。pairs.jsonl.gz 逐锚点记录 H、C 和共用正例，reuse.jsonl.gz 包含两类全部候选流的对侧复用次数。','',
             ('两个方向均达到配对门槛。后续最小对照可从同一冻结起点开放相同 Packet 层，固定分类与对比损失、共同正例和更新预算，仅替换 H/C 跨类伙伴。' if s['feasible'] else '至少一个方向未达到配对门槛，本版到此停止。'),
             '本轮模型更新、验证读取、测试读取均为 0。']
@@ -217,6 +221,14 @@ def main():
     args=parser.parse_args()
     torch.set_num_threads(1)
     s,rows,reuse=run(args.repo.resolve())
+    # Audit the exported identities, independently of neighbour selection.
+    require(len(set(r['anchor'] for r in rows))==len(rows),'Repeated anchor')
+    for arm,field in [('H',1),('C',2)]:
+        endpoints=Counter(r[arm] for r in rows)
+        require(len({tuple(sorted((r['anchor'],r[arm]))) for r in rows})==len(rows) and
+                all(r['groups'][0]!=r['groups'][field] and r['groups'][0]!=r['groups'][3] for r in rows) and
+                all(r[arm]==endpoints[r['sample_id']] for r in reuse) and
+                sum(endpoints.values())==sum(r[arm] for r in reuse),'Exported pair identities or reuse mismatch')
     def encode(value):
         return (json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
     files={'summary.json':encode(s),'report.md':report(s).encode(),'pairs.jsonl.gz':rows_blob(rows),
