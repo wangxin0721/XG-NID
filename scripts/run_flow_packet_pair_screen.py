@@ -131,6 +131,7 @@ def run(repo, graph_root, out, scratch, config, prepared=None):
     checkpoint = configured['joint_ordered']
     require(checkpoint['sha256']==ORDERED and checkpoint['epoch']==191,'Wrong Ordered checkpoint')
     inputs = sources.archive.open_archive(repo,{**spec,'inputs':known},True)
+    scratch.mkdir(parents=True, exist_ok=True)
     _,source,refs,data,rows,device,_,original_files,lineage,before,guard = sources.context(
         repo,graph_root,scratch,source_settings,config,inputs,42)
     train = rows['train']
