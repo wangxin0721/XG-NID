@@ -142,6 +142,7 @@ def fit(models, data, rows, settings, binding, device, output, resume=True,
         if sampler.epoch != epoch:
             sampler.start(epoch)
             state.update(epoch_samples=0, epoch_updates=0, loss_sums={n: 0. for n in models})
+            state.pop('loss_components', None)
         for m in models.values():
             m.train()
         while sampler.cursor < sampler.size:
@@ -159,6 +160,13 @@ def fit(models, data, rows, settings, binding, device, output, resume=True,
                 opts[n].zero_grad(set_to_none=True)
                 loss = (loss_fn(n, model, batch, links, indices) if loss_fn is not None else
                         F.nll_loss(model(batch, links), batch.y.view(-1)))
+                if isinstance(loss, tuple):
+                    loss, components = loss
+                    accumulated = state.setdefault('loss_components', {}).setdefault(n, {})
+                    for key, (total, count) in components.items():
+                        entry = accumulated.setdefault(key, {'sum': 0., 'count': 0})
+                        entry['sum'] += total
+                        entry['count'] += count
                 require(bool(torch.isfinite(loss)), 'Nonfinite NLL: ' + n)
                 loss.backward()
                 require(all(p.grad is None or bool(torch.isfinite(p.grad).all()) for p in model.parameters()),
@@ -193,6 +201,11 @@ def fit(models, data, rows, settings, binding, device, output, resume=True,
             'cumulative_updates_per_arm': state['updates'], 'order_sha256': sampler.order_sha256,
             ('train_nll' if loss_fn is None else 'train_objective'): {
                 n: v / sampler.size for n, v in state['loss_sums'].items()}})
+        if 'loss_components' in state:
+            state['history'][-1]['loss_components'] = {
+                arm: {key: {**item, 'mean': item['sum'] / item['count'] if item['count'] else None}
+                      for key, item in values.items()}
+                for arm, values in state['loss_components'].items()}
         state['completed_epoch'] = epoch
         state['epoch_updates'] = 0
         persist()
