@@ -1,0 +1,37 @@
+{
+  "revision": "08560e038bbfbc3645f5da1d9187575a297bbf2a",
+  "ordered_sha256": "4d748e8aa315a171cb2f3ee5e5bc88b3b4696582fc35a2ae22acaad4ad417c2c",
+  "pair_commit": "0e1436a28a3c5b2bb1dd7574b5dd8c96779a3fac",
+  "settings": {
+    "epochs": 20,
+    "batch_size": 512,
+    "eval_batch_size": 16,
+    "sampling_seed": 42,
+    "workers": 0,
+    "packet_lr": 1e-06,
+    "triplet_weight": 0.25,
+    "temperature": 0.2
+  },
+  "pairs": {
+    "commit": "0e1436a28a3c5b2bb1dd7574b5dd8c96779a3fac",
+    "audit_sha256": "37a5b9b1068d742b6a5e31d448f4fcf0d7f4576e6d1e45c44e998f37e1919441",
+    "file_sha256": {
+      "summary.json": "a6d6fd04bd984e69b331ffcfab255d96232fa7fa7d11829076c9a96856603343",
+      "report.md": "41b97aaca589202ca5c71554ffd563c3a2f6d8a786376af3181352aa803edda6",
+      "pairs.jsonl.gz": "4a3721c03da89bfca92bb198740bac54733d11dec3c873ee140bd8a1cb018877",
+      "reuse.jsonl.gz": "ede92f5173c9a9120604f2d5e4e9f7343c6e01d99e82d793694540444e23f538"
+    },
+    "train_identity_sha256": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "train_samples": 107621,
+    "anchors": 22583,
+    "direction_counts": {
+      "WebBased -> Recon": 4359,
+      "Recon -> WebBased": 18224
+    },
+    "max_allowed_partner_reuse": {
+      "WebBased -> Recon": 3,
+      "Recon -> WebBased": 6
+    },
+    "anchor_positive_multiset_window_and_group_checks": true
+  }
+}
