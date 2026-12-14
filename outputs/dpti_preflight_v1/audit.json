@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "protocol": "a662495306e181a2e9cbfaaa1245d8a8135c7a5a",
+  "code": "96ccc8c95b6a2b8e80eaf08b227a6f3af0ac2865",
+  "source": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "inputs": {
+    "frozen_val_features.pt": "cc5b6b4ec7df26a4365abbe9aa25503ecb842d14eb306beeaa2220f2eafa6cf7",
+    "pair_true/best.pt": "80a07ff28aff1c27e3a698b6832fa3a1b07deeead913f4b02520e9ed3393d55d",
+    "sample_diagnostics.jsonl.gz": "3c7f447bbdd8bff2e93dac0371e00fa61c6d55d676151a329dfa8adae0071864"
+  },
+  "labels": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "seed": 42,
+  "epoch": 191,
+  "torch": "2.3.1+cu118",
+  "frozen": true,
+  "model_digests": {
+    "pair_true": "fee97b8b072fb9cafec4d7d3990f172de03d509303cc203f31a41ed54ab2f0bc"
+  },
+  "checks": {
+    "additive_max_error": 1.1920928955078125e-07,
+    "interaction_max": 1.0723726749420166,
+    "synthetic_gradient_norm": {
+      "B1": 7.643381118774414,
+      "B2": 11.751575469970703,
+      "B3": 3.106917142868042
+    },
+    "overlap_direction_boundary_gap_checks": true
+  },
+  "validation_ids": 13446,
+  "training_updates": 0,
+  "test_reads": 0,
+  "formal_predictions_changed": 0,
+  "files": {
+    "summary.json": "5826fa1d4aeb2054933928ddc4b4f6b1f1b4612f524352563d424a26cdc3710d",
+    "report.md": "032a67adedc49d8d17642a428e9ef5c14ab429e871ffe37345e5e9640f2026ff",
+    "validation.jsonl.gz": "ffa450e2d03a45192a7e2fd6b5d4a4794fe59684ed4378f034de267dde30d06e"
+  }
+}
