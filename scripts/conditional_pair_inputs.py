@@ -134,8 +134,8 @@ def extract(graphs, frozen, weights):
         packet.append(p)
         off += len(src)
         if start % 8192 == 0 or graphs.reads == len(graphs.rows):
-            print('Projected training graphs', graphs.reads, '/', len(graphs.rows), flush=True)
-    check(graphs.reads == len(graphs.rows) and off == len(frozen['transitions']), 'Training reads')
+            print('Projected graphs', graphs.reads, '/', len(graphs.rows), flush=True)
+    check(graphs.reads == len(graphs.rows) and off == len(frozen['transitions']), 'Graph reads')
     return torch.cat(flow), torch.cat(packet)
 
 
