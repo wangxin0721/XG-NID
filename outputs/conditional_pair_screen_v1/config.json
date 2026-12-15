@@ -1,0 +1,70 @@
+{
+  "source_commit": "32ea814050470e139c84d8151358fef8c90ed537",
+  "protocol": "9163901e7ae71ac686732fb97f0dd88cbf9a5fa3",
+  "preflight": "3876acfb0cba2d9d44de232dc8c9dda56b609d5f",
+  "pairs_sha256": "82f2983319190bc87460d60511216a326fde99dfe5ff181222150223473b7475",
+  "seed": 42,
+  "pair_seed": 4242,
+  "ordered_epoch": 191,
+  "source": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "classes": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "inputs": {
+    "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+    "pair_true/best.pt": "80a07ff28aff1c27e3a698b6832fa3a1b07deeead913f4b02520e9ed3393d55d",
+    "base_C.pt": "3070acd40203ee3a3944dc5805452eb3a2d73218aa24b31379bdfd5cbb523568",
+    "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+  },
+  "validation_reference": "7bab721e1d1c79ccdcd6108c9e6388e863312db6",
+  "validation_sha256": "cc5b6b4ec7df26a4365abbe9aa25503ecb842d14eb306beeaa2220f2eafa6cf7",
+  "arms": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "parameters": 3200,
+  "epochs": 30,
+  "batch": 512,
+  "pairs_per_epoch": 42923,
+  "lr": 0.0001,
+  "optimizer": "Adam",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "weight_decay": 0,
+  "torch": "2.3.1+cu118",
+  "device": "cpu",
+  "threads": 1,
+  "loss": "mean NLL",
+  "auxiliary_weight": 0.1,
+  "temperature": 0.2,
+  "auxiliary": {
+    "G2": "symmetric binary",
+    "G3": "true mixed",
+    "G4": "fixed balanced signs"
+  },
+  "selection": "earliest max full validation Macro-F1 incl 0",
+  "gate_pp": {
+    "strictly_above": [
+      "G0",
+      "G1",
+      "G2",
+      "G4"
+    ],
+    "max_class_drop": 0.2
+  },
+  "test_reads": 0
+}
