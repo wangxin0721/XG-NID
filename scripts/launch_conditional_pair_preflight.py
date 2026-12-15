@@ -8,13 +8,14 @@ import subprocess
 import sys
 import tempfile
 
-from filelock import FileLock
+from filelock import FileLock, Timeout
 
 import conditional_pair_preflight as g
 from launch_representation_diagnosis import publish_snapshot
 from sync_server_outputs import lfs_environment
 
 RECEIPT = 'publication/github_audit.json'
+RUN_NAME = g.OUT + '_r1'
 
 
 def verify(view, files, rev):
@@ -46,9 +47,9 @@ def run(repo, rev):
     remote = subprocess.check_output(['git', 'remote', 'get-url', 'origin'], cwd=repo, text=True).strip()
     parent = repo/'outputs'
     parent.mkdir(exist_ok=True)
-    out = parent/g.OUT
+    out = parent/RUN_NAME
     if out.exists() or out.is_symlink():
-        out = Path(tempfile.mkdtemp(dir=parent, prefix=g.OUT+'_'))
+        out = Path(tempfile.mkdtemp(dir=parent, prefix=RUN_NAME+'_'))
     else:
         out.mkdir()
     logs = out/'publication'
@@ -58,10 +59,15 @@ def run(repo, rev):
     def publish(stage):
         return publish_snapshot(code, repo, logs, env, remote, stage, output_name=out.name)
 
+    stop_signal = None
+
     def interrupted(sig, _):
+        nonlocal stop_signal
+        stop_signal = signal.Signals(sig).name
         raise InterruptedError('Signal ' + str(sig))
 
-    signals = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
+    # Preserve the inherited SIGHUP ignore disposition in the worker and its children.
+    signals = (signal.SIGTERM, signal.SIGINT)
     for sig in signals:
         signal.signal(sig, interrupted)
     stage, commit = 'preflight', None
@@ -101,7 +107,7 @@ def run(repo, rev):
     except (Exception, KeyboardInterrupt) as exc:
         for sig in signals:
             signal.signal(sig, signal.SIG_IGN)
-        (out/'failure.json').write_bytes(g.dump(dict(stage=stage, error=type(exc).__name__,
+        (out/'failure.json').write_bytes(g.dump(dict(stage=stage, error=type(exc).__name__, signal=stop_signal,
             source_commit=rev, published_snapshot=commit, passed=False, model_updates=0, test_reads=0,
             validation_reads=0, formal_predictions_changed=0, recovery='rerun preflight in fresh directory')))
         try:
@@ -113,5 +119,13 @@ def run(repo, rev):
 
 if __name__ == '__main__':
     repo = Path(sys.argv[1]).resolve()
-    with FileLock(str(repo/'tmp'/(g.OUT+'.lock')), timeout=0):
+    lock = FileLock(str(repo/'tmp'/(g.OUT+'.lock')), timeout=0)
+    try:
+        lock.acquire()
+    except Timeout:
+        sys.exit('Conditional pair preflight already running. Skipping duplicate launch.')
+    try:
+        print('Running preflight PID', os.getpid(), 'source', sys.argv[2], flush=True)
         run(repo, sys.argv[2])
+    finally:
+        lock.release()
