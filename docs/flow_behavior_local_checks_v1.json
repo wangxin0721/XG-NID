@@ -1,0 +1,205 @@
+{
+  "source": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "checkpoint": "3070acd40203ee3a3944dc5805452eb3a2d73218aa24b31379bdfd5cbb523568",
+  "torch": "2.3.1+cpu",
+  "synthetic_nodes": [
+    1,
+    2,
+    3,
+    6
+  ],
+  "result": {
+    "contain_only": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "link_only": [
+      0,
+      0,
+      0.0000017881393432617188,
+      0.010791540145874023
+    ],
+    "reverse_only": [
+      0,
+      0.002268075942993164,
+      0.003137826919555664,
+      0.0000012516975402832031
+    ],
+    "flow_to_packet_h2": [
+      0,
+      0.010792136192321777,
+      0.026439249515533447,
+      0.018210113048553467
+    ],
+    "packet_to_flow_h2": [
+      0,
+      0.013499796390533447,
+      0.020739316940307617,
+      0.015236467123031616
+    ],
+    "contain_attention_min_max": [
+      1,
+      1
+    ],
+    "contain_gradient_norms": {
+      "att_src": 0,
+      "att_dst": 0,
+      "att_edge": 0,
+      "bias": 0.2882011830806732,
+      "lin_src.weight": 2.2474138736724854,
+      "lin_dst.weight": 0,
+      "lin_edge.weight": 0
+    },
+    "contain_zero_grad_params": 4544,
+    "contain_params": 8704,
+    "bn_eps": 1,
+    "g3_initial_mixed_gap": -0.6080334782600403,
+    "g3_permuted_gap_abs_change": 8.344650268554688e-7
+  },
+  "optimizer_updates": 0,
+  "real_graph_reads": 0,
+  "validation_reads": 0,
+  "test_reads": 0,
+  "cache_only": true,
+  "train_coverage_source": "e03cd4ba65ebd49bea2318a01b74a853e52b45f9",
+  "train_coverage_sha256": "37a88288f7b500133e404dd605be19fe1e7efe5e0b20ab57c254eec65100a72b",
+  "fold_sizes": {
+    "0": 21427,
+    "1": 21723,
+    "2": 21508,
+    "3": 21323,
+    "4": 21640
+  },
+  "coverage": {
+    "all": {
+      "n": 107621,
+      "incomplete": 0,
+      "no_window": 15191,
+      "one": 26028,
+      "eligible": 66402,
+      "timing_eligible": 59957,
+      "any_deviation": 54631,
+      "deviations": {
+        "switch": 21775,
+        "payload": 21784,
+        "timing": 48699
+      }
+    },
+    "by_class": {
+      "Benign": {
+        "n": 19112,
+        "incomplete": 0,
+        "no_window": 4569,
+        "one": 4212,
+        "eligible": 10331,
+        "timing_eligible": 8553,
+        "any_deviation": 9929,
+        "deviations": {
+          "switch": 8337,
+          "payload": 9059,
+          "timing": 8535
+        }
+      },
+      "WebBased": {
+        "n": 4359,
+        "incomplete": 0,
+        "no_window": 61,
+        "one": 1135,
+        "eligible": 3163,
+        "timing_eligible": 2800,
+        "any_deviation": 3122,
+        "deviations": {
+          "switch": 2044,
+          "payload": 2890,
+          "timing": 2792
+        }
+      },
+      "Spoofing": {
+        "n": 13914,
+        "incomplete": 0,
+        "no_window": 1438,
+        "one": 6315,
+        "eligible": 6161,
+        "timing_eligible": 5605,
+        "any_deviation": 6023,
+        "deviations": {
+          "switch": 4312,
+          "payload": 5430,
+          "timing": 5487
+        }
+      },
+      "Recon": {
+        "n": 18224,
+        "incomplete": 0,
+        "no_window": 2003,
+        "one": 13506,
+        "eligible": 2715,
+        "timing_eligible": 2531,
+        "any_deviation": 2686,
+        "deviations": {
+          "switch": 1462,
+          "payload": 2613,
+          "timing": 2530
+        }
+      },
+      "Mirai": {
+        "n": 19200,
+        "incomplete": 0,
+        "no_window": 5,
+        "one": 2,
+        "eligible": 19193,
+        "timing_eligible": 19192,
+        "any_deviation": 18261,
+        "deviations": {
+          "switch": 1,
+          "payload": 1,
+          "timing": 18261
+        }
+      },
+      "Dos": {
+        "n": 11802,
+        "incomplete": 0,
+        "no_window": 7102,
+        "one": 805,
+        "eligible": 3895,
+        "timing_eligible": 374,
+        "any_deviation": 3852,
+        "deviations": {
+          "switch": 3847,
+          "payload": 2,
+          "timing": 374
+        }
+      },
+      "DDos": {
+        "n": 19140,
+        "incomplete": 0,
+        "no_window": 0,
+        "one": 15,
+        "eligible": 19125,
+        "timing_eligible": 19124,
+        "any_deviation": 8945,
+        "deviations": {
+          "switch": 56,
+          "payload": 17,
+          "timing": 8944
+        }
+      },
+      "BruteForce": {
+        "n": 1870,
+        "incomplete": 0,
+        "no_window": 13,
+        "one": 38,
+        "eligible": 1819,
+        "timing_eligible": 1778,
+        "any_deviation": 1813,
+        "deviations": {
+          "switch": 1716,
+          "payload": 1772,
+          "timing": 1776
+        }
+      }
+    }
+  }
+}
