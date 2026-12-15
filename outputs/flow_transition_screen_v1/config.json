@@ -1,0 +1,46 @@
+{
+  "code": "29220f2ac229343141453d8e9ce4218c014f9a55",
+  "protocol": "55c165db6e0b83d16b18a8bb1a87bdedc8251079",
+  "preflight": "0e84afab6c4ba05dd9db800120d14d15480ddf16",
+  "seed": 42,
+  "source_epoch": 191,
+  "source": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "classes": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "inputs": {
+    "frozen_val_features.pt": "cc5b6b4ec7df26a4365abbe9aa25503ecb842d14eb306beeaa2220f2eafa6cf7",
+    "pair_true/best.pt": "80a07ff28aff1c27e3a698b6832fa3a1b07deeead913f4b02520e9ed3393d55d",
+    "sample_diagnostics.jsonl.gz": "3c7f447bbdd8bff2e93dac0371e00fa61c6d55d676151a329dfa8adae0071864"
+  },
+  "train_sha": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+  "epochs": 30,
+  "batch": 512,
+  "lr": 0.0001,
+  "optimizer": "Adam",
+  "torch": "2.3.1+cu118",
+  "parameters": 3712,
+  "loss": "mean NLL",
+  "arms": [
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+  ],
+  "selection": "earliest full validation macro maximum including epoch zero",
+  "gate_pp": {
+    "over_max_F1_F2": 0.05,
+    "above_F0": true,
+    "max_class_drop": 0.2
+  },
+  "test_reads": 0
+}
