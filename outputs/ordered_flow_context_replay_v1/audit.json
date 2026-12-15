@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "source_commit": "0dd8650ca84e993ae95139f5962a759b062d499b",
+  "protocol": "322bdb8a52e4f659dabaa894d2572077d2cdbf17",
+  "ordered_source": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "reference_archive": "6365bc7476bb20fec36bb76f924a56d5e8e4b1d7",
+  "ordered_inputs": {
+    "frozen_val_features.pt": "cc5b6b4ec7df26a4365abbe9aa25503ecb842d14eb306beeaa2220f2eafa6cf7",
+    "pair_true/best.pt": "80a07ff28aff1c27e3a698b6832fa3a1b07deeead913f4b02520e9ed3393d55d",
+    "sample_diagnostics.jsonl.gz": "3c7f447bbdd8bff2e93dac0371e00fa61c6d55d676151a329dfa8adae0071864"
+  },
+  "input_sha256": {
+    "joint_cross_layer_query_s42_v1/C/best.pt": "3070acd40203ee3a3944dc5805452eb3a2d73218aa24b31379bdfd5cbb523568",
+    "packet_temporal_specialization_v1/coverage/val.jsonl.gz": "e496dbd42af660d8c5c1cfc734f9de767740440cd36bbc8d305e41982485b4d1",
+    "packet_temporal_specialization_v1/coverage/val_receipt.json": "7f41d8991e403d9283ea167539301191c9586b397e843ac79a7409d9b113b39b",
+    "dpti_replay_v1_4bx5a8o9/validation.jsonl.gz": "e77fae7c471ac05a0b729e5427bf793b1ff28df6145ca35b79a2859deeab84a2",
+    "dpti_replay_v1_4bx5a8o9/publication/github_audit.json": "4a33d1af97fbf84a3f73f7e6c9625c6306675627a1e8c7101a7db363d3097fdb",
+    "dpti_screen_v1/selected.jsonl.gz": "ab56e27b0d1b6ee19d863186515d28f7ea29441d920fac95239769bf694adbc2",
+    "representation_diagnosis_v1/representations.pt": "a4c8420bf8e18ca70bbe590fe803ed17d51546cfac05fef6e6f2827d54b696bb"
+  },
+  "frozen_states": {
+    "pair_true": "fee97b8b072fb9cafec4d7d3990f172de03d509303cc203f31a41ed54ab2f0bc",
+    "pool": "aab2b6d312146cb0cb70d5c1cc727c12bcb5286b1a361ad141d3a780370032af",
+    "cross": "bb5c14c30b83f6fec9e448f66b6e1790f6ae047b148614121a8f2925bc3d70a9"
+  },
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "classes": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "seed": 42,
+  "ordered_epoch": 191,
+  "query_source_epoch": 48,
+  "torch": "2.3.1+cu118",
+  "validation_ids": 13446,
+  "node_reference_ids": 649,
+  "atol": 0.0002,
+  "rtol": 2e-05,
+  "max_abs_errors": {
+    "E0": 0.0,
+    "E3": 0.0,
+    "screen_B0": 0.0,
+    "H2": 1.1920928955078125e-06,
+    "flow": 9.5367431640625e-07,
+    "native_query": 9.5367431640625e-07,
+    "native_packet": 2.384185791015625e-07,
+    "off_direct": 2.384185791015625e-06,
+    "mis_direct": 2.384185791015625e-06
+  },
+  "E0_D0_matches": 13446,
+  "E3_D4_matches": 13446,
+  "model_updates": 0,
+  "test_reads": 0,
+  "formal_predictions_changed": 0,
+  "files": {
+    "summary.json": "c9640c7e05f4018e675e49d90ed7b0e7761a2963704f95615d987bf0c2f18475",
+    "report.md": "13576893dfc9afeeb7135fc57b27b3442a7c72bf64302a204eda0f547a31710e",
+    "validation.jsonl.gz": "55f5ec7cb3424428b1e94ffd07bba3222a851d7fa6e1fdb09a6094d9034b871f"
+  }
+}
