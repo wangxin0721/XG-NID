@@ -1,0 +1,58 @@
+{
+  "source_commit": "6560e146b08b59877f8256a0ce623cb78ae65e82",
+  "protocol": "0f25fce7e2a07571559204b1c78ac3671ea8a2a2",
+  "seed": 42,
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "classes": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "parameters_updated": 0,
+  "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+  "inputs": {
+    "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+    "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+  },
+  "partitions": [
+    "train"
+  ],
+  "torch": "2.3.1+cu118",
+  "precision": "float64",
+  "threads": 1,
+  "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5",
+  "reference": [
+    0,
+    1,
+    2
+  ],
+  "probe": 3,
+  "holdout": 4,
+  "predictor": "raw Flow82 signed log1p + 128 fixed tanh features, within-length ridge",
+  "channels": [
+    "switch",
+    "payload",
+    "timing"
+  ],
+  "probes": [
+    "flow",
+    "common",
+    "amplitude",
+    "length",
+    "mismatch",
+    "aligned"
+  ],
+  "ridge": 0.001,
+  "near_copy_r2": 0.999,
+  "frozen_graph_output_used": false,
+  "formal_training": false,
+  "automatic_training": false
+}
