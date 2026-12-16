@@ -50,13 +50,14 @@ def verify(view, files, rev):
                   'Unexpected publication receipt')
 
 
-def complete(final, out):
+def complete(final, out, run=run):
     print('Verified GitHub result commit:', final)
     print('Receipt:', out/run.RECEIPT)
     print('No formal training or validation/test reads.')
 
 
-def execute(repo, rev):
+def execute(repo, rev, run=run, verify=verify):
+    """Both position preflights share the two-pass publication and retry contract."""
     code = Path(__file__).resolve().parents[1]
     env = lfs_environment(repo)
     os.environ['PATH'] = env['PATH']
@@ -71,7 +72,7 @@ def execute(repo, rev):
         print('Prior completion found. Checking the published files without rerunning graph scans.')
         view = run.snapshot(repo, 'origin', final, out.name, run.FILES + [run.RECEIPT])
         verify(view, {k:view.data(k) for k in run.FILES+[run.RECEIPT]}, rev)
-        return complete(final, out)
+        return complete(final, out, run)
     parent = repo/'outputs'
     parent.mkdir(exist_ok=True)
     out = parent/run.OUT
@@ -111,7 +112,7 @@ def execute(repo, rev):
         print('Recomputing in a fresh process from training graphs, pass 2/2', flush=True)
         with tempfile.TemporaryDirectory(dir=repo/'tmp') as d:
             fresh = Path(d)/'replay'
-            subprocess.run([sys.executable, '-B', '-u', str(code/'scripts/flow_edge_deviation.py'),
+            subprocess.run([sys.executable, '-B', '-u', str(Path(run.__file__).resolve()),
                             str(repo), rev, str(fresh)], env=env, check=True)
             for k in run.FILES:
                 run.check((fresh/k).read_bytes() == view.data(k), 'Replay differs ' + k)
@@ -148,10 +149,10 @@ def execute(repo, rev):
     pending = marker.with_suffix('.partial')
     pending.write_bytes(run.dump(dict(source_commit=rev, commit=final, directory=out.name)))
     pending.replace(marker)
-    complete(final, out)
+    complete(final, out, run)
 
 
-if __name__ == '__main__':
+def main(run=run, verify=verify):
     root = Path(sys.argv[1]).resolve()
     lock = FileLock(str(root/'tmp'/(run.OUT+'.lock')), timeout=0)
     try:
@@ -160,6 +161,10 @@ if __name__ == '__main__':
         sys.exit('Existing preflight is running. Skipped duplicate launch.')
     try:
         print('Running preflight PID', os.getpid(), 'source', sys.argv[2], flush=True)
-        execute(root, sys.argv[2])
+        execute(root, sys.argv[2], run, verify)
     finally:
         lock.release()
+
+
+if __name__ == '__main__':
+    main()
