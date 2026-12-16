@@ -1,0 +1,139 @@
+{
+  "source_commit": "5ab526ebc22f30e139bd03d26866e9c8d8960869",
+  "protocol": "ce3b83fccd0eab7d575c97c1f5f7f52962730c56",
+  "prior_source": "3302f28eca609d15b6ffa8c779def49b809ff3a4",
+  "prior_results": "fb3552f36e3db091fe3b7f9c838915e64a6a6d42",
+  "prior_dir": "flow_edge_deviation_v1_ha1_01pi",
+  "prior_receipt_sha256": "174e16fe8b57e628218ffd4d751f203ea043e8510b403a76b0b18920191b210f",
+  "dataset": {
+    "source_commit": "3302f28eca609d15b6ffa8c779def49b809ff3a4",
+    "protocol": "0f25fce7e2a07571559204b1c78ac3671ea8a2a2",
+    "seed": 42,
+    "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "classes": [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ],
+    "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "parameters_updated": 0,
+    "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "inputs": {
+      "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+      "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+    },
+    "partitions": [
+      "train"
+    ],
+    "torch": "2.3.1+cu118",
+    "precision": "float64",
+    "threads": 1,
+    "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5",
+    "reference": [
+      0,
+      1,
+      2
+    ],
+    "probe": 3,
+    "holdout": 4,
+    "predictor": "raw Flow82 signed log1p + 128 fixed tanh features, within-length ridge",
+    "channels": [
+      "switch",
+      "payload",
+      "timing"
+    ],
+    "probes": [
+      "flow",
+      "common",
+      "amplitude",
+      "length",
+      "mismatch",
+      "aligned"
+    ],
+    "ridge": 0.001,
+    "near_copy_r2": 0.999,
+    "frozen_graph_output_used": false,
+    "formal_training": false,
+    "automatic_training": false
+  },
+  "arms": [
+    "mean.template",
+    "mean.swap",
+    "mean.reverse",
+    "mean.separate",
+    "mean.aligned",
+    "shuffled.template",
+    "shuffled.swap",
+    "shuffled.reverse",
+    "shuffled.separate",
+    "shuffled.aligned",
+    "local.template",
+    "local.swap",
+    "local.reverse",
+    "local.separate",
+    "local.aligned"
+  ],
+  "primary_controls": [
+    "local.template",
+    "local.swap",
+    "local.reverse",
+    "local.separate",
+    "shuffled.aligned"
+  ],
+  "fixed": [
+    "fixed.local.template",
+    "fixed.local.swap",
+    "fixed.local.reverse",
+    "fixed.local.separate",
+    "fixed.shuffled.aligned"
+  ],
+  "channels": [
+    "switch",
+    "payload",
+    "timing"
+  ],
+  "common": 114,
+  "additional": {
+    "mean": 3,
+    "shuffled": 33,
+    "local": 33
+  },
+  "basis": [
+    "constant",
+    "position",
+    "square",
+    "source",
+    "destination",
+    "product"
+  ],
+  "placement": "sha256 by ID and edge within direction and timing mask, cyclic",
+  "path": {
+    "checkpoint": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "sha256": "3070acd40203ee3a3944dc5805452eb3a2d73218aa24b31379bdfd5cbb523568",
+    "h1_to_h2": true,
+    "inputs": 36,
+    "outputs": 64,
+    "graphs_per_length": 2,
+    "seed": 42,
+    "precision": "float32",
+    "optimizer": false
+  },
+  "ridge": 0.001,
+  "bootstrap": {
+    "groups": "receiver",
+    "seed": 42,
+    "draws": 1000
+  },
+  "atol": 1e-09,
+  "descriptive_difference": 1e-05,
+  "train_only": true,
+  "repeated_training_holdout": true,
+  "automatic_training": false
+}
