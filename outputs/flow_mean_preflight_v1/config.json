@@ -1,0 +1,117 @@
+{
+  "source_commit": "201843353fd9c27eb31b861e55c15794e3a1c618",
+  "protocol": "6178a8a6139e32842c0b2e956ac9c229df316777",
+  "prior_results": "c4c0d28e442546d3751967945ad8fdf977c4274e",
+  "prior_source": "5ab526ebc22f30e139bd03d26866e9c8d8960869",
+  "prior_receipt_sha256": "6cc46122c378b62f7010b2ea8032292121e8f48f9c5635c7e7a91bd202bf09c4",
+  "first_results": "d1ab4a709c58dab3ebf2db5e0ada752435002bb0",
+  "first_receipt_sha256": "47e8b9a0dbf90db91054d6bed6fb1ed02e1732d5246d8d869a6fc7e52a54f0dc",
+  "dataset": {
+    "source_commit": "201843353fd9c27eb31b861e55c15794e3a1c618",
+    "protocol": "0f25fce7e2a07571559204b1c78ac3671ea8a2a2",
+    "seed": 42,
+    "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "classes": [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ],
+    "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "parameters_updated": 0,
+    "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "inputs": {
+      "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+      "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+    },
+    "partitions": [
+      "train"
+    ],
+    "torch": "2.3.1+cu118",
+    "precision": "float64",
+    "threads": 1,
+    "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5",
+    "reference": [
+      0,
+      1,
+      2
+    ],
+    "probe": 3,
+    "holdout": 4,
+    "predictor": "raw Flow82 signed log1p + 128 fixed tanh features, within-length ridge",
+    "channels": [
+      "switch",
+      "payload",
+      "timing"
+    ],
+    "probes": [
+      "flow",
+      "common",
+      "amplitude",
+      "length",
+      "mismatch",
+      "aligned"
+    ],
+    "ridge": 0.001,
+    "near_copy_r2": 0.999,
+    "frozen_graph_output_used": false,
+    "formal_training": false,
+    "automatic_training": false
+  },
+  "channels": [
+    "switch",
+    "payload",
+    "timing"
+  ],
+  "roles": {
+    "A": "reference",
+    "B": "ridge",
+    "C": "describe"
+  },
+  "local_width": 33,
+  "input_width": {
+    "no_mu": 144,
+    "given_mu": 147
+  },
+  "primary": "no_mu",
+  "attribution": "given_mu",
+  "offsets": {
+    "J0": "observed",
+    "J1": "permutation residual",
+    "J2": "length + template",
+    "J3": "donor + template",
+    "J4": "own + template"
+  },
+  "decisions": [
+    "J0",
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "fixed.J2",
+    "fixed.J3"
+  ],
+  "controls": [
+    "J2",
+    "J3"
+  ],
+  "ridge": 0.001,
+  "uncertainty": {
+    "seed": 42,
+    "draws": 1000,
+    "groups": "receiver",
+    "fixed_donors": true
+  },
+  "exact_replay": "given_mu.J4 == stage3.local.template",
+  "descriptive_difference": 1e-05,
+  "tolerance": 1e-09,
+  "repeated_training_holdout": true,
+  "train_only": true,
+  "automatic_training": false
+}
