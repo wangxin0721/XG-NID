@@ -1,0 +1,207 @@
+{
+  "source_commit": "628e5349613a65eb550b916f16cb187cb37a82f1",
+  "protocol": "d2499aaa2057534d68878432c59e7eb969920b0c",
+  "prior_results": "15d2b490d1059fda356ec77d75e565a9716500ec",
+  "prior_source": "201843353fd9c27eb31b861e55c15794e3a1c618",
+  "prior_receipt_sha256": "14202c90562d69e2493da5b5aef5fc5010f9c768c96f496261a7fe3e517bb144",
+  "first_results": "d1ab4a709c58dab3ebf2db5e0ada752435002bb0",
+  "first_receipt_sha256": "47e8b9a0dbf90db91054d6bed6fb1ed02e1732d5246d8d869a6fc7e52a54f0dc",
+  "dataset": {
+    "source_commit": "628e5349613a65eb550b916f16cb187cb37a82f1",
+    "protocol": "0f25fce7e2a07571559204b1c78ac3671ea8a2a2",
+    "seed": 42,
+    "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "classes": [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ],
+    "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "parameters_updated": 0,
+    "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "inputs": {
+      "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+      "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+    },
+    "partitions": [
+      "train"
+    ],
+    "torch": "2.3.1+cu118",
+    "precision": "float64",
+    "threads": 1,
+    "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5",
+    "reference": [
+      0,
+      1,
+      2
+    ],
+    "probe": 3,
+    "holdout": 4,
+    "predictor": "raw Flow82 signed log1p + 128 fixed tanh features, within-length ridge",
+    "channels": [
+      "switch",
+      "payload",
+      "timing"
+    ],
+    "probes": [
+      "flow",
+      "common",
+      "amplitude",
+      "length",
+      "mismatch",
+      "aligned"
+    ],
+    "ridge": 0.001,
+    "near_copy_r2": 0.999,
+    "frozen_graph_output_used": false,
+    "formal_training": false,
+    "automatic_training": false
+  },
+  "roles": {
+    "A": "label-free references",
+    "B": "diagnostic ridge",
+    "C": "repeated holdout"
+  },
+  "channels": [
+    "switch",
+    "payload",
+    "timing"
+  ],
+  "primary": "no_mu",
+  "secondary": "given_mu",
+  "input_width": {
+    "no_mu": 144,
+    "given_mu": 147
+  },
+  "local_width": 33,
+  "rank_relative_tolerance": 1e-10,
+  "arms": {
+    "K0": "原始 J0",
+    "K1": "排列 J1",
+    "K2": "原始去重",
+    "K3": "流内均值",
+    "K4": "A 区位置均值",
+    "K5": "平方",
+    "K6": "错配参照",
+    "K7": "平坦排列参照",
+    "K8": "J1 仅符号",
+    "K9": "J1 符号＋普通幅度",
+    "K10": "J1 符号＋错配幅度"
+  },
+  "controls": [
+    "K0",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+  ],
+  "comparisons": [
+    [
+      "K1",
+      "K0"
+    ],
+    [
+      "K1",
+      "K2"
+    ],
+    [
+      "K1",
+      "K3"
+    ],
+    [
+      "K1",
+      "K4"
+    ],
+    [
+      "K1",
+      "K5"
+    ],
+    [
+      "K1",
+      "K6"
+    ],
+    [
+      "K1",
+      "K7"
+    ],
+    [
+      "K1",
+      "K8"
+    ],
+    [
+      "K1",
+      "K9"
+    ],
+    [
+      "K1",
+      "K10"
+    ],
+    [
+      "K1",
+      "fixed.K3"
+    ],
+    [
+      "K1",
+      "fixed.K6"
+    ],
+    [
+      "K1",
+      "fixed.K7"
+    ],
+    [
+      "K8",
+      "K2"
+    ],
+    [
+      "K2",
+      "K0"
+    ]
+  ],
+  "signed_only": [
+    "K2",
+    "K8"
+  ],
+  "fixed_K1": [
+    "K3",
+    "K6",
+    "K7"
+  ],
+  "decisions": [
+    "K0",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6",
+    "K7",
+    "K8",
+    "K9",
+    "K10",
+    "fixed.K3",
+    "fixed.K6",
+    "fixed.K7"
+  ],
+  "ridge": 0.001,
+  "compact_check": "sqrt(2) after standardizing identical pairs",
+  "exact_replay": "both tables K0=J0 and K1=J1, all matched C",
+  "uncertainty": {
+    "seed": 42,
+    "draws": 1000,
+    "groups": "receiver",
+    "fixed_donors": true
+  },
+  "descriptive_activity": 1e-05,
+  "tolerance": 1e-09,
+  "train_only": true,
+  "repeated_training_holdout": true,
+  "automatic_training": false
+}
