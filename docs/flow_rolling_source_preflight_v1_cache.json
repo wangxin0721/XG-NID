@@ -1,0 +1,512 @@
+{
+  "protocol": "664fbdf0b0f17e51b87ac745fda38654e60b47d4",
+  "prior_results": "9588135671432658dee4c1844545fdd815ecdf54",
+  "prior_receipt_sha256": "6eb1fd4d3cfdef1de36123871d2e35fce51688ff32f8c5f58edbd9dc4884ba22",
+  "prior_source": "0a976b41c117c4141abcb9ed551c5271fcace56b",
+  "splits": {
+    "A": {
+      "n": 64658,
+      "groups": 64630,
+      "ids_sha": "ef0f2e76f933300b23914d279848d828859f7fdd0f51f664cc43e3432f7510cc",
+      "eligible": [
+        39801,
+        39801,
+        35997
+      ],
+      "matched": 0,
+      "unmatched": null
+    },
+    "B": {
+      "n": 21323,
+      "groups": 21310,
+      "ids_sha": "f4a88e6576ee9204b601f04ffd50b3db3259a4ddf838301130e8b921d89633e9",
+      "eligible": [
+        13169,
+        13169,
+        11882
+      ],
+      "matched": 13169,
+      "unmatched": 0
+    },
+    "C": {
+      "n": 21640,
+      "groups": 21635,
+      "ids_sha": "36678e59a46b79870ce3063c8b2cdd092bad5e8ea83f48bd7c63756b11dfdd41",
+      "eligible": [
+        13432,
+        13432,
+        12078
+      ],
+      "matched": 13432,
+      "unmatched": 0
+    }
+  },
+  "train_rows": 107621,
+  "train_edges": 1063099,
+  "c_sha256": "1a906813ffa19271e0863c554f7d011e7018609b1a6fea5ee4b7846a87dde7aa",
+  "C": {
+    "all": {
+      "n": 21640,
+      "zero": 3012,
+      "one": 5196,
+      "multi": 13432,
+      "nine": 791,
+      "windows": [
+        3012,
+        5196,
+        1354,
+        378,
+        164,
+        119,
+        186,
+        71,
+        65,
+        791,
+        52,
+        36,
+        24,
+        20,
+        19,
+        19,
+        18,
+        21,
+        19,
+        10076
+      ]
+    },
+    "Benign": {
+      "n": 3794,
+      "zero": 912,
+      "one": 839,
+      "multi": 2043,
+      "nine": 30,
+      "windows": [
+        912,
+        839,
+        367,
+        188,
+        117,
+        43,
+        31,
+        35,
+        21,
+        30,
+        5,
+        7,
+        5,
+        9,
+        1,
+        7,
+        7,
+        3,
+        9,
+        1158
+      ]
+    },
+    "WebBased": {
+      "n": 904,
+      "zero": 11,
+      "one": 223,
+      "multi": 670,
+      "nine": 248,
+      "windows": [
+        11,
+        223,
+        81,
+        41,
+        2,
+        27,
+        17,
+        12,
+        15,
+        248,
+        21,
+        8,
+        7,
+        2,
+        5,
+        0,
+        2,
+        8,
+        5,
+        169
+      ]
+    },
+    "Spoofing": {
+      "n": 2806,
+      "zero": 262,
+      "one": 1265,
+      "multi": 1279,
+      "nine": 10,
+      "windows": [
+        262,
+        1265,
+        101,
+        63,
+        14,
+        25,
+        113,
+        16,
+        16,
+        10,
+        7,
+        13,
+        6,
+        1,
+        4,
+        6,
+        5,
+        6,
+        5,
+        868
+      ]
+    },
+    "Recon": {
+      "n": 3608,
+      "zero": 395,
+      "one": 2674,
+      "multi": 539,
+      "nine": 414,
+      "windows": [
+        395,
+        2674,
+        41,
+        12,
+        5,
+        5,
+        9,
+        3,
+        1,
+        414,
+        4,
+        1,
+        0,
+        3,
+        2,
+        3,
+        1,
+        2,
+        0,
+        33
+      ]
+    },
+    "Mirai": {
+      "n": 3877,
+      "zero": 0,
+      "one": 2,
+      "multi": 3875,
+      "nine": 0,
+      "windows": [
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3872
+      ]
+    },
+    "Dos": {
+      "n": 2441,
+      "zero": 1429,
+      "one": 179,
+      "multi": 833,
+      "nine": 1,
+      "windows": [
+        1429,
+        179,
+        754,
+        52,
+        3,
+        14,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "DDos": {
+      "n": 3851,
+      "zero": 0,
+      "one": 4,
+      "multi": 3847,
+      "nine": 5,
+      "windows": [
+        0,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3842
+      ]
+    },
+    "BruteForce": {
+      "n": 359,
+      "zero": 3,
+      "one": 10,
+      "multi": 346,
+      "nine": 83,
+      "windows": [
+        3,
+        10,
+        9,
+        22,
+        23,
+        5,
+        13,
+        3,
+        10,
+        83,
+        13,
+        6,
+        6,
+        4,
+        7,
+        3,
+        3,
+        2,
+        0,
+        134
+      ]
+    }
+  },
+  "constraints": {
+    "multi": {
+      "n": 13432,
+      "matches": {
+        "length": {
+          "units": 15,
+          "cells": 15,
+          "web": 658,
+          "recon": 536,
+          "pairs": 112537,
+          "largest": 102672,
+          "close_to_singleton": 3
+        },
+        "structure": {
+          "units": 26,
+          "cells": 26,
+          "web": 303,
+          "recon": 445,
+          "pairs": 16445,
+          "largest": 4680,
+          "close_to_singleton": 15
+        },
+        "coarse": {
+          "units": 10,
+          "cells": 24,
+          "web": 124,
+          "recon": 46,
+          "pairs": 339,
+          "largest": 86,
+          "close_to_singleton": 4
+        },
+        "exact": {
+          "units": 2,
+          "cells": 2,
+          "web": 2,
+          "recon": 2,
+          "pairs": 2,
+          "largest": 1,
+          "close_to_singleton": 2
+        }
+      }
+    },
+    "single": {
+      "n": 5196,
+      "matches": {
+        "length": {
+          "units": 1,
+          "cells": 1,
+          "web": 223,
+          "recon": 2674,
+          "pairs": 596302,
+          "largest": 596302,
+          "close_to_singleton": 0
+        },
+        "structure": {
+          "units": 8,
+          "cells": 8,
+          "web": 222,
+          "recon": 2668,
+          "pairs": 92363,
+          "largest": 53880,
+          "close_to_singleton": 2
+        },
+        "coarse": {
+          "units": 7,
+          "cells": 14,
+          "web": 217,
+          "recon": 1841,
+          "pairs": 13362,
+          "largest": 8117,
+          "close_to_singleton": 3
+        },
+        "exact": {
+          "units": 4,
+          "cells": 36,
+          "web": 166,
+          "recon": 322,
+          "pairs": 799,
+          "largest": 387,
+          "close_to_singleton": 1
+        }
+      }
+    },
+    "nine": {
+      "n": 791,
+      "matches": {
+        "length": {
+          "units": 1,
+          "cells": 1,
+          "web": 248,
+          "recon": 414,
+          "pairs": 102672,
+          "largest": 102672,
+          "close_to_singleton": 0
+        },
+        "structure": {
+          "units": 6,
+          "cells": 6,
+          "web": 174,
+          "recon": 383,
+          "pairs": 16015,
+          "largest": 4680,
+          "close_to_singleton": 2
+        },
+        "coarse": {
+          "units": 5,
+          "cells": 17,
+          "web": 93,
+          "recon": 35,
+          "pairs": 289,
+          "largest": 86,
+          "close_to_singleton": 1
+        },
+        "exact": {
+          "units": 1,
+          "cells": 1,
+          "web": 1,
+          "recon": 1,
+          "pairs": 1,
+          "largest": 1,
+          "close_to_singleton": 1
+        }
+      }
+    },
+    "other": {
+      "n": 12641,
+      "matches": {
+        "length": {
+          "units": 14,
+          "cells": 14,
+          "web": 410,
+          "recon": 122,
+          "pairs": 9865,
+          "largest": 5577,
+          "close_to_singleton": 3
+        },
+        "structure": {
+          "units": 20,
+          "cells": 20,
+          "web": 129,
+          "recon": 62,
+          "pairs": 430,
+          "largest": 119,
+          "close_to_singleton": 13
+        },
+        "coarse": {
+          "units": 5,
+          "cells": 7,
+          "web": 31,
+          "recon": 11,
+          "pairs": 50,
+          "largest": 34,
+          "close_to_singleton": 3
+        },
+        "exact": {
+          "units": 1,
+          "cells": 1,
+          "web": 1,
+          "recon": 1,
+          "pairs": 1,
+          "largest": 1,
+          "close_to_singleton": 1
+        }
+      }
+    },
+    "unseen_exact": {
+      "n": 6442,
+      "matches": {
+        "structure": {
+          "units": 19,
+          "cells": 19,
+          "web": 153,
+          "recon": 349,
+          "pairs": 6508,
+          "largest": 2511,
+          "close_to_singleton": 11
+        }
+      }
+    },
+    "unseen_coarse": {
+      "n": 3986,
+      "matches": {
+        "structure": {
+          "units": 8,
+          "cells": 8,
+          "web": 28,
+          "recon": 28,
+          "pairs": 59,
+          "largest": 14,
+          "close_to_singleton": 6
+        }
+      }
+    }
+  },
+  "metadata_sha256": "339ce9de29f38c4df6ec2a53006cd3799a80fbd0211c05c8cdcba34aeade1e37",
+  "flow_sha256_expected": "f312b4f093ffb63ca55643f551f6db4c010ea17c2aac80dffa6029cf92eb4f45",
+  "note": "Training cache only. Historical filename strata and graph checks need server inputs.",
+  "graph_reads": 0,
+  "model_updates": 0,
+  "diagnostic_fits": 0,
+  "validation_reads": 0,
+  "test_reads": 0
+}
