@@ -1,0 +1,248 @@
+{
+  "protocol": "4eef71df75f9cc1428c56645c1c9bce4a12e9cb7",
+  "prior_results": "9655fbaa3676ec0e56469a0f2a223f3f22430a64",
+  "prior_receipt_sha256": "13cca6d7bd9ae2ce4305764f9131e53d3be6ba0c8d38ad61f1ec6beebb75f38a",
+  "C_support": {
+    "multi": {
+      "rows": 13432,
+      "mixed_strata": 26,
+      "web": 303,
+      "recon": 445,
+      "pairs": 16445,
+      "largest": 4680
+    },
+    "nine": {
+      "rows": 791,
+      "mixed_strata": 6,
+      "web": 174,
+      "recon": 383,
+      "pairs": 16015,
+      "largest": 4680
+    },
+    "other": {
+      "rows": 12641,
+      "mixed_strata": 20,
+      "web": 129,
+      "recon": 62,
+      "pairs": 430,
+      "largest": 119
+    },
+    "single": {
+      "rows": 5196,
+      "mixed_strata": 8,
+      "web": 222,
+      "recon": 2668,
+      "pairs": 92363,
+      "largest": 53880
+    },
+    "unseen_exact": {
+      "rows": 6442,
+      "mixed_strata": 19,
+      "web": 153,
+      "recon": 349,
+      "pairs": 6508,
+      "largest": 2511
+    },
+    "unseen_coarse": {
+      "rows": 3986,
+      "mixed_strata": 8,
+      "web": 28,
+      "recon": 28,
+      "pairs": 59,
+      "largest": 14
+    }
+  },
+  "multi_overlaps": {
+    "structure": {
+      "distinct_C": 2732,
+      "n": 13432,
+      "A": 11178,
+      "B": 10959,
+      "both": 10909,
+      "unseen": 2204,
+      "rates": {
+        "A": 0.8321917808219178,
+        "B": 0.8158874329958309,
+        "both": 0.8121649791542584,
+        "unseen": 0.16408576533650981
+      }
+    },
+    "exact": {
+      "distinct_C": 7549,
+      "n": 13432,
+      "A": 6852,
+      "B": 6297,
+      "both": 6159,
+      "unseen": 6442,
+      "rates": {
+        "A": 0.5101250744490768,
+        "B": 0.4688058368076236,
+        "both": 0.45853186420488384,
+        "unseen": 0.47960095294818345
+      }
+    },
+    "coarse": {
+      "distinct_C": 5276,
+      "n": 13432,
+      "A": 9310,
+      "B": 8756,
+      "both": 8620,
+      "unseen": 3986,
+      "rates": {
+        "A": 0.6931209053007743,
+        "B": 0.6518761167361524,
+        "both": 0.6417510422870757,
+        "unseen": 0.2967540202501489
+      }
+    },
+    "joint_exact": {
+      "distinct_C": 7625,
+      "n": 13432,
+      "A": 6707,
+      "B": 6187,
+      "both": 6066,
+      "unseen": 6604,
+      "rates": {
+        "A": 0.49932995830851695,
+        "B": 0.4606164383561644,
+        "both": 0.45160810005955926,
+        "unseen": 0.4916617033948779
+      }
+    },
+    "joint_coarse": {
+      "distinct_C": 5624,
+      "n": 13432,
+      "A": 9022,
+      "B": 8409,
+      "both": 8270,
+      "unseen": 4271,
+      "rates": {
+        "A": 0.6716795711733174,
+        "B": 0.6260422870756402,
+        "both": 0.6156938653960691,
+        "unseen": 0.3179720071471114
+      }
+    }
+  },
+  "prior_decisions_sha256": "39cc3bcdccafc93f05a129771aa878f5050e6fe84962cdc61747ed5702a9152e",
+  "train_rows": 107621,
+  "train_edges": 1063099,
+  "splits": {
+    "A": {
+      "n": 64658,
+      "groups": 64630,
+      "ids_sha": "ef0f2e76f933300b23914d279848d828859f7fdd0f51f664cc43e3432f7510cc",
+      "eligible": [
+        39801,
+        39801,
+        35997
+      ],
+      "matched": 0,
+      "unmatched": null
+    },
+    "B": {
+      "n": 21323,
+      "groups": 21310,
+      "ids_sha": "f4a88e6576ee9204b601f04ffd50b3db3259a4ddf838301130e8b921d89633e9",
+      "eligible": [
+        13169,
+        13169,
+        11882
+      ],
+      "matched": 13169,
+      "unmatched": 0
+    },
+    "C": {
+      "n": 21640,
+      "groups": 21635,
+      "ids_sha": "36678e59a46b79870ce3063c8b2cdd092bad5e8ea83f48bd7c63756b11dfdd41",
+      "eligible": [
+        13432,
+        13432,
+        12078
+      ],
+      "matched": 13432,
+      "unmatched": 0
+    }
+  },
+  "group_overlap": 0,
+  "metadata_sha256": "339ce9de29f38c4df6ec2a53006cd3799a80fbd0211c05c8cdcba34aeade1e37",
+  "flow_sha256_expected": "f312b4f093ffb63ca55643f551f6db4c010ea17c2aac80dffa6029cf92eb4f45",
+  "c_scope_sha256": "6f4ef8789b8d7c01a00341cdc4d907c3dd171d27c75700781764170a2905aa54",
+  "C": {
+    "n": 21640,
+    "zero": 3012,
+    "one": 5196,
+    "multi": 13432,
+    "nine": 791,
+    "windows": [
+      3012,
+      5196,
+      1354,
+      378,
+      164,
+      119,
+      186,
+      71,
+      65,
+      791,
+      52,
+      36,
+      24,
+      20,
+      19,
+      19,
+      18,
+      21,
+      19,
+      10076
+    ]
+  },
+  "recon_C": {
+    "n": 3608,
+    "zero": 395,
+    "one": 2674,
+    "multi": 539,
+    "nine": 414,
+    "windows": [
+      395,
+      2674,
+      41,
+      12,
+      5,
+      5,
+      9,
+      3,
+      1,
+      414,
+      4,
+      1,
+      0,
+      3,
+      2,
+      3,
+      1,
+      2,
+      0,
+      33
+    ]
+  },
+  "probe_sizes_B_C": {
+    "multi": [
+      13169,
+      13432
+    ],
+    "single": [
+      5112,
+      5196
+    ]
+  },
+  "train_cache_only": true,
+  "server_preflight": false,
+  "note": "Complete chains inferred from locked L. Graph checks and N probes pending.",
+  "graph_reads": 0,
+  "model_updates": 0,
+  "validation_reads": 0,
+  "test_reads": 0,
+  "ridge_fits": 0
+}
