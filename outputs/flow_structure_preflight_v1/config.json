@@ -1,0 +1,348 @@
+{
+  "source_commit": "dbb3439423f8cdde95713b1511f1caf181c9ff77",
+  "protocol": "4eef71df75f9cc1428c56645c1c9bce4a12e9cb7",
+  "prior_results": "9655fbaa3676ec0e56469a0f2a223f3f22430a64",
+  "prior_source": "41f95b2506b3980b998d1ad878ba545c4cb5e94e",
+  "prior_receipt_sha256": "13cca6d7bd9ae2ce4305764f9131e53d3be6ba0c8d38ad61f1ec6beebb75f38a",
+  "first_results": "d1ab4a709c58dab3ebf2db5e0ada752435002bb0",
+  "first_receipt_sha256": "47e8b9a0dbf90db91054d6bed6fb1ed02e1732d5246d8d869a6fc7e52a54f0dc",
+  "sources": {
+    "seed": 42,
+    "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "classes": [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ],
+    "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "inputs": {
+      "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+      "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+    },
+    "partitions": [
+      "train"
+    ],
+    "torch": "2.3.1+cu118",
+    "precision": "float64",
+    "threads": 1,
+    "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5"
+  },
+  "roles": {
+    "A": "unlabelled expectation by length",
+    "B": "ridge probes and length vote",
+    "C": "repeated descriptive holdout"
+  },
+  "training_splits": {
+    "A": 64658,
+    "B": 21323,
+    "C": 21640
+  },
+  "probe_sizes_B_C": {
+    "multi": [
+      13169,
+      13432
+    ],
+    "single": [
+      5112,
+      5196
+    ]
+  },
+  "ridge": 0.001,
+  "arms": {
+    "N0": "length",
+    "N1": "direction_payload",
+    "N2": "packet",
+    "N3": "flow_expectation",
+    "N4": "additive",
+    "N5": "own_deviation",
+    "N6": "donor_interaction"
+  },
+  "arm_order": [
+    "N0",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6"
+  ],
+  "margin": "WebBased minus Recon",
+  "exposures": {
+    "coarse": {
+      "flow_zero_based": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "gaps": "coarse"
+    },
+    "off": {
+      "flow_zero_based": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "gaps": "off"
+    },
+    "exact": {
+      "flow_zero_based": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "gaps": "exact"
+    },
+    "full": {
+      "flow_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "gaps": "exact"
+    },
+    "minimal": {
+      "flow_zero_based": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "gaps": "off"
+    }
+  },
+  "gap_bounds": "float32(j*log(2)), j=1..16 inclusive, equality goes up",
+  "projection": "A length-specific product marginals of absolute deviations",
+  "donor": "B/C separately, exact length, other group, one-to-one, no labels",
+  "patterns": [
+    "structure",
+    "exact",
+    "coarse",
+    "joint_exact",
+    "joint_coarse"
+  ],
+  "pattern_seen_bits": {
+    "A": 1,
+    "B": 2
+  },
+  "primary": "coarse.multi, structure-balanced W/R AUC and 8-class macro-F1",
+  "controls": [
+    "N5-N4",
+    "N5-N6"
+  ],
+  "contrasts": [
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "rank_rtol": 1e-10,
+  "tie_atol": 1e-12,
+  "bootstrap": {
+    "seed": 42,
+    "draws": 1000,
+    "macro": "receiver_group",
+    "auc": "structure",
+    "fixed_donors": true,
+    "quantiles": [
+      0.025,
+      0.975
+    ]
+  },
+  "train_only": true,
+  "formal_training": false,
+  "automatic_training": false
+}
