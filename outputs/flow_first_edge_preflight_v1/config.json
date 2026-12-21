@@ -1,0 +1,160 @@
+{
+  "source_commit": "41f95b2506b3980b998d1ad878ba545c4cb5e94e",
+  "protocol": "0588515cdaae265e739a19d6420c9a263427254b",
+  "prior_results": "ab087ea8a1b9b08ab0f9ad690d991db2028a6b67",
+  "prior_source": "628e5349613a65eb550b916f16cb187cb37a82f1",
+  "prior_receipt_sha256": "5f984e3b7a38c661d39e0dd658bf50c49d4c071221fb45e32b16be2b7e1b59bc",
+  "first_results": "d1ab4a709c58dab3ebf2db5e0ada752435002bb0",
+  "first_receipt_sha256": "47e8b9a0dbf90db91054d6bed6fb1ed02e1732d5246d8d869a6fc7e52a54f0dc",
+  "dataset": {
+    "source_commit": "41f95b2506b3980b998d1ad878ba545c4cb5e94e",
+    "protocol": "0f25fce7e2a07571559204b1c78ac3671ea8a2a2",
+    "seed": 42,
+    "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "classes": [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ],
+    "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "parameters_updated": 0,
+    "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "inputs": {
+      "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+      "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+    },
+    "partitions": [
+      "train"
+    ],
+    "torch": "2.3.1+cu118",
+    "precision": "float64",
+    "threads": 1,
+    "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5",
+    "reference": [
+      0,
+      1,
+      2
+    ],
+    "probe": 3,
+    "holdout": 4,
+    "predictor": "raw Flow82 signed log1p + 128 fixed tanh features, within-length ridge",
+    "channels": [
+      "switch",
+      "payload",
+      "timing"
+    ],
+    "probes": [
+      "flow",
+      "common",
+      "amplitude",
+      "length",
+      "mismatch",
+      "aligned"
+    ],
+    "ridge": 0.001,
+    "near_copy_r2": 0.999,
+    "frozen_graph_output_used": false,
+    "formal_training": false,
+    "automatic_training": false
+  },
+  "roles": {
+    "A": "unlabelled reference",
+    "B": "diagnostic ridge and length vote",
+    "C": "repeated holdout"
+  },
+  "arms": {
+    "L0": "普通中心化",
+    "L1": "首边预期差",
+    "L2": "同权等价展开",
+    "L3": "仅首包距离",
+    "L4": "仅尾部离散度",
+    "L5": "等长错配差值",
+    "L6": "完整排列幅度"
+  },
+  "controls": [
+    "L3",
+    "L0",
+    "L4",
+    "L5"
+  ],
+  "contrasts": [
+    [
+      "L1",
+      "L3"
+    ],
+    [
+      "L1",
+      "L0"
+    ],
+    [
+      "L1",
+      "L4"
+    ],
+    [
+      "L1",
+      "L5"
+    ],
+    [
+      "L1",
+      "L2"
+    ],
+    [
+      "L6",
+      "L1"
+    ]
+  ],
+  "primary": "no_mu.L1-L3",
+  "replay": {
+    "L0": "K3",
+    "L1": "K9",
+    "L6": "K1"
+  },
+  "modes": [
+    "no_mu",
+    "given_mu",
+    "first"
+  ],
+  "input_width": {
+    "no_mu": 144,
+    "given_mu": 147,
+    "first": 148
+  },
+  "first_fields": [
+    "direction",
+    "log_payload",
+    "switch",
+    "abs_log_payload_change"
+  ],
+  "same_coefficients": "L2 uses L1",
+  "rank_relative_tolerance": 1e-10,
+  "local_width": 33,
+  "ridge": 0.001,
+  "tolerance": 1e-09,
+  "descriptive_activity": 1e-05,
+  "candidate_flow_columns_zero_based": {
+    "packet_counts": [
+      1,
+      4
+    ],
+    "byte_sums": [
+      2,
+      5
+    ]
+  },
+  "uncertainty": {
+    "seed": 42,
+    "draws": 1000,
+    "groups": "receiver",
+    "fixed_donors": true
+  },
+  "train_only": true,
+  "repeated_training_holdout": true,
+  "automatic_training": false
+}
