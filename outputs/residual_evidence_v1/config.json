@@ -1,0 +1,221 @@
+{
+  "source_commit": "6b35f1f79d02bb02d7d60b5acd2a1c51c509a490",
+  "protocol": "2aaebbdf5b9312a0032527c216e8a5df98b7f109",
+  "prior_source": "1461e1887b2e861b88ab5f7d71457174e306b91b",
+  "prior_results": "6f08e927f3b02c77bcbb44a82067ad2a44a9d9f4",
+  "prior_receipt_sha256": "7db3059ffc32d16c0a1797dc666d227dbd922fd244b68cf8c99c6c1958c59cda",
+  "sources": {
+    "seed": 42,
+    "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "classes": [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ],
+    "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "inputs": {
+      "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+      "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+    },
+    "partitions": [
+      "train"
+    ],
+    "torch": "2.3.1+cu118",
+    "precision": "float64",
+    "threads": 1,
+    "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5"
+  },
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "training_splits": {
+    "A": 64658,
+    "B": 21323,
+    "C": 21640
+  },
+  "clean": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    77,
+    78,
+    79,
+    80,
+    81
+  ],
+  "content": "upper nibble frequencies, per nonempty packet, averaged by direction, cap 1500",
+  "seed": 42,
+  "fold": "U6 group_id 5-fold on B then B to C",
+  "families": [
+    "linear",
+    "expanded"
+  ],
+  "projection": "PCG64(42) tanh standard normal/sqrt(input_width)",
+  "width": 64,
+  "scores_order": [
+    [
+      "payload",
+      "flow",
+      "layout"
+    ],
+    [
+      "receiver",
+      "raw",
+      "expected",
+      "label",
+      "double",
+      "extra",
+      "joint"
+    ],
+    [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ]
+  ],
+  "paths": {
+    "payload": [
+      "P",
+      "DFL",
+      [
+        "d",
+        "y",
+        "x"
+      ],
+      "p"
+    ],
+    "flow": [
+      "X",
+      "DLP",
+      [
+        "d",
+        "y",
+        "p"
+      ],
+      "x"
+    ],
+    "layout": [
+      "Y",
+      "DF",
+      [
+        "d",
+        "x"
+      ],
+      "y"
+    ]
+  },
+  "errors_order": {
+    "X": [
+      "included",
+      "excluded",
+      "denominator",
+      "D",
+      "DL",
+      "DLP",
+      "Packet"
+    ],
+    "size": [
+      "included",
+      "excluded",
+      "denominator",
+      "D",
+      "DL",
+      "DLP",
+      "Packet"
+    ],
+    "flags": [
+      "included",
+      "excluded",
+      "denominator",
+      "D",
+      "DL",
+      "DLP",
+      "Packet"
+    ],
+    "variation": [
+      "included",
+      "excluded",
+      "denominator",
+      "D",
+      "DL",
+      "DLP",
+      "Packet"
+    ],
+    "P": [
+      "included",
+      "excluded",
+      "denominator",
+      "D",
+      "DL",
+      "DFL",
+      "Flow"
+    ],
+    "Y": [
+      "included",
+      "excluded",
+      "denominator",
+      "D",
+      "DF"
+    ]
+  },
+  "overlap_scale": "train observation sd per coordinate",
+  "ridge": 0.001,
+  "draws": 32,
+  "bootstrap": 1000,
+  "tolerance": 1e-12,
+  "torch": "2.3.1+cu118",
+  "numpy": "1.23.5",
+  "train_only": true,
+  "automatic_training": false,
+  "formal_training": false
+}
