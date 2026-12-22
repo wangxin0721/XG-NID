@@ -1,0 +1,131 @@
+{
+  "source_commit": "1461e1887b2e861b88ab5f7d71457174e306b91b",
+  "protocol": "cfae43c5abffb40797b1818d8890adad0fb31536",
+  "prior_source": "ab2abe8b346a449297ecb0020b171aa7b4a2cb11",
+  "prior_results": "eadef4e9e509b1318e3030b9e4d92e634039b6b6",
+  "prior_receipt_sha256": "73a170b25f9a6f80376043b8a05c9d9a15695e39198e9ec4511aea71f43defad",
+  "seed": 42,
+  "sources": {
+    "seed": 42,
+    "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "classes": [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ],
+    "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "inputs": {
+      "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+      "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+    },
+    "partitions": [
+      "train"
+    ],
+    "torch": "2.3.1+cu118",
+    "precision": "float64",
+    "threads": 1,
+    "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5"
+  },
+  "training_splits": {
+    "A": 64658,
+    "B": 21323,
+    "C": 21640
+  },
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "numpy": "1.23.5",
+  "clean": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    77,
+    78,
+    79,
+    80,
+    81
+  ],
+  "content": "upper nibble frequencies, per nonempty packet, averaged by direction, cap 1500",
+  "isolation": "SHA256(42|V5|d|x|y)[:16] mod 5, exclude shard in B",
+  "inner": "B OOF by V5 S shard, purge held group IDs",
+  "projection": "PCG64(42) normal / sqrt(width), tanh, P1 P2 residual_X L",
+  "targets": [
+    "base",
+    "single",
+    "pair",
+    "flip"
+  ],
+  "features": [
+    "P",
+    "D",
+    "LxP",
+    "E"
+  ],
+  "weight": 0.25,
+  "ridge": 0.001,
+  "scopes": [
+    "all",
+    "strict",
+    "template",
+    "no_9_19"
+  ],
+  "resamples": 1000,
+  "epsilon": 1e-12,
+  "contrast": "orthonormal W minus R, half difference square, flip expectation",
+  "primary": [
+    1,
+    3
+  ],
+  "reference": [
+    0,
+    2
+  ],
+  "train_only": true,
+  "formal_training": false,
+  "automatic_training": false
+}
