@@ -1,0 +1,191 @@
+{
+  "source_commit": "27cd2cac58e0eccca42bd91f1954ff93c3dc3007",
+  "protocol": "104d1c6968bef38a8ab51882a43f91175d7464ec",
+  "prior_source": "6b35f1f79d02bb02d7d60b5acd2a1c51c509a490",
+  "prior_results": "11065936c3db6bca9a658a5ade9ec1a5eb9bf3fb",
+  "prior_receipt_sha256": "296cc9626ed5bc069633f67907bb084f9665b48fa33e97ce0d04b58a3010cc55",
+  "prior_snapshot": "8fc29401b9c0a6cff1be48dd2c11202a6e63407e",
+  "prior_protocol": "2aaebbdf5b9312a0032527c216e8a5df98b7f109",
+  "history": [
+    "eadef4e9e509b1318e3030b9e4d92e634039b6b6",
+    "6f08e927f3b02c77bcbb44a82067ad2a44a9d9f4"
+  ],
+  "sources": {
+    "seed": 42,
+    "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+    "classes": [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ],
+    "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+    "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+    "train_ref": "74a3299fd7d14932d97797f3379519d6057de30a",
+    "group_ref": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+    "inputs": {
+      "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+      "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+    },
+    "partitions": [
+      "train"
+    ],
+    "torch": "2.3.1+cu118",
+    "precision": "float64",
+    "threads": 1,
+    "fold": "sha256(42|behavior-v1|group_id)[:16] mod 5"
+  },
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "training_splits": {
+    "A": 64658,
+    "B": 21323,
+    "C": 21640
+  },
+  "paths": {
+    "payload": [
+      "P",
+      "DFL",
+      [
+        "d",
+        "y",
+        "x"
+      ],
+      "p"
+    ],
+    "flow": [
+      "X",
+      "DLP",
+      [
+        "d",
+        "y",
+        "p"
+      ],
+      "x"
+    ],
+    "layout": [
+      "Y",
+      "DF",
+      [
+        "d",
+        "x"
+      ],
+      "y"
+    ]
+  },
+  "clean": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    77,
+    78,
+    79,
+    80,
+    81
+  ],
+  "content": "upper nibble frequencies, per nonempty packet, averaged by direction, cap 1500",
+  "column_sha256": "76c91ddb6f8e68e129f445e22ad861f124179dcfcf087949d4be2e695873da58",
+  "extremes": [
+    9182,
+    10520
+  ],
+  "score_axes": [
+    [
+      "linear",
+      "expanded"
+    ],
+    [
+      "payload",
+      "flow",
+      "layout"
+    ],
+    [
+      "receiver",
+      "double"
+    ],
+    [
+      "Benign",
+      "WebBased",
+      "Spoofing",
+      "Recon",
+      "Mirai",
+      "Dos",
+      "DDos",
+      "BruteForce"
+    ]
+  ],
+  "forecast_axes": [
+    [
+      "main",
+      "purged"
+    ],
+    [
+      "Y",
+      "M",
+      "Raw",
+      "Total"
+    ]
+  ],
+  "targets": [
+    "a",
+    "v",
+    "b",
+    "t"
+  ],
+  "projection": "PCG64(42), 3 x 8 x 64 / sqrt(8), tanh",
+  "width": 88,
+  "ridge": 0.001,
+  "folds": "B group 5 outer x 4 inner. C X scores. Value purge by receiver hash mod 5",
+  "seed": 42,
+  "draws": 32,
+  "bootstrap": 1000,
+  "epsilon": 1e-12,
+  "tolerance": 1e-09,
+  "torch": "2.3.1+cu118",
+  "numpy": "1.23.5",
+  "train_only": true,
+  "formal_training": false,
+  "automatic_training": false
+}
