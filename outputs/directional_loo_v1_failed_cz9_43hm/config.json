@@ -1,0 +1,135 @@
+{
+  "source_commit": "b9c8a74c4aa70f8c911f451201ce93bbd7c672cf",
+  "protocol": "eaee32f5724af823bcca5fcc33fc4b8de913c076",
+  "prior_source": "27cd2cac58e0eccca42bd91f1954ff93c3dc3007",
+  "prior_protocol": "104d1c6968bef38a8ab51882a43f91175d7464ec",
+  "prior_snapshot": "c780cd19be8871eb47561e1bf2abfdccc5f72413",
+  "prior_results": "d444646f2362dd6b9753d9e2d97a130ddf3de59d",
+  "prior_receipt_sha256": "b939f58daa4ddd36b2864fd646970f50a2d443349d8c608548c7654ee9ee007d",
+  "inputs": {
+    "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+    "pair_true/best.pt": "80a07ff28aff1c27e3a698b6832fa3a1b07deeead913f4b02520e9ed3393d55d",
+    "base_C.pt": "3070acd40203ee3a3944dc5805452eb3a2d73218aa24b31379bdfd5cbb523568",
+    "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+  },
+  "ordered_source": "74a3299fd7d14932d97797f3379519d6057de30a",
+  "group_source": "47dcb43ddc8e2532d1c26b07766722667ffdc2fd",
+  "seed": 42,
+  "epoch": 191,
+  "train_only": true,
+  "partitions": [
+    "train"
+  ],
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "class_counts": [
+    19112,
+    4359,
+    13914,
+    18224,
+    19200,
+    11802,
+    19140,
+    1870
+  ],
+  "splits": {
+    "A": {
+      "n": 64658,
+      "groups": 64630,
+      "ids_sha": "ef0f2e76f933300b23914d279848d828859f7fdd0f51f664cc43e3432f7510cc",
+      "eligible": [
+        39801,
+        39801,
+        35997
+      ],
+      "matched": 0,
+      "unmatched": null
+    },
+    "B": {
+      "n": 21323,
+      "groups": 21310,
+      "ids_sha": "f4a88e6576ee9204b601f04ffd50b3db3259a4ddf838301130e8b921d89633e9",
+      "eligible": [
+        13169,
+        13169,
+        11882
+      ],
+      "matched": 13169,
+      "unmatched": 0
+    },
+    "C": {
+      "n": 21640,
+      "groups": 21635,
+      "ids_sha": "36678e59a46b79870ce3063c8b2cdd092bad5e8ea83f48bd7c63756b11dfdd41",
+      "eligible": [
+        13432,
+        13432,
+        12078
+      ],
+      "matched": 13432,
+      "unmatched": 0
+    }
+  },
+  "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "column_sha256": "76c91ddb6f8e68e129f445e22ad861f124179dcfcf087949d4be2e695873da58",
+  "raw": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "optional": [
+    30,
+    34,
+    38,
+    42,
+    77,
+    78,
+    79,
+    80,
+    81
+  ],
+  "modes": [
+    "Z1",
+    "local",
+    "Z2",
+    "Z3",
+    "Z4",
+    "Z5",
+    "direction_full",
+    "direction_u",
+    "direction_raw",
+    "no_raw",
+    "no_u",
+    "adjacent",
+    "additive",
+    "rebuild",
+    "protocol",
+    "opposite",
+    "extra"
+  ],
+  "batch": 128,
+  "threshold": 1e-07,
+  "deletion_tolerance": 1e-10,
+  "torch": "2.3.1+cu118",
+  "pyg": "2.5.3",
+  "numpy": "1.23.5",
+  "device": "cpu",
+  "threads": 1,
+  "model_updates": 0,
+  "validation_reads": 0,
+  "test_reads": 0,
+  "formal_predictions_changed": 0,
+  "formal_training": false,
+  "automatic_training": false
+}
