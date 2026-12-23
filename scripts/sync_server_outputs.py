@@ -168,7 +168,8 @@ def publish(args):
     with (stage/'.gitattributes').open('w',encoding='utf-8',newline='\n') as out:out.write(attributes(merged))
     links=sum(x.get('kind')=='symlink' for x in merged.values())
     manifest={'schema':'xgnid.outputs-snapshot.v2','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        'source_directory':str(source),'files':merged,'file_count':len(merged),'symlink_count':links,
+        'source_directory':'outputs' if env.get('XGNID_RELATIVE_OUTPUTS') == '1' else str(source),
+        'files':merged,'file_count':len(merged),'symlink_count':links,
         'regular_file_count':len(merged)-links,'total_bytes':sum(meta['bytes'] for meta in merged.values())}
     if selected:
         manifest['updated_directories'] = selected

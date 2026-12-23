@@ -1,0 +1,1064 @@
+{
+  "scope": "synthetic and archived train metadata only",
+  "raw_training_graphs": 0,
+  "protocol": "eaee32f5724af823bcca5fcc33fc4b8de913c076",
+  "prior_source": "27cd2cac58e0eccca42bd91f1954ff93c3dc3007",
+  "input_hashes": {
+    "frozen_train_features.pt": "d40688d067cb77ab4f1d96f8cfc58e99f5bf41b45cb72733bb08e7932bb7fd3d",
+    "pair_true/best.pt": "80a07ff28aff1c27e3a698b6832fa3a1b07deeead913f4b02520e9ed3393d55d",
+    "base_C.pt": "3070acd40203ee3a3944dc5805452eb3a2d73218aa24b31379bdfd5cbb523568",
+    "train_oof.jsonl.gz": "29acdcb35dd8d31756d601a9e2e64c3f516feb54cf5db23b8875459e0e5c6cab"
+  },
+  "seed": 42,
+  "epoch": 191,
+  "torch": "2.8.0+cpu",
+  "pyg": "2.6.1",
+  "cache": {
+    "train_rows": 107621,
+    "groups": 107575,
+    "folds": [
+      21427,
+      21723,
+      21508,
+      21323,
+      21640
+    ],
+    "metadata_sha256": "339ce9de29f38c4df6ec2a53006cd3799a80fbd0211c05c8cdcba34aeade1e37",
+    "windows": [
+      15191,
+      26028,
+      66402
+    ],
+    "steps": 1063099,
+    "continuous": 970669,
+    "recon": [
+      2003,
+      13506,
+      2715
+    ],
+    "recon_two_C": 2674
+  },
+  "synthetic": {
+    "gat": {
+      "H1": {
+        "attention": [
+          1.0,
+          1.0
+        ],
+        "edge_attribute_gradient": 0.0,
+        "parameters": 101760,
+        "nonzero": 640
+      },
+      "H2": {
+        "attention": [
+          1.0,
+          1.0
+        ],
+        "edge_attribute_gradient": 0.0,
+        "parameters": 8704,
+        "nonzero": 4160
+      }
+    },
+    "modes": {
+      "zero": {
+        "total": 2000,
+        "nonzero": 1024,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 0,
+            "norm": 0.0
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 0,
+            "norm": 0.0
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 0,
+            "norm": 0.0
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 0,
+            "norm": 0.0
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 0,
+            "norm": 0.0
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 339.80615234375
+          }
+        }
+      },
+      "Z1": {
+        "total": 2000,
+        "nonzero": 1120,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": false,
+            "active": 0,
+            "norm": 0.0
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": false,
+            "active": 0,
+            "norm": 0.0
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 80,
+            "norm": 518.7005004882812
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 452.4066467285156
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": false,
+            "active": 0,
+            "norm": 0.0
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 424.9559326171875
+          }
+        }
+      },
+      "local": {
+        "total": 2000,
+        "nonzero": 1376,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": false,
+            "active": 0,
+            "norm": 0.0
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": false,
+            "active": 0,
+            "norm": 0.0
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 563.9767456054688
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 474.48345947265625
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": false,
+            "active": 0,
+            "norm": 0.0
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 443.3195495605469
+          }
+        }
+      },
+      "Z2": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 114.64373016357422
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 112.39820098876953
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 574.0763549804688
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 491.0945739746094
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 194.291748046875
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 448.0167236328125
+          }
+        }
+      },
+      "Z3": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 106.25631713867188
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 103.2259750366211
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 575.4256591796875
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 490.88873291015625
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 180.25839233398438
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 448.9454040527344
+          }
+        }
+      },
+      "Z4": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 106.2954330444336
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 103.260009765625
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 573.9876098632812
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 490.0727233886719
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 179.76974487304688
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 447.45880126953125
+          }
+        }
+      },
+      "Z5": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 89.7391357421875
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 85.65138244628906
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 522.1386108398438
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 429.3441162109375
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 154.92498779296875
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 454.87078857421875
+          }
+        }
+      },
+      "direction_full": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 98.40441131591797
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 95.07051086425781
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 522.1989135742188
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 429.0506591796875
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 167.30224609375
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 455.4522399902344
+          }
+        }
+      },
+      "direction_u": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 89.72583770751953
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 85.63836669921875
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 525.3880615234375
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 430.7063903808594
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 156.1687774658203
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 457.7774658203125
+          }
+        }
+      },
+      "direction_raw": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 98.41242980957031
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 95.08451843261719
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 519.037353515625
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 427.75958251953125
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 166.16769409179688
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 452.5647888183594
+          }
+        }
+      },
+      "no_raw": {
+        "total": 2000,
+        "nonzero": 1968,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 91.12600708007812
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 87.07678985595703
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 490.04986572265625
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 406.8022766113281
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 256,
+            "norm": 141.85812377929688
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 425.9204406738281
+          }
+        }
+      },
+      "no_u": {
+        "total": 2000,
+        "nonzero": 1408,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": false,
+            "active": 0,
+            "norm": 0.0
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": false,
+            "active": 0,
+            "norm": 0.0
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 625.6631469726562
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 520.016357421875
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 32,
+            "norm": 73.2238998413086
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 479.473388671875
+          }
+        }
+      },
+      "adjacent": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 15.71275520324707
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 14.289056777954102
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 552.6136474609375
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 460.4349060058594
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 43.39261245727539
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 446.401123046875
+          }
+        }
+      },
+      "additive": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 403.3526611328125
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 397.3275451660156
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 511.09442138671875
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 429.3174743652344
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 852.8096923828125
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 466.6852722167969
+          }
+        }
+      },
+      "rebuild": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 89.7391357421875
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 85.65138244628906
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 522.1386108398438
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 429.3441162109375
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 154.92498779296875
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 454.87078857421875
+          }
+        }
+      },
+      "protocol": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 89.10504150390625
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 84.99415588378906
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 537.1615600585938
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 440.7956848144531
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 153.89846801757812
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 512.9613037109375
+          }
+        }
+      },
+      "opposite": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 90.57067108154297
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 86.20152282714844
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 554.8076782226562
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 439.6158447265625
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 156.8746337890625
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 601.5368041992188
+          }
+        }
+      },
+      "extra": {
+        "total": 2000,
+        "nonzero": 2000,
+        "tensors": {
+          "sender.weight": {
+            "size": 320,
+            "reached": true,
+            "active": 320,
+            "norm": 90.16426849365234
+          },
+          "sender.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 85.70833587646484
+          },
+          "query.weight": {
+            "size": 336,
+            "reached": true,
+            "active": 336,
+            "norm": 574.0357055664062
+          },
+          "query.bias": {
+            "size": 16,
+            "reached": true,
+            "active": 16,
+            "norm": 454.4198303222656
+          },
+          "context.weight": {
+            "size": 288,
+            "reached": true,
+            "active": 288,
+            "norm": 156.42222595214844
+          },
+          "output.weight": {
+            "size": 1024,
+            "reached": true,
+            "active": 1024,
+            "norm": 652.9445190429688
+          }
+        }
+      }
+    },
+    "two_step": {
+      "total": 2000,
+      "nonzero": 2000,
+      "tensors": {
+        "sender.weight": {
+          "size": 320,
+          "reached": true,
+          "active": 320,
+          "norm": 0.014796186238527298
+        },
+        "sender.bias": {
+          "size": 16,
+          "reached": true,
+          "active": 16,
+          "norm": 0.014356525614857674
+        },
+        "query.weight": {
+          "size": 336,
+          "reached": true,
+          "active": 336,
+          "norm": 0.10632982850074768
+        },
+        "query.bias": {
+          "size": 16,
+          "reached": true,
+          "active": 16,
+          "norm": 0.005168006755411625
+        },
+        "context.weight": {
+          "size": 288,
+          "reached": true,
+          "active": 288,
+          "norm": 0.029936620965600014
+        },
+        "output.weight": {
+          "size": 1024,
+          "reached": true,
+          "active": 1024,
+          "norm": 0.11155068874359131
+        }
+      }
+    },
+    "ordered": {
+      "total": 2000,
+      "nonzero": 2000,
+      "tensors": {
+        "sender.weight": {
+          "size": 320,
+          "reached": true,
+          "active": 320,
+          "norm": 0.0026537850499153137
+        },
+        "sender.bias": {
+          "size": 16,
+          "reached": true,
+          "active": 16,
+          "norm": 0.002950388938188553
+        },
+        "query.weight": {
+          "size": 336,
+          "reached": true,
+          "active": 336,
+          "norm": 0.0750662237405777
+        },
+        "query.bias": {
+          "size": 16,
+          "reached": true,
+          "active": 16,
+          "norm": 0.007658439222723246
+        },
+        "context.weight": {
+          "size": 288,
+          "reached": true,
+          "active": 288,
+          "norm": 0.0074113281443715096
+        },
+        "output.weight": {
+          "size": 1024,
+          "reached": true,
+          "active": 1024,
+          "norm": 0.06606681644916534
+        }
+      }
+    },
+    "paths_live": true,
+    "frozen_sha256": "560e9eabc8041b1bccc0acf2f0cd7deef1c122fe4a964f3438ada6850ab8fda3",
+    "bn_eps": 1.0,
+    "frozen_parameters": 871840,
+    "zero_exact": true,
+    "matches_original": true
+  },
+  "deletion630": {
+    "perturbations": 630,
+    "max_error": 0.0,
+    "integer_exact": true
+  },
+  "synthetic_maxima": {
+    "contain_h2": 0.0,
+    "deletion": 0.0,
+    "message": 0.38663774728775024,
+    "h2": 0.38663774728775024,
+    "step": 0.3159213662147522,
+    "edge_value": 0.7310354709625244,
+    "context": 0.663938581943512,
+    "fixed_query": 0.5460926294326782,
+    "residual": 0.5460926294326782,
+    "scores": 12.920741081237793,
+    "linear_identity": 0.0,
+    "add_mixed": 1.4901161193847656e-07,
+    "product_mixed": 0.008923329412937164
+  },
+  "synthetic_counts": {
+    "opp_values": 209,
+    "opp_mask": 209,
+    "dual": 19,
+    "known": 22,
+    "unknown": 0,
+    "invalid_flags": 0,
+    "opp_available": 209,
+    "same_peers": 215,
+    "message_Z1": 218,
+    "vs_Z1": 218,
+    "message_local": 218,
+    "vs_local": 218,
+    "message_Z2": 218,
+    "vs_Z2": 218,
+    "message_Z3": 218,
+    "vs_Z3": 218,
+    "message_Z4": 218,
+    "vs_Z4": 209,
+    "message_Z5": 218,
+    "message_direction_full": 218,
+    "vs_direction_full": 218,
+    "message_direction_u": 218,
+    "vs_direction_u": 218,
+    "message_direction_raw": 218,
+    "vs_direction_raw": 218,
+    "message_no_raw": 218,
+    "vs_no_raw": 218,
+    "message_no_u": 218,
+    "vs_no_u": 218,
+    "message_adjacent": 218,
+    "vs_adjacent": 214,
+    "message_additive": 218,
+    "vs_additive": 218,
+    "message_rebuild": 218,
+    "vs_rebuild": 0,
+    "message_protocol": 218,
+    "vs_protocol": 218,
+    "message_opposite": 218,
+    "vs_opposite": 209,
+    "message_extra": 218,
+    "vs_extra": 218,
+    "Z3_vs_Z2": 218,
+    "Z4_vs_Z3": 218,
+    "Z2_vs_local": 218,
+    "Z1_vs_local": 182,
+    "edge_Z1": 218,
+    "edge_Z5": 218,
+    "Z1_step": 197,
+    "Z1_pair": 176,
+    "vs_Z1_step": 197,
+    "vs_Z1_pair": 176,
+    "local_step": 197,
+    "local_pair": 176,
+    "vs_local_step": 197,
+    "vs_local_pair": 176,
+    "Z2_step": 197,
+    "Z2_pair": 176,
+    "vs_Z2_step": 197,
+    "vs_Z2_pair": 176,
+    "Z3_step": 197,
+    "Z3_pair": 176,
+    "vs_Z3_step": 197,
+    "vs_Z3_pair": 176,
+    "Z4_step": 197,
+    "Z4_pair": 176,
+    "vs_Z4_step": 190,
+    "vs_Z4_pair": 171,
+    "Z5_step": 197,
+    "Z5_pair": 176,
+    "adjacent_step": 197,
+    "adjacent_pair": 176,
+    "vs_adjacent_step": 196,
+    "vs_adjacent_pair": 176,
+    "direction_full_step": 197,
+    "direction_full_pair": 176,
+    "vs_direction_full_step": 197,
+    "vs_direction_full_pair": 176,
+    "protocol_step": 197,
+    "protocol_pair": 176,
+    "vs_protocol_step": 197,
+    "vs_protocol_pair": 176,
+    "opposite_step": 197,
+    "opposite_pair": 176,
+    "vs_opposite_step": 190,
+    "vs_opposite_pair": 171,
+    "extra_step": 197,
+    "extra_pair": 176,
+    "vs_extra_step": 197,
+    "vs_extra_pair": 176,
+    "cut_step": 197,
+    "cut_pair": 176,
+    "legacy_contain_removed": 219,
+    "h2": 218,
+    "edge_value": 197,
+    "fixed_query": 21,
+    "residual": 21,
+    "scores": 21,
+    "message_diff": 197,
+    "swap_support": 15,
+    "remote_support": 16,
+    "remote_Z2_first": 16,
+    "remote_Z2_step": 16,
+    "remote_Z2_pair": 16,
+    "remote_Z2_message_diff": 16,
+    "remote_Z4_first": 16,
+    "remote_Z4_step": 16,
+    "remote_Z4_pair": 16,
+    "remote_Z4_message_diff": 16,
+    "remote_Z5_first": 16,
+    "remote_Z5_step": 16,
+    "remote_Z5_pair": 16,
+    "remote_Z5_message_diff": 16,
+    "swap_Z2_first": 0,
+    "swap_Z2_step": 0,
+    "swap_Z2_pair": 0,
+    "swap_Z2_message_diff": 0,
+    "swap_Z4_first": 0,
+    "swap_Z4_step": 0,
+    "swap_Z4_pair": 0,
+    "swap_Z4_message_diff": 0,
+    "swap_Z5_first": 15,
+    "swap_Z5_step": 15,
+    "swap_Z5_pair": 15,
+    "swap_Z5_message_diff": 15,
+    "mixed": 218
+  },
+  "model_updates": 0,
+  "validation_reads": 0,
+  "test_reads": 0,
+  "formal_predictions_changed": 0,
+  "formal_training": false,
+  "automatic_training": false
+}
