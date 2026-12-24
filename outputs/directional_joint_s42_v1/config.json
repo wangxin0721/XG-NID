@@ -1,0 +1,97 @@
+{
+  "source_commit": "734f529378ffe895aaf0f98c2f5ae7a7be1ae4ae",
+  "protocol": "26d231a16171ae854765acdd0c368d6bc4f5d50d",
+  "prior_source": "b9c8a74c4aa70f8c911f451201ce93bbd7c672cf",
+  "prior_results": "6cd398bcd60ff2a93e033d7b74269ea077cea407",
+  "prior_receipt_sha256": "5a2f20b8c8288c1954471638b0d7a73e4709164b80ec4182233f8e3c0c5cd7b9",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "seed": 42,
+  "arms": {
+    "M0": null,
+    "M1": "Z1",
+    "M2": "Z2",
+    "M3": "Z4",
+    "M4": "direction_full",
+    "M5": "Z5",
+    "M6": "adjacent",
+    "M7": "local"
+  },
+  "epochs": 150,
+  "batch": 512,
+  "eval_batch": 256,
+  "bootstrap": 2000,
+  "partitions": [
+    "train",
+    "val"
+  ],
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "train_bn": true,
+  "from_scratch": true,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "weight_decay": 0,
+  "loss": "mean NLL",
+  "selection": "maximum validation macro-F1 epochs 1..150, earliest tie",
+  "test_reads": 0,
+  "automatic_followup": false,
+  "inputs": {
+    "train": {
+      "size": 107621,
+      "counts": [
+        19112,
+        4359,
+        13914,
+        18224,
+        19200,
+        11802,
+        19140,
+        1870
+      ],
+      "groups": 107575,
+      "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+      "order": "0aa8870e9ed0ac3289a712330a05af1256c1f8f9d3d180fffa4113793b8cf89b"
+    },
+    "val": {
+      "size": 13446,
+      "counts": [
+        2389,
+        544,
+        1739,
+        2278,
+        2400,
+        1475,
+        2388,
+        233
+      ],
+      "groups": 13444,
+      "cohort": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+      "order": "96f58ce138f8d4a600e16b36e43c297d87334003e7d86b58a487f27fff379ea7"
+    }
+  },
+  "environment": {
+    "torch": "2.3.1+cu118",
+    "cuda": "11.8",
+    "pyg": "2.5.3",
+    "numpy": "1.23.5",
+    "python": "3.9.23",
+    "gpu": "Tesla T4",
+    "deterministic_warn_only": true,
+    "tf32": false
+  },
+  "validation_index_sha256": "bb30fba369f2994325bd67561ef41987b27486a3a915cda0be08b4ba1eec99cb"
+}
