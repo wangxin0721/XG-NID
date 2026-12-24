@@ -32,8 +32,27 @@ def receipt(files, rev, first):
                      sha256={k: sha(files[k]) for k in RESULT}))
 
 
+def training_progress(work):
+    checkpoint = {}
+    try:
+        x = json.loads((work/"checkpoint.json").read_bytes())
+        checkpoint = {k: int(x[k]) for k in ("epoch", "cursor", "updates")}
+        checkpoint["partial_validation_best"] = {
+            k: [int(x["best"][k]["epoch"]), float(x["best"][k]["macro_f1"])]
+            for k in run.ARMS if k in x["best"]}
+    except (OSError, KeyError, TypeError, ValueError):
+        pass
+    return checkpoint
+
+
 def execute(repo, rev):
-    work = repo/"tmp"/(run.OUT+"-"+rev)
+    return publish_run(repo, rev, run, run.train, RESULT, receipt, training_progress)
+
+
+def publish_run(repo, rev, job, compute, result_names, make_receipt, progress):
+    """Share recovery and two-commit publication without sharing a compute entrypoint."""
+    final_names = result_names+[job.RECEIPT]
+    work = repo/"tmp"/(job.OUT+"-"+rev)
     work.mkdir(exist_ok=True, parents=True)
     parent = repo/"outputs"
     parent.mkdir(exist_ok=True)
@@ -42,13 +61,13 @@ def execute(repo, rev):
     marker = work/"state.json"
     if marker.exists():
         state = json.loads(marker.read_bytes())
-        check(state["source_commit"] == rev and re.fullmatch(run.OUT+"(_[a-zA-Z0-9_-]+)?", state["directory"]),
+        check(state["source_commit"] == rev and re.fullmatch(job.OUT+"(_[a-zA-Z0-9_-]+)?", state["directory"]),
               "Output binding")
         out = parent/state["directory"]
     else:
-        out = parent/run.OUT
+        out = parent/job.OUT
         if out.exists() or out.is_symlink():
-            out = Path(tempfile.mkdtemp(prefix=run.OUT+"_", dir=parent))
+            out = Path(tempfile.mkdtemp(prefix=job.OUT+"_", dir=parent))
         else:
             out.mkdir()
         state = dict(source_commit=rev, directory=out.name, ready=None, first=None, final=None, verified=False)
@@ -96,7 +115,7 @@ def execute(repo, rev):
 
     def retry_failure(note):
         name = note.read_text().strip()
-        check(re.fullmatch(run.OUT+"_failed_[a-zA-Z0-9_-]+", name), "Failure path")
+        check(re.fullmatch(job.OUT+"_failed_[a-zA-Z0-9_-]+", name), "Failure path")
         folder = parent/name
         files = public_files(folder, FAIL)
         commit = send(folder, "failure", files)
@@ -111,17 +130,17 @@ def execute(repo, rev):
             retry_failure(note)
         stop()
         if state["ready"] is None:
-            files = run.train(repo, work, rev, stop, mark)
-            check(set(files) == set(RESULT), "Invalid artifact set")
+            files = compute(repo, work, rev, stop, mark)
+            check(set(files) == set(result_names), "Invalid artifact set")
             for name, data in files.items():
                 atomic(out/name, lambda f: f.write(data))
             state["ready"] = {k: sha(data) for k, data in files.items()}
             write(marker, state)
         else:
             mark("reuse_complete_calculation")
-            files = {k: (out/k).read_bytes() for k in RESULT}
+            files = {k: (out/k).read_bytes() for k in result_names}
             check(state["ready"] == {k: sha(data) for k, data in files.items()}, "Ready output drift")
-            run.audit(files, rev)
+            job.audit(files, rev)
         stop()
         if state["first"] is None:
             mark("calculation_upload")
@@ -129,20 +148,20 @@ def execute(repo, rev):
             write(marker, state)
         mark("calculation_readback")
         actual = retry(lambda: readback(repo, state["first"], out.name, files))
-        run.audit(actual, rev)
+        job.audit(actual, rev)
         stop()
-        files[run.RECEIPT] = receipt(actual, rev, state["first"])
+        files[job.RECEIPT] = make_receipt(actual, rev, state["first"])
         if state["final"] is None:
             mark("receipt_upload")
-            atomic(out/run.RECEIPT, lambda f: f.write(files[run.RECEIPT]))
+            atomic(out/job.RECEIPT, lambda f: f.write(files[job.RECEIPT]))
             state["final"] = send(out, stage, files)
             write(marker, state)
         mark("final_readback")
-        check(state["final"] != state["first"] and public_files(out, FINAL) == files, "Local receipt drift")
+        check(state["final"] != state["first"] and public_files(out, final_names) == files, "Local receipt drift")
         final = retry(lambda: readback(repo, state["final"], out.name, files))
-        check(final.pop(run.RECEIPT) == receipt(actual, rev, state["first"]) and final == actual,
+        check(final.pop(job.RECEIPT) == make_receipt(actual, rev, state["first"]) and final == actual,
               "Final GitHub receipt mismatch")
-        run.audit(final, rev)
+        job.audit(final, rev)
         state["verified"] = True
         write(marker, state)
         print(files["report.md"].decode(), flush=True)
@@ -150,19 +169,11 @@ def execute(repo, rev):
     except (Exception, KeyboardInterrupt) as error:
         for sig in handlers:
             signal.signal(sig, signal.SIG_IGN)
-        failed = Path(tempfile.mkdtemp(prefix=run.OUT+"_failed_", dir=parent))
-        checkpoint = {}
-        try:
-            x = json.loads((work/"checkpoint.json").read_bytes())
-            checkpoint = {k: int(x[k]) for k in ("epoch", "cursor", "updates")}
-            checkpoint["partial_validation_best"] = {
-                k: [int(x["best"][k]["epoch"]), float(x["best"][k]["macro_f1"])]
-                for k in run.ARMS if k in x["best"]}
-        except (OSError, KeyError, TypeError, ValueError):
-            pass
+        failed = Path(tempfile.mkdtemp(prefix=job.OUT+"_failed_", dir=parent))
+        checkpoint = progress(work)
         write(failed/"failure.json", dict(stage=stage, error=type(error).__name__, signal=interrupted,
                                          source_commit=rev, passed=False, test_reads=0))
-        write(failed/"config.json", run.protocol(rev))
+        write(failed/"config.json", job.protocol(rev))
         write(failed/"recovery.json", dict(**state, checkpoint=checkpoint,
                                          restart="Relaunch the identical pinned revision on the original host."))
         note = work/(failed.name+".pending")
