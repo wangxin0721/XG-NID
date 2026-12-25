@@ -14,22 +14,23 @@ ARMS = dict(M0=None, M1="Z1", M2="Z2", M3="Z4", M4="direction_full",
 
 
 class JointOrdered(nn.Module):
-    def __init__(self, arm):
+    def __init__(self, arm, seed=42):
         super().__init__()
-        backbone = OperatorClassifier("GAT", seed=42)
+        backbone = OperatorClassifier("GAT", seed=seed)
         self.flow_encoder = backbone.flow_encoder
         self.packet_encoder = backbone.packet_encoder
         self.fusion = backbone.fusion
-        self.packet_pool = QueryPacketPool("flow", 42)
+        self.packet_pool = QueryPacketPool("flow", seed)
         with torch.random.fork_rng(devices=[]):
             self.cross_layer = nn.Linear(128, 64)
         with torch.no_grad():
             self.cross_layer.weight.zero_()
             self.cross_layer.weight[:, 64:].copy_(torch.eye(64))
             self.cross_layer.bias.zero_()
-        self.readout = OrderedTransitionReadout("ordered", 42)
-        self.mode = ARMS[arm]
-        self.message = DirectionalLOO(zero=True, seed=42) if self.mode else None
+        self.readout = OrderedTransitionReadout("ordered", seed)
+        self.random_groups = arm == "R"
+        self.mode = ARMS["M4" if self.random_groups else arm]
+        self.message = DirectionalLOO(zero=True, seed=seed) if self.mode else None
         self.train()
 
     @staticmethod
@@ -48,7 +49,10 @@ class JointOrdered(nn.Module):
         flow = global_mean_pool(self.flow_encoder(batch)["flow"], batch["flow"].batch, size=size)
         h1, h2 = self.depths(self.packet_encoder, batch)
         if self.message is not None:
-            h2 = h2 + self.message(local, self.mode)
+            groups = None
+            if self.random_groups:
+                groups = (batch["packet"].random_group, batch["flow"].random_totals)
+            h2 = h2 + self.message(local, self.mode, grouping=groups)
         first = ordered_mean_pool(h1, local.owner, size)
         second, _ = self.packet_pool(flow, h2, local.owner, size)
         packet = self.cross_layer(torch.cat((first, second), dim=1))

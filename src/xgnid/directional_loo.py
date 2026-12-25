@@ -160,13 +160,19 @@ class DirectionalLOO(nn.Module):
         value = self.output(q+h if additive else q*(1+h))
         return torch.where(exists[:, None], value, 0.)
 
-    def forward(self, t, mode='Z5'):
+    def forward(self, t, mode='Z5', *, grouping=None):
         require(mode in MODES, 'Unknown registered message')
+        # Only the reduction uses the alternative partition. In particular,
+        # the query always sees the recipient's true communication direction.
+        reduction = t
+        if grouping is not None:
+            require(mode == 'direction_full', 'Only inclusive directional grouping may be permuted')
+            reduction = t._replace(d=grouping[0], raw=grouping[1])
         q = self.query_value(t, mode == 'Z1')
         h = torch.zeros_like(q)
         if mode not in ('Z1', 'local'):
             u = self.sender(t.x).tanh()
-            slots = reduce_slots(t, u, directed=mode not in ('Z2', 'Z3', 'Z4'),
+            slots = reduce_slots(reduction, u, directed=mode not in ('Z2', 'Z3', 'Z4'),
                                  remove_u=mode not in ('Z2', 'direction_full', 'direction_raw'),
                                  remove_raw=mode not in ('Z2', 'Z3', 'direction_full', 'direction_u'),
                                  adjacent=mode == 'adjacent', reconstruct=mode == 'rebuild')

@@ -1,4 +1,4 @@
-"""A transaction consists of all eight arms on identical graphs."""
+"""A transaction consists of all paired arms on identical graphs."""
 from pathlib import Path
 import hashlib
 import json
@@ -16,10 +16,10 @@ from xgnid.directional_joint import ARMS, JointOrdered
 EPOCHS, BATCH, EVAL = 150, 512, 256
 
 
-def seed():
-    random.seed(42)
-    np.random.seed(42)
-    torch.manual_seed(42)
+def seed(value=42):
+    random.seed(value)
+    np.random.seed(value)
+    torch.manual_seed(value)
 
 
 def rng():
@@ -156,16 +156,18 @@ def verify_steps(net, opt, updates):
 
 
 class Race:
-    def __init__(self, work, binding, train, val, device, stop, epochs=EPOCHS, batch=BATCH):
+    def __init__(self, work, binding, train, val, device, stop, epochs=EPOCHS, batch=BATCH,
+                 *, seed_value=42, arms=ARMS):
         self.work, self.binding = Path(work), binding
         self.train, self.val, self.device, self.stop = train, val, device, stop
         self.epochs, self.batch = epochs, batch
         self.batches = math.ceil(train.size / batch)
         check(train.size % batch != 1, "Unexpected singleton tail")
         self.marker = self.work/"checkpoint.json"
-        seed()
-        self.gen = torch.Generator().manual_seed(42)
-        self.nets = {k: JointOrdered(k) for k in ARMS}
+        self.seed_value = seed_value
+        seed(seed_value)
+        self.gen = torch.Generator().manual_seed(seed_value)
+        self.nets = {k: JointOrdered(k, seed_value) for k in arms}
         common = {digest({n: v for n, v in m.state_dict().items() if not n.startswith("message.")})
                   for m in self.nets.values()}
         added = {digest(m.message.state_dict()) for m in self.nets.values() if m.message is not None}
@@ -180,9 +182,9 @@ class Race:
         if self.marker.exists():
             self.resume()
         else:
-            self.s = dict(epoch=0, order=None, cursor=0, best={}, history=[], probes={k: [] for k in ARMS},
-                          predictions={k: [] for k in ARMS}, time={k: 0. for k in ARMS},
-                          peak={k: 0 for k in ARMS}, total_loss={k: 0. for k in ARMS})
+            self.s = dict(epoch=0, order=None, cursor=0, best={}, history=[], probes={k: [] for k in self.nets},
+                          predictions={k: [] for k in self.nets}, time={k: 0. for k in self.nets},
+                          peak={k: 0 for k in self.nets}, total_loss={k: 0. for k in self.nets})
             self.validate(0)
             self.save()
 
@@ -235,7 +237,7 @@ class Race:
         check((marker["updates"], marker["epoch"], marker["cursor"]) ==
               (self.updates, self.s["epoch"], self.s["cursor"]), "Recovery marker")
         self.gen.set_state(obj["sampler"])
-        ref = torch.Generator().manual_seed(42)
+        ref = torch.Generator().manual_seed(self.seed_value)
         for j in range(1, self.s["epoch"]+1):
             check(order_sha(torch.randperm(self.train.size, generator=ref)) == self.s["history"][j]["order"],
                   "Previous order drift")
@@ -305,7 +307,7 @@ class Race:
                 indices = s["order"][s["cursor"]:s["cursor"]+self.batch]
                 args, y = self.train.batch(indices, self.device)
                 check(torch.equal(y.cpu(), self.train.v["y"][indices]), "Pairing mismatch")
-                for k in ARMS:
+                for k in self.nets:
                     self.step(k, args, y)
                 s["cursor"] += len(indices)
                 count = math.ceil(s["cursor"]/self.batch)
@@ -329,7 +331,7 @@ class Race:
                 path = self.work/"models"/k/(tag+".pt")
                 atomic(path, lambda f: torch.save(dict(state=state, arm=k, epoch=epoch,
                                                       binding=self.binding), f))
-                new = JointOrdered(k)
+                new = JointOrdered(k, self.seed_value)
                 obj = torch.load(path, map_location="cpu", weights_only=False)
                 new.load_state_dict(obj["state"], strict=True)
                 check(obj["binding"] == self.binding and digest(new.state_dict()) == digest(state)

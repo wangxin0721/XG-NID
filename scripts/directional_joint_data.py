@@ -156,6 +156,9 @@ class Packed:
             base = torch.stack([off[owner] if k == "packet" else owner for k in (rel[0], rel[2])])
             g[rel].edge_index = v[rel, "idx"][select].T + base
             g[rel].edge_attr = v[rel, "val"][select]
+        if "random_group" in v:
+            g["packet"].random_group = v["random_group"][packets]
+            g["flow"].random_totals = v["random_totals"][row]
         g = g.to(device)
         local = Local(v["x"][packets].to(device), g["packet"].batch, v["direction"][packets].to(device),
                       v["ip"][packets].to(device), v["raw"][row].to(device), g["flow"].x, g[PP].edge_index)

@@ -25,7 +25,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def evidence(race, replay, conditions, cost):
+def evidence(race, replay, conditions, cost, *, traces=TRACES):
     s = race.s
     table = io.StringIO()
     np.savetxt(table, np.asarray(conditions), delimiter=",", fmt="%d", header=FIELDS, comments="")
@@ -35,7 +35,7 @@ def evidence(race, replay, conditions, cost):
                                if isinstance(m, torch.nn.BatchNorm1d)] for k, net in race.nets.items()})
     files = {"config.json": dump(race.binding), "ledger.json": dump(s["history"]), "checks.json": dump(checks),
              "validation/rows.csv.gz": gzip.compress(table.getvalue().encode(), mtime=0)}
-    for k, name in TRACES.items():
+    for k, name in traces.items():
         data = torch.stack(s["predictions"][k]).numpy().tobytes()
         files[name] = gzip.compress(data, mtime=0)
     return files
@@ -81,7 +81,7 @@ def paired(y, a, b):
                 wrong_switch=int(((a != y) & (b != y) & (a != b)).sum()))
 
 
-def panels(data, preds):
+def panels(data, preds, *, pairs=PAIRS, extra=None):
     y, _, n, f, d, u, t = data.T
     masks = dict(one=n == 1, two=n == 2, multi=n >= 3, dual_multi=(d == 1) & (n >= 3),
                  one_way=d == 0, empty=f == 0, partial=(f > 0) & (f < n), full=f == n,
@@ -89,6 +89,8 @@ def panels(data, preds):
                  recon_other_multi=(y == 3) & (n >= 3) & (n != 10),
                  unique_packet=u == 1, unique_template=t == 1)
     masks.update({name: y == j for j, name in enumerate(LABELS)})
+    if extra:
+        masks.update(extra)
     out = {}
     for name, mask in masks.items():
         truth = y[mask]
@@ -97,13 +99,14 @@ def panels(data, preds):
             continue
         sub = {k: p[mask] for k, p in preds.items()}
         out[name] = dict(n=len(truth), correct={k: int((v == truth).sum()) for k, v in sub.items()},
-                         pairs={a+"-"+b: paired(truth, sub[a], sub[b]) for a, b in PAIRS})
+                         pairs={a+"-"+b: paired(truth, sub[a], sub[b]) for a, b in pairs})
     return out
 
 
-def recount(files, expected):
+def verify_records(files, expected, *, arms, traces, seed_value):
     cfg, history, checks = (json.loads(files[k]) for k in PRIMARY[:3])
-    check(expected == cfg and list(cfg["arms"].items()) == list(ARMS.items()), "Config or source drift")
+    check(expected == cfg and list(cfg["arms"].items()) == list(arms.items())
+          and list(traces) == list(arms), "Config or source drift")
     epochs, train, val = cfg["epochs"], cfg["inputs"]["train"]["size"], cfg["inputs"]["val"]["size"]
     raw = gzip.decompress(files["validation/rows.csv.gz"])
     check(raw.splitlines()[0] == FIELDS.encode(), "Unexpected validation fields")
@@ -117,18 +120,20 @@ def recount(files, expected):
           list(range(cfg["inputs"]["val"]["groups"])) and len(np.unique(8*group+y)) == len(np.unique(group)),
           "Validation group or condition drift")
     check(sha(data.astype("<i8").tobytes()) == cfg["validation_index_sha256"], "Validation binding")
-    generator = torch.Generator().manual_seed(42)
+    generator = torch.Generator().manual_seed(seed_value)
     batches = math.ceil(train/cfg["batch"])
     counts = checks["initial"]["parameters"]
-    check(all(counts[k]-counts["M0"] == (0 if k == "M0" else 2000) for k in ARMS),
+    check(all(counts[k]-counts["M0"] == (0 if k == "M0" else 2000) for k in arms),
           "Unexpected model parameter counts")
     for j, row in enumerate(history):
         wanted = order_sha(torch.randperm(train, generator=generator)) if j else None
         check(row["updates"] == j*batches and row["epoch"] == j and row["order"] == wanted
-              and set(row["arms"]) == set(ARMS), "Sample order or budget drift")
+              and set(row["arms"]) == set(arms), "Sample order or budget drift")
     selected, preds, zero = {}, {}, None
-    for k, name in TRACES.items():
+    arrays = {}
+    for k, name in traces.items():
         pred = np.frombuffer(gzip.decompress(files[name]), dtype=np.uint8).reshape(epochs+1, val)
+        arrays[k] = pred
         check(pred.max() < 8 and (zero is None or np.array_equal(zero, pred[0])), "Initial prediction drift")
         zero = pred[0]
         all_metrics = []
@@ -157,8 +162,16 @@ def recount(files, expected):
         check(checks["bn_steps"][k] == [epochs*batches]*8 and len(checks["gradients"][k]) == 3,
               "BN or gradient audit")
         verify_paths(k, checks["gradients"][k])
+    return data, selected, preds, arrays
+
+
+def recount(files, expected):
+    data, selected, preds, _ = verify_records(files, expected, arms=ARMS, traces=TRACES, seed_value=42)
+    y, group = data.T[:2]
+    epochs = expected["epochs"]
+    batches = math.ceil(expected["inputs"]["train"]["size"]/expected["batch"])
     gains = differences({k: r["best"]["macro_f1"] for k, r in selected.items()})
-    intervals = bootstrap(y, preds, group, cfg["bootstrap"])
+    intervals = bootstrap(y, preds, group, expected["bootstrap"])
     contrasts = {k: dict(delta_pp=v, group_ci95_pp=intervals[k]) for k, v in gains.items()}
     for a, b in PAIRS:
         contrasts[a+"-"+b].update(paired(y, preds[a], preds[b]))
