@@ -1,0 +1,147 @@
+{
+  "source_commit": "e6550a70d7b95e1a9dbe7abcdf7b4ee8720e4b0a",
+  "protocol": "fb96eef2ef5bd738d966555ebf4ddbf9d9ca4c34",
+  "prior_source": "b54350438e36ea4ffabda84c0115f37115e23c9a",
+  "prior_protocol": "d96ffd0cdbf7b1a374d4bba34b9416e9c7790c6e",
+  "prior_results": "4a4db828e17be33666e76a835bb44b085da1199b",
+  "prior_snapshot": "1e8dd74de0ffc8a9c7a8f33dfd651866c970a694",
+  "prior_receipt_sha256": "f58bf4616111f4236f9b4df476253f9382ae7029a130f60b7233e36ac8d97bfe",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "inputs_sha256": "0bdf5ec78b2a53dea26b8224c29dfa8d4923b6f9f263fa173291a04125bf58bb",
+  "validation_index_sha256": "bb30fba369f2994325bd67561ef41987b27486a3a915cda0be08b4ba1eec99cb",
+  "partitions": [
+    "train",
+    "val"
+  ],
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "arms": {
+    "M0": null,
+    "M2": "Z2",
+    "M4": "direction_full",
+    "R": "permuted_direction_full"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 150,
+  "batch": 512,
+  "eval_batch": 256,
+  "loss": "mean NLL",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0,
+  "eps": 1e-08,
+  "train_bn": true,
+  "from_scratch": true,
+  "selection": "max validation macro-F1 epochs 1..150, earliest tie",
+  "pairs": [
+    "M4-M2",
+    "M4-R",
+    "M4-M0",
+    "R-M2",
+    "M2-M0"
+  ],
+  "tail": 30,
+  "bootstrap": 2000,
+  "group_seed": 42,
+  "control_seed": 2020,
+  "partition_codes": [
+    "same",
+    "complement",
+    "changed"
+  ],
+  "replay_views": [
+    "native",
+    "exchange",
+    "global"
+  ],
+  "test_reads": 0,
+  "automatic_followup": false,
+  "inputs": {
+    "train": {
+      "size": 107621,
+      "counts": [
+        19112,
+        4359,
+        13914,
+        18224,
+        19200,
+        11802,
+        19140,
+        1870
+      ],
+      "groups": 107575,
+      "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+      "order": "0aa8870e9ed0ac3289a712330a05af1256c1f8f9d3d180fffa4113793b8cf89b"
+    },
+    "val": {
+      "size": 13446,
+      "counts": [
+        2389,
+        544,
+        1739,
+        2278,
+        2400,
+        1475,
+        2388,
+        233
+      ],
+      "groups": 13444,
+      "cohort": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+      "order": "96f58ce138f8d4a600e16b36e43c297d87334003e7d86b58a487f27fff379ea7"
+    }
+  },
+  "environment": {
+    "torch": "2.3.1+cu118",
+    "cuda": "11.8",
+    "pyg": "2.5.3",
+    "numpy": "1.23.5",
+    "python": "3.9.23",
+    "gpu": "Tesla T4",
+    "deterministic_warn_only": true,
+    "tf32": false
+  },
+  "preparation_seconds": 1335.5094280779595,
+  "grouping": {
+    "train": {
+      "flows": 107621,
+      "packets": 1170720,
+      "changed_bits": 151928,
+      "eligible": 24466,
+      "identical": 73531,
+      "complement": 12135,
+      "changed": 21955,
+      "flags_sha256": "edb7c751ad3a172bc66a578217ab6cf234d359a81b2e7ecfc6de26a921069e55",
+      "grouping_sha256": "0540ba89885fd660571934ab812ef8fdb089debc24a20a42d567238e6e1664af",
+      "totals_sha256": "f0a9ff87d3c6b4158a7f3eb61abd0495fbc6f57d8391c56b7fa2fff0a4f3d32a"
+    },
+    "val": {
+      "flows": 13446,
+      "packets": 147485,
+      "changed_bits": 19328,
+      "eligible": 3084,
+      "identical": 9162,
+      "complement": 1507,
+      "changed": 2777,
+      "flags_sha256": "8861dbf91f25837ee60b21910cb4dc8894e1f9a728ea001cc4b5e99b77c3209b",
+      "grouping_sha256": "016df1ca273c23c5fcb1e2f75112c6836eeb7d90ac715234435076638187ab2c",
+      "totals_sha256": "c787668a3952d4bbf63f008898257eea4c6aacef7354fa0eef984d085c7ec7c7"
+    }
+  }
+}
