@@ -157,7 +157,7 @@ def verify_steps(net, opt, updates):
 
 class Race:
     def __init__(self, work, binding, train, val, device, stop, epochs=EPOCHS, batch=BATCH,
-                 *, seed_value=42, arms=ARMS):
+                 *, seed_value=42, arms=ARMS, model_factory=JointOrdered):
         self.work, self.binding = Path(work), binding
         self.train, self.val, self.device, self.stop = train, val, device, stop
         self.epochs, self.batch = epochs, batch
@@ -167,7 +167,8 @@ class Race:
         self.seed_value = seed_value
         seed(seed_value)
         self.gen = torch.Generator().manual_seed(seed_value)
-        self.nets = {k: JointOrdered(k, seed_value) for k in arms}
+        self.model_factory = model_factory
+        self.nets = {k: self.model_factory(k, seed_value) for k in arms}
         common = {digest({n: v for n, v in m.state_dict().items() if not n.startswith("message.")})
                   for m in self.nets.values()}
         added = {digest(m.message.state_dict()) for m in self.nets.values() if m.message is not None}
@@ -331,7 +332,7 @@ class Race:
                 path = self.work/"models"/k/(tag+".pt")
                 atomic(path, lambda f: torch.save(dict(state=state, arm=k, epoch=epoch,
                                                       binding=self.binding), f))
-                new = JointOrdered(k, self.seed_value)
+                new = self.model_factory(k, self.seed_value)
                 obj = torch.load(path, map_location="cpu", weights_only=False)
                 new.load_state_dict(obj["state"], strict=True)
                 check(obj["binding"] == self.binding and digest(new.state_dict()) == digest(state)

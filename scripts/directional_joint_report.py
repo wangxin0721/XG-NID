@@ -103,7 +103,7 @@ def panels(data, preds, *, pairs=PAIRS, extra=None):
     return out
 
 
-def verify_records(files, expected, *, arms, traces, seed_value):
+def verify_records(files, expected, *, arms, traces, seed_value, parameter_counts=None):
     cfg, history, checks = (json.loads(files[k]) for k in PRIMARY[:3])
     check(expected == cfg and list(cfg["arms"].items()) == list(arms.items())
           and list(traces) == list(arms), "Config or source drift")
@@ -123,8 +123,9 @@ def verify_records(files, expected, *, arms, traces, seed_value):
     generator = torch.Generator().manual_seed(seed_value)
     batches = math.ceil(train/cfg["batch"])
     counts = checks["initial"]["parameters"]
-    check(all(counts[k]-counts["M0"] == (0 if k == "M0" else 2000) for k in arms),
-          "Unexpected model parameter counts")
+    if parameter_counts is None:
+        parameter_counts = {k: counts["M0"] + (0 if k == "M0" else 2000) for k in arms}
+    check(counts == parameter_counts, "Unexpected model parameter counts")
     for j, row in enumerate(history):
         wanted = order_sha(torch.randperm(train, generator=generator)) if j else None
         check(row["updates"] == j*batches and row["epoch"] == j and row["order"] == wanted

@@ -44,15 +44,18 @@ class JointOrdered(nn.Module):
         two = enc._apply_nodewise_ops(two, enc.bns2, enc.relus2)
         return one["packet"], two["packet"]
 
+    def packet_message(self, batch, local, edges):
+        groups = None
+        if self.random_groups:
+            groups = (batch["packet"].random_group, batch["flow"].random_totals)
+        return self.message(local, self.mode, grouping=groups)
+
     def forward(self, batch, local, edges):
         size = batch.num_graphs
         flow = global_mean_pool(self.flow_encoder(batch)["flow"], batch["flow"].batch, size=size)
         h1, h2 = self.depths(self.packet_encoder, batch)
         if self.message is not None:
-            groups = None
-            if self.random_groups:
-                groups = (batch["packet"].random_group, batch["flow"].random_totals)
-            h2 = h2 + self.message(local, self.mode, grouping=groups)
+            h2 = h2 + self.packet_message(batch, local, edges)
         first = ordered_mean_pool(h1, local.owner, size)
         second, _ = self.packet_pool(flow, h2, local.owner, size)
         packet = self.cross_layer(torch.cat((first, second), dim=1))

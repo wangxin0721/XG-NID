@@ -40,14 +40,14 @@ def masks(rows, flags):
                 benign20=(y == 0) & (size == 20), bidirectional_two=(dual == 1) & (size == 2))
 
 
-def stability(rows, history, traces, tail):
+def stability(rows, history, traces, tail, *, arms=ARMS, pairs=PAIRS):
     """Each transition in the window ends at a window epoch, including its first."""
     check(2 <= tail <= len(history)-1, "Tail span")
     y, _, n = rows.T[:3]
     benign20 = (y == 0) & (n == 20)
     rates, result = {}, {}
     start = len(history)-tail
-    for arm in ARMS:
+    for arm in arms:
         pred = traces[arm]
         log = [v["arms"][arm] for v in history]
         f = 100*np.array([entry["macro_f1"] for entry in log])
@@ -67,7 +67,7 @@ def stability(rows, history, traces, tail):
                            peak_benign20_to_spoofing=int(errors[start:].max()),
                            peak_error_epoch=start+int(errors[start:].argmax()) if benign20.any() else None)
     contrasts = {}
-    for a, b in PAIRS:
+    for a, b in pairs:
         gain = rates[a]-rates[b]
         contrasts[a+"-"+b] = dict(mean_pp=float(gain.mean()), wins=int((gain > 0).sum()),
                                    losses=int((gain < 0).sum()), ties=int((gain == 0).sum()))
