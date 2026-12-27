@@ -1,0 +1,158 @@
+{
+  "source_commit": "d67f09218546805a8c201ab7a8de06e22382c3af",
+  "protocol": "ea72ec40057a4cf0572b355b07ec3b2638cbb433",
+  "prior_source": "e6550a70d7b95e1a9dbe7abcdf7b4ee8720e4b0a",
+  "prior_protocol": "fb96eef2ef5bd738d966555ebf4ddbf9d9ca4c34",
+  "prior_snapshot": "d80e741a7831e2c8e96ed5a6f3ddd54f593c57ef",
+  "prior_results": "721a015ff82880f33504b9b4e1e1c6abbe4b238a",
+  "prior_receipt_sha256": "98ed1932e5cfafc366d56072a584eb304fced7cba67d3cda19bf1bf7c607689a",
+  "validation_index_sha256": "bb30fba369f2994325bd67561ef41987b27486a3a915cda0be08b4ba1eec99cb",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "arms": [
+    "M0",
+    "M2",
+    "M4",
+    "R"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "endpoints": [
+    "best",
+    "last"
+  ],
+  "best": {
+    "42": [
+      65,
+      117,
+      101,
+      127
+    ],
+    "43": [
+      144,
+      147,
+      107,
+      105
+    ],
+    "44": [
+      150,
+      150,
+      137,
+      132
+    ]
+  },
+  "last": 150,
+  "eval_batch": 256,
+  "graph_partitions": [
+    "val"
+  ],
+  "rows": 13446,
+  "groups": 13444,
+  "updates": 0,
+  "test_reads": 0,
+  "automatic_followup": false,
+  "pairs": [
+    "M4-M2",
+    "M4-R",
+    "M4-M0",
+    "M4-swap",
+    "M4-global",
+    "R-true",
+    "M4-free",
+    "M4-keep"
+  ],
+  "intervals": [
+    "M4-M2",
+    "M4-R",
+    "M4-free",
+    "M4-keep"
+  ],
+  "group_seed": 42,
+  "bootstrap": 2000,
+  "sparse_groups_below": 30,
+  "length": [
+    "1",
+    "2",
+    "3-9",
+    "10",
+    "11-19",
+    "20"
+  ],
+  "direction": [
+    "one_way",
+    "one_switch",
+    "repeated_switch"
+  ],
+  "payload": [
+    "empty",
+    "partial_0",
+    "partial_1",
+    "partial_both",
+    "full"
+  ],
+  "draw_seeds": [
+    2100,
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107
+  ],
+  "threshold": 1e-07,
+  "intervention_columns": [
+    "free",
+    "keep"
+  ],
+  "response_order": [
+    "free",
+    "keep"
+  ],
+  "prediction_columns": [
+    "M0",
+    "M2",
+    "M4",
+    "R",
+    "free0",
+    "free1",
+    "free2",
+    "free3",
+    "free4",
+    "free5",
+    "free6",
+    "free7",
+    "keep0",
+    "keep1",
+    "keep2",
+    "keep3",
+    "keep4",
+    "keep5",
+    "keep6",
+    "keep7"
+  ],
+  "environment": {
+    "torch": "2.3.1+cu118",
+    "cuda": "11.8",
+    "pyg": "2.5.3",
+    "numpy": "1.23.5",
+    "python": "3.9.23",
+    "gpu": "Tesla T4",
+    "deterministic_warn_only": true,
+    "tf32": false
+  },
+  "plan_sha256": "fa2cfec29f6e9dbc0932f0f6a86e4c55fd8bf5b4cadbc6356bebcdcf5b2169be"
+}
