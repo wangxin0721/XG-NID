@@ -1,0 +1,184 @@
+{
+  "source_commit": "a2fb56df7e369a5258ced1546ea1752aac516496",
+  "protocol": "40db18b0ec46ad07f41a90e51c6f83dd4898a7e1",
+  "prior_source": "b00143c82f61999409583ddbe853cdae3fb07baa",
+  "prior_protocol": "7a20cfd245b5152563e90a1539047fc9933752f8",
+  "prior_results": "192aaadd496bbde759ac4b1a770217b123812756",
+  "prior_snapshot": "70aee8adf8aaa98684a2891e4b01175ae7118dd1",
+  "prior_receipt_sha256": "6db6e62462aea3dfc7eb7b71f96d60775d573e8fa61ae64bf8e2e3c6d4cc887a",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "inputs_sha256": "0bdf5ec78b2a53dea26b8224c29dfa8d4923b6f9f263fa173291a04125bf58bb",
+  "validation_index_sha256": "bb30fba369f2994325bd67561ef41987b27486a3a915cda0be08b4ba1eec99cb",
+  "partitions": [
+    "train",
+    "val"
+  ],
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "arms": {
+    "M2": "global",
+    "A": "linear",
+    "O": "unprojected",
+    "F": "pooled_margins",
+    "B": "stratified",
+    "B10": "stratified_x10"
+  },
+  "gains": {
+    "M2": 0,
+    "A": 1,
+    "O": 1,
+    "F": 1,
+    "B": 1,
+    "B10": 10
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 150,
+  "batch": 512,
+  "eval_batch": 256,
+  "loss": "mean NLL",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0,
+  "eps": 1e-08,
+  "train_bn": true,
+  "from_scratch": true,
+  "selection": "max validation macro-F1 epochs 1..150, earliest tie",
+  "pairs": [
+    "B-M2",
+    "B-A",
+    "B-O",
+    "B-F",
+    "A-M2",
+    "O-M2",
+    "F-M2",
+    "B10-B",
+    "B10-M2"
+  ],
+  "primary": "B",
+  "tail": 30,
+  "bootstrap": 2000,
+  "group_seed": 42,
+  "support_columns": [
+    "partial_both",
+    "A",
+    "O",
+    "F",
+    "B"
+  ],
+  "threshold": 1e-07,
+  "replay_views": {
+    "A": [
+      "A",
+      "M2"
+    ],
+    "O": [
+      "O",
+      "M2"
+    ],
+    "F": [
+      "F",
+      "M2"
+    ],
+    "B": [
+      "B",
+      "M2",
+      "O",
+      "F"
+    ],
+    "B10": [
+      "B10",
+      "M2",
+      "B"
+    ]
+  },
+  "test_reads": 0,
+  "automatic_followup": false,
+  "inputs": {
+    "train": {
+      "size": 107621,
+      "counts": [
+        19112,
+        4359,
+        13914,
+        18224,
+        19200,
+        11802,
+        19140,
+        1870
+      ],
+      "groups": 107575,
+      "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+      "order": "0aa8870e9ed0ac3289a712330a05af1256c1f8f9d3d180fffa4113793b8cf89b"
+    },
+    "val": {
+      "size": 13446,
+      "counts": [
+        2389,
+        544,
+        1739,
+        2278,
+        2400,
+        1475,
+        2388,
+        233
+      ],
+      "groups": 13444,
+      "cohort": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+      "order": "96f58ce138f8d4a600e16b36e43c297d87334003e7d86b58a487f27fff379ea7"
+    }
+  },
+  "environment": {
+    "torch": "2.3.1+cu118",
+    "cuda": "11.8",
+    "pyg": "2.5.3",
+    "numpy": "1.23.5",
+    "python": "3.9.23",
+    "gpu": "Tesla T4",
+    "deterministic_warn_only": true,
+    "tf32": false
+  },
+  "preparation_seconds": 1523.2188050199766,
+  "support": {
+    "train": {
+      "flows": 107621,
+      "packets": 1170720,
+      "sha256": "8eecec9d13b369051a362d557f162cc9b95d8c24f4ae0698a08518e8b287d5c9",
+      "counts": {
+        "partial_both": 10830,
+        "A": 18082,
+        "O": 9780,
+        "F": 9350,
+        "B": 8550
+      }
+    },
+    "val": {
+      "flows": 13446,
+      "packets": 147485,
+      "sha256": "43becfdd5dcf54c57d99458d64555c25589b0a8c6960848db24fb09d75766c76",
+      "counts": {
+        "partial_both": 1347,
+        "A": 2268,
+        "O": 1268,
+        "F": 1183,
+        "B": 1080
+      }
+    }
+  }
+}
