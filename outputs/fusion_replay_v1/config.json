@@ -1,0 +1,81 @@
+{
+  "source_commit": "b8c0a1a03b49cba391ec79e02c98e1efd92003f9",
+  "protocol": "09013fdb6caf27ee8c73aeed18a6249ebc25d34e",
+  "prior_source": "3555c8886fd99c35f2e35ee1b4f38ac3ee1ac8f3",
+  "prior_protocol": "440ae29c0704112ee1569793b10e87925432eb3f",
+  "prior_results": "ed231f0db360593e90ddb3422ce3a051fcbf8bc4",
+  "prior_snapshot": "a295cfcfdbcb7a630641935b96f85615c99663a1",
+  "prior_receipt_sha256": "e2c03d57634f05ac868a9b939a143803a55a4045b28cf4dd9909a72b563beb60",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "validation_index_sha256": "bb30fba369f2994325bd67561ef41987b27486a3a915cda0be08b4ba1eec99cb",
+  "partitions": [
+    "val"
+  ],
+  "validation": 13446,
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "weights": [
+    "Row",
+    "Pair"
+  ],
+  "endpoints": {
+    "last": 40,
+    "best": 34
+  },
+  "seed": 42,
+  "batch": 256,
+  "views": [
+    "row",
+    "pair",
+    "flow",
+    "packet",
+    "equal",
+    "flat_row",
+    "flat_pair",
+    "off",
+    "single_row",
+    "single_pair",
+    "roll_row",
+    "roll_pair",
+    "donor_row",
+    "donor_pair",
+    "add_row",
+    "add_pair"
+  ],
+  "stats": [
+    "tv_f",
+    "tv_p",
+    "removed_f",
+    "removed_p",
+    "row_norm",
+    "pair_norm",
+    "cosine",
+    "write_change",
+    "single_change",
+    "roll_change",
+    "identity_error"
+  ],
+  "tail": [
+    31,
+    40
+  ],
+  "norm_floor": 1e-08,
+  "sparse_below": 30,
+  "overlap_min": 20,
+  "low_margin": 0.1,
+  "bootstrap": 2000,
+  "bootstrap_seed": 42,
+  "model_updates": 0,
+  "train_graph_reads": 0,
+  "test_reads": 0,
+  "automatic_followup": false
+}
