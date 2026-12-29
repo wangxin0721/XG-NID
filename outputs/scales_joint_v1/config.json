@@ -1,0 +1,211 @@
+{
+  "source_commit": "ffd202b94e018f389e64dfdf8fd4718d95e902b6",
+  "protocol": "0c74ffc5f0887aa8759d20ef91a33171a9ec8324",
+  "prior_source": "18e009548b892c25974b6ce9fab2aef31e2dce64",
+  "prior_protocol": "22cec82a5da7a36176ad07693b26b120a303a747",
+  "prior_results": "f7c2254526355017cee8d331fc24319ee4ccaf91",
+  "prior_snapshot": "82f8377be90f130f744930b315de3d95905e8e44",
+  "prior_receipt_sha256": "da05eb9b71c82e6f355be90d16d0d5ad61e3a5f65008d66fa5d8315f54c78070",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "inputs_sha256": "0bdf5ec78b2a53dea26b8224c29dfa8d4923b6f9f263fa173291a04125bf58bb",
+  "validation_index_sha256": "bb30fba369f2994325bd67561ef41987b27486a3a915cda0be08b4ba1eec99cb",
+  "partitions": [
+    "train",
+    "val"
+  ],
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "arms": {
+    "M2": "global",
+    "U2": "ordinary_12",
+    "S1": "local",
+    "S2": "mixed_difference_12",
+    "S3": "mixed_difference_123"
+  },
+  "depths": {
+    "M2": 0,
+    "U2": 2,
+    "S1": 1,
+    "S2": 2,
+    "S3": 3
+  },
+  "added_parameters": 0,
+  "ramp_epochs": 1,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 150,
+  "batch": 512,
+  "eval_batch": 256,
+  "loss": "mean NLL",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0,
+  "eps": 1e-08,
+  "train_bn": true,
+  "from_scratch": true,
+  "selection": "max validation macro-F1 epochs 1..150, earliest tie",
+  "pairs": [
+    "S2-S1",
+    "S2-U2",
+    "S2-M2",
+    "S3-S2",
+    "S3-M2",
+    "U2-S1",
+    "S1-M2",
+    "U2-M2"
+  ],
+  "primary": "S2",
+  "tail": 30,
+  "bootstrap": 2000,
+  "group_seed": 42,
+  "support_columns": [
+    "p1",
+    "p2",
+    "p3",
+    "full2",
+    "full3",
+    "mixed2",
+    "mixed3",
+    "layout",
+    "template",
+    "donor",
+    "swap"
+  ],
+  "peak_columns": [
+    "M2",
+    "L",
+    "P",
+    "ordinary_L",
+    "ordinary_P",
+    "unmatched_norm"
+  ],
+  "threshold": 1e-07,
+  "replay_views": {
+    "U2": [
+      "U2",
+      "S1",
+      "S2"
+    ],
+    "S1": [
+      "S1",
+      "M2"
+    ],
+    "S2": [
+      "S2",
+      "S1",
+      "U2",
+      "no_L",
+      "no_P",
+      "no_mixed",
+      "norm_U",
+      "donor",
+      "swap"
+    ],
+    "S3": [
+      "S3",
+      "S2",
+      "U_top",
+      "no_L",
+      "no_P",
+      "no_mixed",
+      "norm_U",
+      "donor",
+      "swap",
+      "U3",
+      "x10"
+    ]
+  },
+  "test_reads": 0,
+  "automatic_followup": false,
+  "inputs": {
+    "train": {
+      "size": 107621,
+      "counts": [
+        19112,
+        4359,
+        13914,
+        18224,
+        19200,
+        11802,
+        19140,
+        1870
+      ],
+      "groups": 107575,
+      "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+      "order": "0aa8870e9ed0ac3289a712330a05af1256c1f8f9d3d180fffa4113793b8cf89b"
+    },
+    "val": {
+      "size": 13446,
+      "counts": [
+        2389,
+        544,
+        1739,
+        2278,
+        2400,
+        1475,
+        2388,
+        233
+      ],
+      "groups": 13444,
+      "cohort": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+      "order": "96f58ce138f8d4a600e16b36e43c297d87334003e7d86b58a487f27fff379ea7"
+    }
+  },
+  "environment": {
+    "torch": "2.3.1+cu118",
+    "cuda": "11.8",
+    "pyg": "2.5.3",
+    "numpy": "1.23.5",
+    "python": "3.9.23",
+    "gpu": "Tesla T4",
+    "deterministic_warn_only": true,
+    "tf32": false
+  },
+  "preparation_seconds": 397.0460210610181,
+  "support": {
+    "train": {
+      "flows": 107621,
+      "packets": 1170720,
+      "sha256": "cddd21976df6ee84ee0dd55717cd140d3170b1810a19fb9ab6a8e446ea919dde",
+      "counts": {
+        "p1": 60222,
+        "p2": 54312,
+        "p3": 42478,
+        "full2": 47946,
+        "full3": 31097,
+        "mixed2": 17897,
+        "mixed3": 17817
+      }
+    },
+    "val": {
+      "flows": 13446,
+      "packets": 147485,
+      "sha256": "c393005706fa29437005fe52c49d0b4ba425365837ba8178de3b1bb6ce5a688a",
+      "counts": {
+        "p1": 7542,
+        "p2": 6796,
+        "p3": 5356,
+        "full2": 6011,
+        "full3": 3986,
+        "mixed2": 2238,
+        "mixed3": 2226
+      }
+    }
+  }
+}
