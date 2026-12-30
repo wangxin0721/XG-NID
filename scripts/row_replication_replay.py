@@ -22,7 +22,7 @@ NORM = ("write","four_corner","sum_four_norms")
 
 
 @torch.no_grad()
-def compare(head, inputs, donor):
+def compare(head, inputs, donor, *, view_names=VIEWS):
     f, p, gate, z = inputs
     fd, pd = donor
     mode = head.arm
@@ -33,20 +33,20 @@ def compare(head, inputs, donor):
     ii, ij, ji, jj = write(f,p), write(f,pd), write(fd,p), write(fd,pd)
     additive = ij+(ji-jj)
     views = [ii, torch.zeros_like(ii), ij, ji, jj, additive]
-    if mode in ("Row","Pair"):
-        views.append(head.residual(f, p, gate, VIEWS[mode][-1]))
+    if len(view_names[mode]) > len(BASE):
+        views.append(head.residual(f, p, gate, view_names[mode][-1]))
     norms = torch.stack((ii.norm(dim=1), (ii-additive).norm(dim=1),
                          sum(x.norm(dim=1) for x in (ii,ij,ji,jj))), 1)
     return torch.stack([head.classify(z+x) for x in views], 1), norms
 
 
 @torch.no_grad()
-def export(race, fresh, refs, table):
+def export(race, fresh, refs, table, *, parts=PARTS, view_names=VIEWS):
     """Keep frozen evidence separate from the optimizer, and never retain donor representations."""
     device = race.device
     donor = torch.as_tensor(table[:,-2].copy(), device=device, dtype=torch.long)
     files = {}
-    for (tag,k), paths in PARTS.items():
+    for (tag,k), paths in parts.items():
         race.stop()
         ref = refs[k][tag]
         obj = torch.load(race.work/"models"/k/(tag+".pt"), map_location="cpu", weights_only=True)
@@ -62,23 +62,24 @@ def export(race, fresh, refs, table):
         for start in range(0, fresh.size, original.EVAL):
             race.stop()
             sl = slice(start, start+original.EVAL)
-            scores, norm = compare(net.fusion, [x[sl] for x in inputs], [x[donor[sl]] for x in inputs[:2]])
+            scores, norm = compare(net.fusion, [x[sl] for x in inputs], [x[donor[sl]] for x in inputs[:2]],
+                                   view_names=view_names)
             check(torch.equal(native[sl],scores[:,0]) and torch.isfinite(scores).all()
                   and torch.isfinite(norm).all(), "Frozen native scores or intervention drift")
             chunks.append((scores.cpu(),norm.cpu()))
         frozen(net, ref)
-        s, d = (torch.cat(parts).numpy() for parts in zip(*chunks))
+        s, d = (torch.cat(column).numpy() for column in zip(*chunks))
         check(sha(s[:,0].argmax(1).astype("u1").tobytes())==ref["predictions_sha256"], "Frozen trace")
         for path, ids in zip(paths, np.array_split(np.arange(fresh.size),len(paths))):
             files[path] = pack(dict(scores=s[ids],norm=d[ids]))
     return files
 
 
-def read(files, tag, k, rows, table, native, expected_nll):
-    paths = PARTS[tag,k]
+def read(files, tag, k, rows, table, native, expected_nll, *, parts=PARTS, view_names=VIEWS):
+    paths = parts[tag,k]
     parts = [unpack(files[name]) for name in paths]
     for ids, part in zip(np.array_split(np.arange(len(rows)),len(paths)),parts):
-        check(set(part)=={"scores","norm"} and part["scores"].shape==(len(ids),len(VIEWS[k]),8)
+        check(set(part)=={"scores","norm"} and part["scores"].shape==(len(ids),len(view_names[k]),8)
               and part["norm"].shape==(len(ids),3)
               and all(v.dtype==np.float32 and np.isfinite(v).all() for v in part.values()),
               "Frozen evidence schema")

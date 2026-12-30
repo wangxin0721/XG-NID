@@ -6,7 +6,7 @@ from directional_replication_stats import ci, draws, stability
 from dpti_replay import check
 from fusion_replay_history import movements
 from paired_fusion_stats import stratified
-from row_replication_replay import ARMS, PAIRS, SEEDS, TAGS, VIEWS, read
+from row_replication_replay import ARMS, PAIRS, PARTS, SEEDS, TAGS, VIEWS, read
 from scales_joint_stats import dispersion, lengths, LENGTHS
 from scales_joint_support import masks
 
@@ -14,10 +14,10 @@ CONTROLS = ("Add","M2","Pair")
 USAGE = ("off","ij","ji","additive")
 
 
-def tail_statistics(rows, ledger, traces, span):
-    result = stability(rows, ledger, traces, span, arms=ARMS, pairs=PAIRS)
+def tail_statistics(rows, ledger, traces, span, *, arms=ARMS, pairs=PAIRS, candidate="Row", controls=CONTROLS):
+    result = stability(rows, ledger, traces, span, arms=arms, pairs=pairs)
     y, _, n = rows.T[:3]
-    for k in ARMS:
+    for k in arms:
         slab = traces[k][-span-1:]
         cms = np.array([matrix(y,p) for p in slab[1:]])
         classes = np.array([metrics(cm)["f1"] for cm in cms])*100
@@ -30,17 +30,17 @@ def tail_statistics(rows, ledger, traces, span):
             web_recon=cms[:,1,3].tolist(), recon_web=cms[:,3,1].tolist(),
             benign_spoof=cms[:,0,2].tolist(), spoof_benign=cms[:,2,0].tolist(),
             brute_errors=(cms[:,7].sum(1)-cms[:,7,7]).tolist())
-    for k in CONTROLS:
-        parts = [lengths(y,n,p,q) for p,q in zip(traces["Row"][-span:],traces[k][-span:])]
+    for k in controls:
+        parts = [lengths(y,n,p,q) for p,q in zip(traces[candidate][-span:],traces[k][-span:])]
         means = {key:float(np.mean([v[key] for v in parts])) for key in LENGTHS[:3]}
-        contrast = result["contrasts"]["Row-"+k]
+        contrast = result["contrasts"][candidate+"-"+k]
         check(abs(sum(means.values())-contrast["mean_pp"])<1.e-9, "Tail length identity")
         contrast["lengths"] = means
     return result
 
 
-def frozen(files, tag, k, rows, table, pred, expected_nll):
-    p, lp, norms, dp = read(files, tag, k, rows, table, pred, expected_nll)
+def frozen(files, tag, k, rows, table, pred, expected_nll, *, parts=PARTS, view_names=VIEWS):
+    p, lp, norms, dp = read(files, tag, k, rows, table, pred, expected_nll, parts=parts, view_names=view_names)
     if k=="M2":
         return dict(verified=True)
     y, n = rows[:,0], rows[:,2]
@@ -49,7 +49,7 @@ def frozen(files, tag, k, rows, table, pred, expected_nll):
     matches = dict(matched=matched, unique=matched&sub["unique_template"],
                    other=matched&sub["other"], twenty=matched&(n==20))
     views, gains = {}, {}
-    for j,name in enumerate(VIEWS[k][1:],1):
+    for j,name in enumerate(view_names[k][1:],1):
         delta = gains[name] = lp[:,0]-lp[:,j]
         use = matched if name in ("ij","ji","jj","additive") else n>0
         if not use.any():
@@ -74,24 +74,32 @@ def frozen(files, tag, k, rows, table, pred, expected_nll):
     return dict(views=views, strata=strata, mean_write=float(norms[:,0].mean()))
 
 
-def endpoint(files, tag, rows, table, pred, selected):
+def paired_endpoint(files, tag, rows, table, pred, selected, *, arms, pairs, parts, view_names):
     y, _, n = rows.T[:3]
     contrasts = {}
-    for a,b in PAIRS:
+    for a,b in pairs:
         x,z = selected[a][tag], selected[b][tag]
         contrasts[a+"-"+b] = dict(delta_pp=100*(x["macro_f1"]-z["macro_f1"]),
             nll_gain=z["val_nll"]-x["val_nll"], **paired(y,pred[a],pred[b]),
             **lengths(y,n,pred[a],pred[b]))
     extra = {k:v for k,v in masks(rows,table).items() if k in
              ("ten","twenty","other","dual","two_payload","two_empty","donor","mixed_layout","matched_other")}
-    replay = {k:frozen(files,tag,k,rows,table,pred[k],selected[k][tag]["val_nll"]) for k in ARMS}
+    replay = {k:frozen(files,tag,k,rows,table,pred[k],selected[k][tag]["val_nll"],
+                       parts=parts, view_names=view_names) for k in arms}
+    return dict(contrasts=contrasts, subgroups=panels(rows,pred,pairs=pairs,extra=extra), frozen=replay)
+
+
+def endpoint(files, tag, rows, table, pred, selected):
+    result = paired_endpoint(files, tag, rows, table, pred, selected, arms=ARMS, pairs=PAIRS,
+                             parts=PARTS, view_names=VIEWS)
+    replay = result["frozen"]
     # Both effects are expressed as Row minus Pair with the host model fixed.
     on_row = replay["Row"]["views"]["Pair"]["nll_gain"]
     on_pair = -replay["Pair"]["views"]["Row"]["nll_gain"]
     op = (on_row+on_pair)/2
-    return dict(contrasts=contrasts, subgroups=panels(rows,pred,pairs=PAIRS,extra=extra), frozen=replay,
-                row_minus_pair=dict(on_row=on_row, on_pair=on_pair, operator=op,
-                                    weights=contrasts["Row-Pair"]["nll_gain"]-op))
+    result["row_minus_pair"] = dict(on_row=on_row, on_pair=on_pair, operator=op,
+                                    weights=result["contrasts"]["Row-Pair"]["nll_gain"]-op)
+    return result
 
 
 def describe(values):
@@ -99,28 +107,28 @@ def describe(values):
     return dict(**dispersion(values), values=values, fresh_mean_pp=float(np.mean(values[1:])))
 
 
-def combine(rows, runs, predictions, reps):
+def combine(rows, runs, predictions, reps, *, seeds=SEEDS, pairs=PAIRS, describe_scores=describe):
     # Resample one validation cohort. Take paired differences before averaging seeds.
     sims = draws(rows, predictions, reps)
-    all_runs = [runs[str(s)] for s in SEEDS]
+    all_runs = [runs[str(s)] for s in seeds]
     combined = {}
     for tag in TAGS:
         result = combined[tag] = {}
-        for a,b in PAIRS:
+        for a,b in pairs:
             key = a+"-"+b
             records = [r["endpoints"][tag]["contrasts"][key] for r in all_runs]
-            deltas = [sims[s,tag,a]-sims[s,tag,b] for s in SEEDS]
+            deltas = [sims[s,tag,a]-sims[s,tag,b] for s in seeds]
             for record,samples in zip(records,deltas):
                 record["group_ci95_pp"] = ci(samples)
-            out = describe([r["delta_pp"] for r in records])
+            out = describe_scores([r["delta_pp"] for r in records])
             out["group_ci95_pp"] = ci(np.mean(deltas,axis=0))
             out["nll_gain"] = float(np.mean([r["nll_gain"] for r in records]))
             for field in LENGTHS:
                 x = [v[field] for v in records]
                 out[field] = None if None in x else float(np.mean(x))
             result[key] = out
-    combined["tail"] = {a+"-"+b:describe([r["tail"]["contrasts"][a+"-"+b]["mean_pp"] for r in all_runs])
-                        for a,b in PAIRS}
+    combined["tail"] = {a+"-"+b:describe_scores([r["tail"]["contrasts"][a+"-"+b]["mean_pp"] for r in all_runs])
+                        for a,b in pairs}
     return combined
 
 

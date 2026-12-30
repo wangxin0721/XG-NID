@@ -76,7 +76,10 @@ def upstream(repo):
 
 
 def verify_config(cfg, rev):
-    lock = protocol(rev)
+    verify_setup(cfg, protocol(rev))
+
+
+def verify_setup(cfg, lock):
     check(set(cfg) == set(lock) | {"inputs", "environment", "support", "preparation_seconds"}
           and all(cfg[k] == v for k, v in lock.items())
           and sha(json.dumps(cfg["inputs"], sort_keys=True).encode()) == INPUT_BINDING
@@ -141,6 +144,12 @@ def paired_runs(work, cfg, train, val, conditions, plan, fresh_validation, devic
 def compute(repo, work, rev, stop, mark):
     mark("verify_frozen_replay_receipt")
     upstream(repo)
+    inputs = prepare_joint(repo, work, rev, stop, mark, protocol, verify_config)
+    return paired_runs(work, *inputs, stop, mark)
+
+
+def prepare_joint(repo, work, rev, stop, mark, make_protocol, verify):
+    """Bind a caller's fixed protocol to the same training and validation graphs."""
     stop()
     check(torch.cuda.is_available(), "This run requires CUDA")
     device = torch.device("cuda:0")
@@ -166,10 +175,10 @@ def compute(repo, work, rev, stop, mark):
     metadata = work/"preparation.json"
     if not metadata.exists():
         write(metadata, dict(seconds=time.perf_counter()-start))
-    cfg = dict(protocol(rev), inputs=source.binding, environment=environment,
+    cfg = dict(make_protocol(rev), inputs=source.binding, environment=environment,
                preparation_seconds=json.loads(metadata.read_bytes())["seconds"],
                support=dict(train=tr, val=va))
-    verify_config(cfg, rev)
+    verify(cfg, rev)
     validate_flags(cfg, np.asarray(conditions), plan.table)
     print("Locked comparison", cfg, flush=True)
 
@@ -182,7 +191,7 @@ def compute(repo, work, rev, stop, mark):
         check(desc == va and all(np.array_equal(a,b) for a,b in zip(new_plan,plan)), "Structural support drift")
         return fresh
 
-    return paired_runs(work, cfg, train, val, conditions, plan, fresh_validation, device, stop, mark)
+    return cfg, train, val, conditions, plan, fresh_validation, device
 
 
 def audit(files, rev):

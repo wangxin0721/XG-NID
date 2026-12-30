@@ -44,14 +44,31 @@ def verify_updates(arm, probes):
               "Unexpected zero-init or inactive channel path")
 
 
-def collect(files, race, replay, conditions, frozen):
-    item = joint.evidence(race,replay,conditions,race.binding["preparation_seconds"],traces=TRACES)
+def collect(files, race, replay, conditions, frozen, *, traces=TRACES, members=MEMBERS):
+    item = joint.evidence(race,replay,conditions,race.binding["preparation_seconds"],traces=traces)
     check(json.loads(item.pop("config.json"))==race.binding, "Seed binding")
     rows = item.pop(ROWS)
     check(files.setdefault(ROWS,rows)==rows, "Validation cohort changed")
     item.update(frozen)
-    check(set(item)==set(MEMBERS), "Missing per-seed artifacts")
+    check(set(item)==set(members), "Missing per-seed artifacts")
     files.update({f"seed{race.seed_value}/{k}":v for k,v in item.items()})
+
+
+def verify_seed(item, binding, *, arms, traces, parameters, check_init):
+    """Check the same timing, initialization, optimizer and replay fields in both cohorts."""
+    ledger, checks = (json.loads(item[k]) for k in ("ledger.json","checks.json"))
+    seed = binding["seed"]
+    check_init(seed, checks["initial"])
+    check(checks["preparation_seconds"]==binding["preparation_seconds"] and
+          all(math.isfinite(checks["seconds"][k]) and checks["seconds"][k]>=0
+              and checks["extra_peak_bytes"][k]>=0 for k in arms), "Invalid timing data")
+    for k in arms:
+        verify_updates(k,checks["gradients"][k])
+        for tag in TAGS:
+            check(re.fullmatch("[a-f0-9]{64}",checks["replay"][k][tag]["state_sha256"]),
+                  "Invalid state signature")
+    return (ledger, *joint.verify_records(item,binding,arms=arms,traces=traces,
+                                         seed_value=seed,parameter_counts=parameters))
 
 
 def recount(files,cfg):
@@ -62,18 +79,8 @@ def recount(files,cfg):
         binding = dict(cfg,seed=seed)
         item = {k:files[f"seed{seed}/{k}"] for k in MEMBERS}
         item.update({"config.json":dump(binding), ROWS:files[ROWS]})
-        ledger, checks = (json.loads(item[k]) for k in ("ledger.json","checks.json"))
-        verify_init(seed, checks["initial"])
-        check(checks["preparation_seconds"]==cfg["preparation_seconds"] and
-              all(math.isfinite(checks["seconds"][k]) and checks["seconds"][k]>=0
-                  and checks["extra_peak_bytes"][k]>=0 for k in ARMS), "Invalid timing data")
-        for k in ARMS:
-            verify_updates(k,checks["gradients"][k])
-            for tag in TAGS:
-                check(re.fullmatch("[a-f0-9]{64}",checks["replay"][k][tag]["state_sha256"]),
-                      "Invalid state signature")
-        rows, selected, best, traces = joint.verify_records(item,binding,arms=ARMS,
-            traces=TRACES,seed_value=seed,parameter_counts=PARAMETERS)
+        ledger, rows, selected, best, traces = verify_seed(
+            item, binding, arms=ARMS, traces=TRACES, parameters=PARAMETERS, check_init=verify_init)
         validate_flags(cfg,rows,table)
         for k in ARMS:
             if cfg["epochs"]>=40:
