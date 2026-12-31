@@ -89,7 +89,7 @@ def read(files, tag, k, rows, table, native, expected_nll, *, parts=PARTS, view_
     check(np.all(scores<=0) and np.allclose(np.exp(scores).sum(2),1,rtol=0,atol=1.e-6)
           and (norms>=0).all() and np.array_equal(native,pred[:,0])
           and abs(lp[:,0].mean()+expected_nll)<=1.e-5, "Frozen raw validation drift")
-    if k=="M2":
+    if len(view_names[k]) == 1:
         check(not norms.any(),"Bypass changed")
     else:
         self_match = table[:,-2]==np.arange(len(rows))

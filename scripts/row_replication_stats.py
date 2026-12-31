@@ -41,7 +41,7 @@ def tail_statistics(rows, ledger, traces, span, *, arms=ARMS, pairs=PAIRS, candi
 
 def frozen(files, tag, k, rows, table, pred, expected_nll, *, parts=PARTS, view_names=VIEWS):
     p, lp, norms, dp = read(files, tag, k, rows, table, pred, expected_nll, parts=parts, view_names=view_names)
-    if k=="M2":
+    if len(view_names[k]) == 1:
         return dict(verified=True)
     y, n = rows[:,0], rows[:,2]
     sub = masks(rows,table)

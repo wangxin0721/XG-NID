@@ -156,6 +156,8 @@ def verify_steps(net, opt, updates):
 
 
 class Race:
+    path_check = staticmethod(verify_paths)
+
     def __init__(self, work, binding, train, val, device, stop, epochs=EPOCHS, batch=BATCH,
                  *, seed_value=42, arms=ARMS, model_factory=JointOrdered):
         self.work, self.binding = Path(work), binding
@@ -283,7 +285,7 @@ class Race:
             probes = self.s["probes"][k]
             probes.append(gradient(net))
             if self.updates == 2:
-                verify_paths(k, probes)
+                self.path_check(k, probes)
         opt.step()
         opt.zero_grad(set_to_none=True)
         if cuda:

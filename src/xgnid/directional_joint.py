@@ -59,6 +59,8 @@ class JointOrdered(nn.Module):
         first = ordered_mean_pool(h1, local.owner, size)
         second, _ = self.packet_pool(flow, h2, local.owner, size)
         packet = self.cross_layer(torch.cat((first, second), dim=1))
+        if getattr(self, "skip_ordered", False):
+            return self.fusion(flow, packet)[0]
         src, dst, meta, lengths = edges
         steps = attach_continuity(torch.cat((h2[dst]-h2[src], meta), 1), src, dst, lengths)
         delta, _ = self.readout(ordered_mean_pool(h2, local.owner, size), steps, lengths)

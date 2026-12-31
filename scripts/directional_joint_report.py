@@ -103,7 +103,7 @@ def panels(data, preds, *, pairs=PAIRS, extra=None):
     return out
 
 
-def verify_records(files, expected, *, arms, traces, seed_value, parameter_counts=None):
+def verify_records(files, expected, *, arms, traces, seed_value, parameter_counts=None, path_check=verify_paths):
     cfg, history, checks = (json.loads(files[k]) for k in PRIMARY[:3])
     check(expected == cfg and list(cfg["arms"].items()) == list(arms.items())
           and list(traces) == list(arms), "Config or source drift")
@@ -162,7 +162,7 @@ def verify_records(files, expected, *, arms, traces, seed_value, parameter_count
                   and abs(saved["nll"]-history[epoch]["arms"][k]["val_nll"]) <= 1e-5, "Replay audit")
         check(checks["bn_steps"][k] == [epochs*batches]*8 and len(checks["gradients"][k]) == 3,
               "BN or gradient audit")
-        verify_paths(k, checks["gradients"][k])
+        path_check(k, checks["gradients"][k])
     return data, selected, preds, arrays
 
 
