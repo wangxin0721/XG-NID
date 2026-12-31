@@ -34,7 +34,10 @@ class OrderedTransitionReadout(PacketTransitionReadout):
                 torch.set_rng_state(torch.Generator().manual_seed(seed + 1000).get_state())
                 self.context = nn.Linear(32, 16)
 
-    def forward(self, query, transitions, lengths, *, context_right=None):
+    def forward(self, query, transitions, lengths, *, context_right=None, value_delta=None):
+        if value_delta is not None and (self.mode != 'ordered' or
+                                        value_delta.shape != (len(transitions), 16)):
+            raise ValueError('Expected one 16-dimensional residual per Ordered edge')
         if transitions.ndim != 2 or transitions.size(1) != 71:
             raise ValueError('Expected 70 transition fields and a continuity flag')
         if self.mode == 'single' or not len(transitions):
@@ -54,6 +57,9 @@ class OrderedTransitionReadout(PacketTransitionReadout):
             if bool((owner[left] != owner[context_right]).any()):
                 raise ValueError('Explicit pairing cannot cross flow boundaries')
         values = F.gelu(self.edge(transitions[:, :70]))
+        if value_delta is not None:
+            # Write once, before either the single-edge or shared-middle-node readout.
+            values = values + value_delta
         queries = self.query(query)
         scores = (values * queries[owner]).sum(dim=-1, keepdim=True) / 4
         attention = ordered_softmax(scores, owner, lengths)
