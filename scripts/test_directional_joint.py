@@ -204,7 +204,7 @@ class Training(unittest.TestCase):
         root = self.root/"publication"
         (root/"tmp").mkdir(parents=True)
         uploads = {}
-        def publish(code, repo, logs, env, remote, name, output_name):
+        def publish(code, repo, logs, env, remote, name, output_name, verified_stages=None):
             if name == "receipt_upload" and not any(k.startswith("f") for k in uploads):
                 raise RuntimeError("simulated receipt outage")
             tag = dict(calculation_upload="1", failure="f", receipt_upload="2")[name]*40
@@ -235,7 +235,12 @@ class Training(unittest.TestCase):
 
     @unittest.skipUnless(os.environ.get("XGNID_LOCAL_GIT_TEST") == "1", "optional local bare Git roundtrip")
     def test_real_local_git(self):
-        # Exercise selective publication isolated from all user remotes.
+        # Restore just this key. Clearing os.environ loses empty Git config values on Windows.
+        if "GIT_ALLOW_PROTOCOL" in os.environ:
+            self.addCleanup(os.environ.__setitem__, "GIT_ALLOW_PROTOCOL", os.environ["GIT_ALLOW_PROTOCOL"])
+        else:
+            self.addCleanup(os.environ.pop, "GIT_ALLOW_PROTOCOL", None)
+        os.environ["GIT_ALLOW_PROTOCOL"] = "file"
         root = self.root/"bare-test"
         root.mkdir()
         (root/"tmp").mkdir()
@@ -246,11 +251,12 @@ class Training(unittest.TestCase):
         def audit(files, rev):
             self.assertEqual(report.rebuild(files, self.cfg), files)
         with patch.object(run, "audit", audit), patch.object(run, "train", return_value=self.files.copy()), \
-                patch.dict(os.environ, GIT_ALLOW_PROTOCOL="file"), patch("time.sleep"):
+                patch("time.sleep"):
             launcher.main(root, REV)
         state = json.loads((root/"tmp"/(run.OUT+"-"+REV)/"state.json").read_bytes())
         self.assertTrue(state["verified"])
         self.assertNotEqual(state["first"], state["final"])
+        self.assertEqual(list(root.glob(".outputs-publish-*")), [])
 
 
 if __name__ == "__main__":

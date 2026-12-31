@@ -6,6 +6,8 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
+import stat
 import shutil
 import subprocess
 import tarfile
@@ -107,6 +109,56 @@ def lfs_environment(repo):
     return env
 
 
+STAGE_KEY = "XGNID_AUDITED_STAGE_ID"
+
+
+def audit_stage(repo, token):
+    require(re.fullmatch("[0-9a-f]{32}", token), "Invalid publication ID")
+    return repo.resolve(strict=True) / (".outputs-publish-" + token)
+
+
+def stage_identity(path):
+    info = path.lstat()
+    require(stat.S_ISDIR(info.st_mode) and path.resolve(strict=True) == path
+            and not (getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT),
+            "Unsafe staging directory")
+    return info.st_dev, info.st_ino
+
+
+def _readonly_git_object(func, name, error):
+    # Git for Windows marks loose objects read-only. Never chmod a link.
+    info = os.lstat(name)
+    if (os.name == "nt" and func is os.unlink and isinstance(error[1], PermissionError)
+            and stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+            and not info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT
+            and info.st_file_attributes & stat.FILE_ATTRIBUTE_READONLY):
+        os.chmod(name, stat.S_IWRITE)
+        func(name)
+        return
+    raise error[1]
+
+
+def cleanup_verified(repo, stages, commits, cancelled):
+    """Only successful attempts recorded in memory by this invocation qualify."""
+    for token, commit, identity in stages:
+        if cancelled():
+            return
+        try:
+            path = audit_stage(repo, token)
+            require(commit in commits and stage_identity(path) == identity, "Stage changed")
+            stage_identity(path / ".git")
+            marker = path / ".git" / "xgnid-upload"
+            require(not marker.is_symlink() and marker.read_text(encoding="ascii") == token + " " + commit,
+                    "Missing or changed upload marker")
+            if cancelled():
+                return
+            shutil.rmtree(path, onerror=_readonly_git_object)
+            print("Removed verified staging directory", path.name, flush=True)
+        except Exception as exc:
+            # Maintenance must never turn an audited result into a failed run.
+            print("Staging cleanup skipped or incomplete", token, type(exc).__name__, flush=True)
+
+
 def publish(args):
     repo=args.repo.resolve();source=repo/'outputs'
     selected = sorted(set(getattr(args, 'only', None) or []))
@@ -130,7 +182,12 @@ def publish(args):
     total=sum(x['bytes'] for x in files.values())
     require(all(x['bytes']<2*2**30 for x in files.values()),'A file exceeds the conservative2GiB LFS limit')
     require(shutil.disk_usage(repo).free>int(total*2.2)+256*2**20,'Need disk space for snapshot and local LFS objects')
-    stage=Path(tempfile.mkdtemp(prefix='.outputs-publish-',dir=repo))
+    token = os.environ.get(STAGE_KEY)
+    if token:
+        stage = audit_stage(repo, token)
+        stage.mkdir(mode=0o700, exist_ok=False)
+    else:
+        stage = Path(tempfile.mkdtemp(prefix='.outputs-publish-', dir=repo))
     print(json.dumps({'files':len(files),'GiB':total/2**30,'staging_directory':str(stage)},ensure_ascii=False),flush=True)
     # This is an independent Git repository. The user's checkout/index never changes.
     command(['git','init'],stage,env)
@@ -211,6 +268,12 @@ def publish(args):
         command(['git','lfs','fsck'],stage,env)
     command(['git','push','origin','HEAD:refs/heads/'+BRANCH],stage,env)
     head=command(['git','rev-parse','HEAD'],stage,env,True).strip()
+    if token:
+        try:
+            with (stage/'.git'/'xgnid-upload').open('x', encoding='ascii') as marker:
+                marker.write(token + ' ' + head)
+        except OSError:
+            print("Could not mark staging directory for cleanup", flush=True)
     print(json.dumps({'status':'uploaded','branch':BRANCH,'commit':head,'files':len(files),
         'symlinks':sum(x.get('kind')=='symlink' for x in files.values()),'bytes':total,
         'staging_directory_preserved':str(stage)},ensure_ascii=False),flush=True)

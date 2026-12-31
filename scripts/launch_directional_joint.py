@@ -17,7 +17,7 @@ from directional_joint_train import atomic, write
 from dpti_replay import check, dump
 from launch_directional_loo import public_files, readback
 from launch_representation_diagnosis import publish_snapshot
-from sync_server_outputs import lfs_environment
+from sync_server_outputs import cleanup_verified, lfs_environment
 
 CODE = Path(__file__).resolve().parents[1]
 FINAL = RESULT+[run.RECEIPT]
@@ -80,6 +80,7 @@ def publish_run(repo, rev, job, compute, result_names, make_receipt, progress):
                GIT_COMMITTER_EMAIL="artifacts@users.noreply.github.com", GIT_TERMINAL_PROMPT="0")
     remote = subprocess.check_output(["git", "remote", "get-url", "origin"], cwd=repo, text=True).strip()
     interrupted, stage = None, "prepare"
+    stages = []  # Never recover cleanup targets from state, logs or directory scans.
 
     def mark(name):
         nonlocal stage
@@ -108,7 +109,8 @@ def publish_run(repo, rev, job, compute, result_names, make_receipt, progress):
     def send(folder, name, files):
         def upload():
             check(public_files(folder, files) == files, "Unexpected public output")
-            result = publish_snapshot(CODE, repo, logs, env, remote, name, output_name=folder.name)
+            result = publish_snapshot(CODE, repo, logs, env, remote, name, output_name=folder.name,
+                                      verified_stages=stages if name in ("calculation_upload", "receipt_upload") else None)
             check(re.fullmatch("[0-9a-f]{40}", result), "Invalid upload commit")
             return result
         return retry(upload)
@@ -162,10 +164,12 @@ def publish_run(repo, rev, job, compute, result_names, make_receipt, progress):
         check(final.pop(job.RECEIPT) == make_receipt(actual, rev, state["first"]) and final == actual,
               "Final GitHub receipt mismatch")
         job.audit(final, rev)
+        stop()
         state["verified"] = True
         write(marker, state)
         print(files["report.md"].decode(), flush=True)
         print("Verified GitHub result commit:", state["final"], flush=True)
+        cleanup_verified(repo, stages, {state["first"], state["final"]}, lambda: interrupted is not None)
     except (Exception, KeyboardInterrupt) as error:
         for sig in handlers:
             signal.signal(sig, signal.SIG_IGN)

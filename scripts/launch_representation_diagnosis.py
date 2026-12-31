@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import secrets
 import shlex
 import signal
 import subprocess
@@ -13,27 +14,39 @@ import tempfile
 from filelock import FileLock
 import launch_joint_transition_fusion as publisher
 from launch_conditional_complement import uploaded_commit
-from sync_server_outputs import lfs_environment
+from sync_server_outputs import STAGE_KEY, audit_stage, lfs_environment, stage_identity
 
 OUTPUT = 'representation_diagnosis_v1'
 
 
-def publish_snapshot(code, repo, receipts, env, remote, stage, *, output_name=OUTPUT):
+def publish_snapshot(code, repo, receipts, env, remote, stage, *, output_name=OUTPUT, verified_stages=None):
     """Read the commit from the successful attempt and keep closed logs."""
     command = [sys.executable, '-B', str(code/'scripts/sync_server_outputs.py'),
                'publish', '--repo', str(repo), '--only', output_name, '--remote', remote]
     with tempfile.TemporaryDirectory(prefix=output_name+'-', dir=repo/'tmp') as directory:
         for attempt in (1, 2):
             logfile = Path(directory)/'upload.log'
+            child_env = env.copy()
+            child_env.pop(STAGE_KEY, None)
+            if verified_stages is not None:
+                token = secrets.token_hex(16)
+                child_env[STAGE_KEY] = token
             with logfile.open('wb') as log:
-                result = subprocess.run(command, cwd=repo, env=env, stdout=log, stderr=subprocess.STDOUT)
+                result = subprocess.run(command, cwd=repo, env=child_env, stdout=log, stderr=subprocess.STDOUT)
             payload = logfile.read_bytes()
             # The publisher finished reading the directory before this write.
             stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
             (receipts/f'{stage}_{stamp}_{attempt}.log').write_bytes(payload)
             print(payload[-6000:].decode('utf-8', errors='replace'), flush=True)
             if result.returncode == 0:
-                return uploaded_commit(logfile)
+                commit = uploaded_commit(logfile)
+                if verified_stages is not None:
+                    try:
+                        identity = stage_identity(audit_stage(repo, token))
+                        verified_stages.append((token, commit, identity))
+                    except (OSError, RuntimeError):
+                        print("Staging identity unavailable, keeping directory", flush=True)
+                return commit
     raise RuntimeError(f'{stage} upload exited {result.returncode} on the last attempt')
 
 

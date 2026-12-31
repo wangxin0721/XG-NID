@@ -299,15 +299,27 @@ class Miniature(unittest.TestCase):
         subprocess.run(["git", "init", "--bare", str(bare)], cwd=repo, check=True)
         subprocess.run(["git", "init"], cwd=repo, check=True)
         subprocess.run(["git", "remote", "add", "origin", bare.as_posix()], cwd=repo, check=True)
+        old = repo/(".outputs-publish-" + "a"*32)
+        old.mkdir()
+        def stages():
+            return set(repo.glob(".outputs-publish-*"))
+        observed = []
         def audit(files, rev):
+            observed.append(stages())
             self.assertEqual(report.rebuild(files, self.cfg), files)
         with patch.object(run, "audit", audit), \
                 patch("time.sleep"), \
                 patch.object(run, "compute", side_effect=[InterruptedError("demo"), self.files.copy()]) as compute:
             with self.assertRaises(InterruptedError):
                 run.main(repo, REV)
+            retained = stages()
+            self.assertIn(old, retained)
+            self.assertEqual(len(retained), 2)  # old directory and interruption archive
             run.main(repo, REV)
+            self.assertEqual(len(observed[-1] - retained), 2)
+            self.assertEqual(stages(), retained)
             run.main(repo, REV)
+            self.assertEqual(stages(), retained)
             self.assertEqual(compute.call_count, 2)
             private = repo/"tmp"/(run.OUT+"-"+REV)
             self.assertTrue(list(private.glob("*.sent")))
