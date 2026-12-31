@@ -1,0 +1,2439 @@
+{
+  "initial": {
+    "common": "21eec16726b021d7b971e63514e0bc8999c16f7ec3d877ff661fdb470f5889fb",
+    "message": "5b0d474da550e6cac317adb3b958136800ef83ac4bd164cca67b273171c517d5",
+    "parameters": {
+      "M0": 867000,
+      "Equal": 869000,
+      "D32": 869000,
+      "M2": 869000,
+      "Add": 869000,
+      "Row": 869000,
+      "Uniform": 869000,
+      "NoGate": 869000,
+      "NoOrder": 869000,
+      "Single": 869000,
+      "Point": 869000,
+      "Pair": 869000
+    }
+  },
+  "gradients": {
+    "M0": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 6024
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307440
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311406
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7144
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "depths": {
+          "flow_h1": 298357,
+          "flow_h2": 8699,
+          "packet_h1": 298358,
+          "packet_h2": 12664,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307378
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311399
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7144
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "depths": {
+          "flow_h1": 298293,
+          "flow_h2": 8701,
+          "packet_h1": 298357,
+          "packet_h2": 12658,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      }
+    ],
+    "Equal": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 5480
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 0
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307434
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311407
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 5480
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298348,
+          "flow_h2": 8702,
+          "packet_h1": 298361,
+          "packet_h2": 12662,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 0
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307378
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311400
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 5480
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298293,
+          "flow_h2": 8701,
+          "packet_h1": 298358,
+          "packet_h2": 12658,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 0
+      }
+    ],
+    "D32": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 6024
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307446
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311410
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7144
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298359,
+          "flow_h2": 8703,
+          "packet_h1": 298364,
+          "packet_h2": 12662,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307381
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311404
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7144
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298293,
+          "flow_h2": 8704,
+          "packet_h1": 298358,
+          "packet_h2": 12662,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      }
+    ],
+    "M2": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 6024
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307440
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311408
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7144
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298354,
+          "flow_h2": 8702,
+          "packet_h1": 298362,
+          "packet_h2": 12662,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307366
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311405
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7144
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298285,
+          "flow_h2": 8697,
+          "packet_h1": 298359,
+          "packet_h2": 12662,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      }
+    ],
+    "Add": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 8072
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307437
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311415
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298353,
+          "flow_h2": 8700,
+          "packet_h1": 298363,
+          "packet_h2": 12668,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307379
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311407
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298295,
+          "flow_h2": 8700,
+          "packet_h1": 298361,
+          "packet_h2": 12662,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      }
+    ],
+    "Row": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 8072
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307442
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311418
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298359,
+          "flow_h2": 8699,
+          "packet_h1": 298362,
+          "packet_h2": 12672,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307374
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311403
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298293,
+          "flow_h2": 8697,
+          "packet_h1": 298355,
+          "packet_h2": 12664,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      }
+    ],
+    "Uniform": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 8072
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307443
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311410
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298358,
+          "flow_h2": 8701,
+          "packet_h1": 298360,
+          "packet_h2": 12666,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307368
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311403
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298287,
+          "flow_h2": 8697,
+          "packet_h1": 298361,
+          "packet_h2": 12658,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      }
+    ],
+    "NoGate": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7528
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 0
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307443
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311415
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7784
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298360,
+          "flow_h2": 8699,
+          "packet_h1": 298361,
+          "packet_h2": 12670,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 0
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307375
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311406
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 7784
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298289,
+          "flow_h2": 8702,
+          "packet_h1": 298356,
+          "packet_h2": 12666,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 0
+      }
+    ],
+    "NoOrder": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 8072
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307444
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311417
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298362,
+          "flow_h2": 8698,
+          "packet_h1": 298365,
+          "packet_h2": 12668,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307380
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311403
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 0
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298294,
+          "flow_h2": 8702,
+          "packet_h1": 298359,
+          "packet_h2": 12660,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      }
+    ],
+    "Single": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 8072
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307450
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311406
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3200
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298365,
+          "flow_h2": 8701,
+          "packet_h1": 298358,
+          "packet_h2": 12664,
+          "ordered_edge": 1136,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307372
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311412
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3200
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298290,
+          "flow_h2": 8698,
+          "packet_h1": 298364,
+          "packet_h2": 12664,
+          "ordered_edge": 1136,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      }
+    ],
+    "Point": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 8072
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307448
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311415
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298362,
+          "flow_h2": 8702,
+          "packet_h1": 298361,
+          "packet_h2": 12670,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307381
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311405
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298298,
+          "flow_h2": 8699,
+          "packet_h1": 298359,
+          "packet_h2": 12662,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      }
+    ],
+    "Pair": [
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307634
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311859
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 8072
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 512
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 1024
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 1024
+        },
+        "message_paths": {
+          "sender": 0,
+          "query": 0,
+          "context": 0,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298548,
+          "flow_h2": 8702,
+          "packet_h1": 298811,
+          "packet_h2": 12664,
+          "ordered_edge": 0,
+          "ordered_context": 0
+        },
+        "fusion_update": [
+          2048,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307440
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311413
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298356,
+          "flow_h2": 8700,
+          "packet_h1": 298361,
+          "packet_h2": 12668,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      },
+      {
+        "flow_encoder": {
+          "total": 422272,
+          "nonzero": 307370
+        },
+        "packet_encoder": {
+          "total": 422272,
+          "nonzero": 311407
+        },
+        "fusion": {
+          "total": 9448,
+          "nonzero": 9448
+        },
+        "packet_pool": {
+          "total": 1024,
+          "nonzero": 1024
+        },
+        "cross_layer": {
+          "total": 8256,
+          "nonzero": 8256
+        },
+        "readout": {
+          "total": 3728,
+          "nonzero": 3728
+        },
+        "message": {
+          "total": 2000,
+          "nonzero": 2000
+        },
+        "message_paths": {
+          "sender": 336,
+          "query": 352,
+          "context": 288,
+          "output": 1024
+        },
+        "depths": {
+          "flow_h1": 298287,
+          "flow_h2": 8699,
+          "packet_h1": 298359,
+          "packet_h2": 12664,
+          "ordered_edge": 1136,
+          "ordered_context": 528
+        },
+        "fusion_update": [
+          2048,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32
+        ],
+        "gate_write": 544
+      }
+    ]
+  },
+  "replay": {
+    "M0": {
+      "best": {
+        "epoch": 65,
+        "state_sha256": "2c1712b48ed31004c93e4d2fcd50368bedf3253b828bc33b0428bdf405e9ef5b",
+        "nll": 0.06984559918704863,
+        "predictions_sha256": "511b09af80a43e9f25f46886205e2da5b35efba90e072ce5caf2bc78ff2580c8"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "082de56430fbbfa058d15a18d0eae4e88ffab45e2a5447e04c89c203ed8e0342",
+        "nll": 0.08469717190608764,
+        "predictions_sha256": "90e8739d780126567d252a23d4c114e62f5a515041554cc98a4c3979a74e3c0d"
+      }
+    },
+    "Equal": {
+      "best": {
+        "epoch": 147,
+        "state_sha256": "1c0e5be99651dbca52ee078a5c9f2c8486752b66f7dc33adf4ba6f4efe2a0df0",
+        "nll": 0.08978793288642022,
+        "predictions_sha256": "75ab03b6958339727e639d75517749e587c9850e6e6534d015f3709d797d4d4d"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "799c1a60dccd9bde7b9c5c6d245a255504ce8d38d8d80001edc231ba2e38ef55",
+        "nll": 0.10258293158111603,
+        "predictions_sha256": "b8960ca351d1972e72e4cb6083cbfde52605ff610405c0a2a1b3c29b87f0f0ee"
+      }
+    },
+    "D32": {
+      "best": {
+        "epoch": 110,
+        "state_sha256": "c579fd8cd1353e1e2c5f416a33d7483b24575494015fa4ba43a84930c3260901",
+        "nll": 0.08945629469358625,
+        "predictions_sha256": "6e3f964dd48c30b8b388043d99e991593bb6ffa6bd0c18cbaad829ac4baf8b53"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "24ba737f02d4713563eb1716faa82c5c6413c1673aa3bb2645c4c62b90348b57",
+        "nll": 0.08886243169100576,
+        "predictions_sha256": "012d93089d5d7dd4648e547d427e62718fa63f358d65b50502df7f26b3cd6f16"
+      }
+    },
+    "M2": {
+      "best": {
+        "epoch": 117,
+        "state_sha256": "c2205923335ae7ef2ac96c754e4eface7d39b194f235ab5b265549df86d6f70a",
+        "nll": 0.07700539149419539,
+        "predictions_sha256": "be3f3e622ae2858b6b9cce2881edabc679fd5f869e37a07874c77ca03232313a"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "4ae0df8cd80807eec13b02c8f79b03e23bf2c36b185bfbf7d51ffa5670955f4a",
+        "nll": 0.08121623501338973,
+        "predictions_sha256": "2378479737337170c98d5e2f0a81914c9c3780b4d8e7ab61bdfe21f11741e49e"
+      }
+    },
+    "Add": {
+      "best": {
+        "epoch": 115,
+        "state_sha256": "b84d950fe28a5d4e5b14a84706618d983a1363349938c0605f77b4671ca5f8a0",
+        "nll": 0.06643095263404884,
+        "predictions_sha256": "a13140aad4135adb18f01fea00b36c718ee86ad4f51e9fdedcd57a91ce3be879"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "a98d510a6ff1f4dffa3f1688e76853785725217b59fec53c8a286e124573c94f",
+        "nll": 0.0971637796342441,
+        "predictions_sha256": "294670eeca336e20e1b6c68f01dc6d02c1317e75cd3ce1372b79859c5c681724"
+      }
+    },
+    "Row": {
+      "best": {
+        "epoch": 107,
+        "state_sha256": "c04b68fbede797f56dbf06fa989820d02dfbdec155e1902224cc03980da888a7",
+        "nll": 0.06789290454249393,
+        "predictions_sha256": "e9321c8c395baa61403662f0fce44a8964e0835d975576ae9adbcfa7ca3a1eb7"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "86a59dbaa0ff03f047da6181987db24977fff812c5a4a8c332ff693c7cad81d2",
+        "nll": 0.07775040357661347,
+        "predictions_sha256": "e46981e9c8e9128377a489b47953c268920df624534f999f5ef0641d6a1fd488"
+      }
+    },
+    "Uniform": {
+      "best": {
+        "epoch": 138,
+        "state_sha256": "7edb33d687766ad43529fe8d0d4713eac56ef6d1e5d3b31802c022e37fc8f785",
+        "nll": 0.08492880783804514,
+        "predictions_sha256": "88f7f1a02b26db823d0b56847dba2602550a23ad3e6f25959931d50b7bb13a14"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "a65517b0dd1111185d6b2365535173becb4fecdd67aeb23a02ed87b3d67c812d",
+        "nll": 0.08277663126191041,
+        "predictions_sha256": "724a88dbf0d92484bbe76aa34a9975afd4c4038666cb5a351aee16b7f73fd348"
+      }
+    },
+    "NoGate": {
+      "best": {
+        "epoch": 125,
+        "state_sha256": "2d98e049bb6948cc00558ff9d9a1a814931001ac9a89eb64c05dd7e422ae39e7",
+        "nll": 0.07413055015597284,
+        "predictions_sha256": "29c6f9f19f730016a7bdf542154bd6844ecc517ba7b13551a28c91d187d7832e"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "e687d823b59cc9d7af9d2de8443e1cf506cfefed6ed571d30e7b56e62e51e823",
+        "nll": 0.07710135686637028,
+        "predictions_sha256": "251aa44e4cd9fbccc0bc69de965b5871181a8c26c782c3a0f13c803314c17fe9"
+      }
+    },
+    "NoOrder": {
+      "best": {
+        "epoch": 148,
+        "state_sha256": "c8048f83bfedf7a3e26024fcaf28cad61535e74f38c9f7e79aa35719f7b91b3e",
+        "nll": 0.07968253034596268,
+        "predictions_sha256": "3061198cd7b3d7661c1ee55b546b5841b0062df07e95538e92098a13c9625dcc"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "a1800ad4327bd1cbc54c6f08c1465dc97944807ac63e6d76cb3a411a288b4854",
+        "nll": 0.1060824941109658,
+        "predictions_sha256": "753d1bbdaa5e649eb6ba1d320f779e351d5d48c1c1dd4d13b1013a0135b87557"
+      }
+    },
+    "Single": {
+      "best": {
+        "epoch": 94,
+        "state_sha256": "63b0fa80c3fa2252c720393767e8d85cc9afaf60b720ecc158a61e16b4dc9ec5",
+        "nll": 0.06755704926094455,
+        "predictions_sha256": "9b7712e389eafbc5e35f36d008e9d2b77cf7fe2d11ac4cedf438fdf151b401b6"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "828e6b26870478b748bb3d6c9cdadb27d469ad14319e557f63119d06da5b8f35",
+        "nll": 0.07794837847313073,
+        "predictions_sha256": "f4077f2b761a3b6fe52a2e6548e3d70e3dd0fdd0965fdcaefaa274984b091ee2"
+      }
+    },
+    "Point": {
+      "best": {
+        "epoch": 112,
+        "state_sha256": "4811bfb7ba9b7927ee6a774932804cae751b3bec756b5b198a929752241dc642",
+        "nll": 0.06374722372577478,
+        "predictions_sha256": "b8bb460ded10fd6bb4cc6213a59e5944f72db5ff41350a5754eea448c32d7a19"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "ca6d9f6d118fda64aa45e5032c2fcb54c202d77930c4b2cf8927f8c1fcc533e6",
+        "nll": 0.06834217977422759,
+        "predictions_sha256": "ce36ee65f551a1ea4c7a776cb15ea41fac758eefba8f205051ce2d4d4a265072"
+      }
+    },
+    "Pair": {
+      "best": {
+        "epoch": 97,
+        "state_sha256": "729a5fdac6f1542ee84fefc8f85d7c8191b2dd50ccfebf4b4d34630f0dcab824",
+        "nll": 0.07029722129858895,
+        "predictions_sha256": "211e2f8a9199c3aedb32a70b2e4a744714f0ba00ec569f209a1f8182baebdf3a"
+      },
+      "last": {
+        "epoch": 150,
+        "state_sha256": "8b78c8a82800f5b8627785ed3f76bfb9ad4ad243051dfa1ebaeaa6a13d0e3463",
+        "nll": 0.07326393137887206,
+        "predictions_sha256": "ee34faab517f93ef545cdcfb76adadfd4ac46f92993de5b161d92bb491e3557e"
+      }
+    }
+  },
+  "seconds": {
+    "M0": 4340.018146355342,
+    "Equal": 3773.3155350464576,
+    "D32": 3896.546772478026,
+    "M2": 4328.08329563281,
+    "Add": 4408.284556896033,
+    "Row": 4460.621243088917,
+    "Uniform": 4437.846571215268,
+    "NoGate": 4278.154330193609,
+    "NoOrder": 4032.1467451458607,
+    "Single": 4272.110934032664,
+    "Point": 4455.190095660528,
+    "Pair": 4467.5259677906715
+  },
+  "extra_peak_bytes": {
+    "M0": 218816512,
+    "Equal": 218816512,
+    "D32": 218816512,
+    "M2": 218816512,
+    "Add": 218816512,
+    "Row": 218816512,
+    "Uniform": 218816512,
+    "NoGate": 218816512,
+    "NoOrder": 218816512,
+    "Single": 218816512,
+    "Point": 218816512,
+    "Pair": 218816512
+  },
+  "preparation_seconds": 1281.263839336,
+  "bn_steps": {
+    "M0": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "Equal": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "D32": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "M2": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "Add": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "Row": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "Uniform": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "NoGate": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "NoOrder": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "Single": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "Point": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ],
+    "Pair": [
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650,
+      31650
+    ]
+  },
+  "adam_parameters": {
+    "M0": {
+      "total": 838520,
+      "message": 0,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 0
+    },
+    "Equal": {
+      "total": 835128,
+      "message": 2000,
+      "gate": 0,
+      "readout": 0,
+      "residual": 0
+    },
+    "D32": {
+      "total": 836792,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 0,
+      "residual": 0
+    },
+    "M2": {
+      "total": 840520,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 0
+    },
+    "Add": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "Row": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "Uniform": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "NoGate": {
+      "total": 841160,
+      "message": 2000,
+      "gate": 0,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "NoOrder": {
+      "total": 839096,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 0,
+      "residual": 2304
+    },
+    "Single": {
+      "total": 842296,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3200,
+      "residual": 2304
+    },
+    "Point": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "Pair": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    }
+  }
+}

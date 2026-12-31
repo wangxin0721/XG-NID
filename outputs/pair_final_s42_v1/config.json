@@ -1,0 +1,451 @@
+{
+  "source_commit": "4f0d09c0cd6d08c8ed846aef2ca734c87ebf2f3e",
+  "protocol": "457e217990ad9016aa78216a5e235b681f31e378",
+  "prior_source": "cd7b71f72fd3f8471d53b3bc0900db65cb61c1a9",
+  "prior_protocol": "73d2d957a6a6096096485b52b1b5fbd7073d12c6",
+  "prior_snapshot": "3af49dd17cd41f7acf7da5475bc4a68c11cc892e",
+  "prior_results": "4e25186bde9f309b0e6dd9b02df9fa586be06754",
+  "prior_receipt_sha256": "bf9869605e6701de095fed1a8613092d8d9bcbe9e01725c410b2a4c164f61af7",
+  "split": "a8ae9c934eec9fee970cc725e60051d0c709e0f16c7dda14749350ff2006975a",
+  "manifest": "b8e9b0810471d0c2b52033488fab640625c3731315afd5d2add1571bd2518827",
+  "inputs_sha256": "0bdf5ec78b2a53dea26b8224c29dfa8d4923b6f9f263fa173291a04125bf58bb",
+  "validation_index_sha256": "bb30fba369f2994325bd67561ef41987b27486a3a915cda0be08b4ba1eec99cb",
+  "partitions": [
+    "train",
+    "val"
+  ],
+  "class_order": [
+    "Benign",
+    "WebBased",
+    "Spoofing",
+    "Recon",
+    "Mirai",
+    "Dos",
+    "DDos",
+    "BruteForce"
+  ],
+  "arms": {
+    "M0": {
+      "residual": "M2",
+      "readout": "ordered",
+      "gate": true,
+      "z2": false
+    },
+    "Equal": {
+      "residual": "M2",
+      "readout": "off",
+      "gate": false,
+      "z2": true
+    },
+    "D32": {
+      "residual": "M2",
+      "readout": "off",
+      "gate": true,
+      "z2": true
+    },
+    "M2": {
+      "residual": "M2",
+      "readout": "ordered",
+      "gate": true,
+      "z2": true
+    },
+    "Add": {
+      "residual": "Add",
+      "readout": "ordered",
+      "gate": true,
+      "z2": true
+    },
+    "Row": {
+      "residual": "Row",
+      "readout": "ordered",
+      "gate": true,
+      "z2": true
+    },
+    "Uniform": {
+      "residual": "Uniform",
+      "readout": "ordered",
+      "gate": true,
+      "z2": true
+    },
+    "NoGate": {
+      "residual": "Uniform",
+      "readout": "ordered",
+      "gate": false,
+      "z2": true
+    },
+    "NoOrder": {
+      "residual": "Pair",
+      "readout": "off",
+      "gate": true,
+      "z2": true
+    },
+    "Single": {
+      "residual": "Pair",
+      "readout": "single",
+      "gate": true,
+      "z2": true
+    },
+    "Point": {
+      "residual": "Pair",
+      "readout": "pointwise",
+      "gate": true,
+      "z2": true
+    },
+    "Pair": {
+      "residual": "Pair",
+      "readout": "ordered",
+      "gate": true,
+      "z2": true
+    }
+  },
+  "added_parameters": {
+    "M0": 0,
+    "Equal": 0,
+    "D32": 0,
+    "M2": 0,
+    "Add": 2304,
+    "Row": 2304,
+    "Uniform": 2304,
+    "NoGate": 2304,
+    "NoOrder": 2304,
+    "Single": 2304,
+    "Point": 2304,
+    "Pair": 2304
+  },
+  "seeds": [
+    42
+  ],
+  "epochs": 150,
+  "batch": 512,
+  "eval_batch": 256,
+  "loss": "mean NLL",
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "weight_decay": 0,
+  "eps": 1e-08,
+  "foreach": false,
+  "train_bn": true,
+  "from_scratch": true,
+  "primary": "Pair-M2@150",
+  "selection": "fixed 150, secondary max validation Macro-F1 1..150 earliest tie",
+  "pairs": [
+    "Pair-M2",
+    "Pair-Add",
+    "Pair-Row",
+    "Pair-Uniform",
+    "Pair-M0",
+    "Pair-Equal",
+    "Pair-D32",
+    "Pair-NoGate",
+    "Pair-NoOrder",
+    "Pair-Single",
+    "Pair-Point",
+    "D32-Equal",
+    "M2-D32",
+    "M2-M0",
+    "Uniform-NoGate",
+    "NoOrder-D32",
+    "Single-NoOrder",
+    "Point-Single",
+    "Add-M2",
+    "Row-M2",
+    "Uniform-M2"
+  ],
+  "tail": 30,
+  "bootstrap": 2000,
+  "group_seed": 42,
+  "support_columns": [
+    "p1",
+    "p2",
+    "p3",
+    "full2",
+    "full3",
+    "mixed2",
+    "mixed3",
+    "layout",
+    "template",
+    "donor",
+    "swap"
+  ],
+  "norm_columns": [
+    "write",
+    "four_corner",
+    "sum_four_norms"
+  ],
+  "threshold": 1e-06,
+  "replay_views": {
+    "M0": [
+      "ii"
+    ],
+    "Equal": [
+      "ii"
+    ],
+    "D32": [
+      "ii"
+    ],
+    "M2": [
+      "ii"
+    ],
+    "Add": [
+      "ii",
+      "off",
+      "ij",
+      "ji",
+      "jj",
+      "additive"
+    ],
+    "Row": [
+      "ii",
+      "off",
+      "ij",
+      "ji",
+      "jj",
+      "additive"
+    ],
+    "Uniform": [
+      "ii",
+      "off",
+      "ij",
+      "ji",
+      "jj",
+      "additive"
+    ],
+    "NoGate": [
+      "ii",
+      "off",
+      "ij",
+      "ji",
+      "jj",
+      "additive"
+    ],
+    "NoOrder": [
+      "ii",
+      "off",
+      "ij",
+      "ji",
+      "jj",
+      "additive"
+    ],
+    "Single": [
+      "ii",
+      "off",
+      "ij",
+      "ji",
+      "jj",
+      "additive"
+    ],
+    "Point": [
+      "ii",
+      "off",
+      "ij",
+      "ji",
+      "jj",
+      "additive"
+    ],
+    "Pair": [
+      "ii",
+      "off",
+      "ij",
+      "ji",
+      "jj",
+      "additive"
+    ]
+  },
+  "test_reads": 0,
+  "automatic_followup": false,
+  "implementation_base": "30224bbbebe87e81955c68b7c9aa5fbe16021599",
+  "seed": 42,
+  "expected_adam_parameters": {
+    "M0": {
+      "total": 838520,
+      "message": 0,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 0
+    },
+    "Equal": {
+      "total": 835128,
+      "message": 2000,
+      "gate": 0,
+      "readout": 0,
+      "residual": 0
+    },
+    "D32": {
+      "total": 836792,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 0,
+      "residual": 0
+    },
+    "M2": {
+      "total": 840520,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 0
+    },
+    "Add": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "Row": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "Uniform": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "NoGate": {
+      "total": 841160,
+      "message": 2000,
+      "gate": 0,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "NoOrder": {
+      "total": 839096,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 0,
+      "residual": 2304
+    },
+    "Single": {
+      "total": 842296,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3200,
+      "residual": 2304
+    },
+    "Point": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    },
+    "Pair": {
+      "total": 842824,
+      "message": 2000,
+      "gate": 1664,
+      "readout": 3728,
+      "residual": 2304
+    }
+  },
+  "expected_support_sha256": {
+    "train": "cddd21976df6ee84ee0dd55717cd140d3170b1810a19fb9ab6a8e446ea919dde",
+    "val": "c393005706fa29437005fe52c49d0b4ba425365837ba8178de3b1bb6ce5a688a"
+  },
+  "capacity_control": "Pair-Add@150",
+  "interaction": "(Pair-M2)-(NoOrder-D32)",
+  "required_comparisons": [
+    "Pair-M2",
+    "Pair-Add",
+    "Pair-Row",
+    "Pair-Uniform"
+  ],
+  "required_views": [
+    "off",
+    "ij",
+    "ji",
+    "additive"
+  ],
+  "fixed_switches": [
+    "native",
+    "Row",
+    "Uniform",
+    "half_direct",
+    "half_both",
+    "NoOrder",
+    "Single",
+    "Point"
+  ],
+  "inputs": {
+    "train": {
+      "size": 107621,
+      "counts": [
+        19112,
+        4359,
+        13914,
+        18224,
+        19200,
+        11802,
+        19140,
+        1870
+      ],
+      "groups": 107575,
+      "cohort": "ff1a3154aefffe0987c4eb4ad325af34710d96b9e0a762609f2298fc0ce06755",
+      "order": "0aa8870e9ed0ac3289a712330a05af1256c1f8f9d3d180fffa4113793b8cf89b"
+    },
+    "val": {
+      "size": 13446,
+      "counts": [
+        2389,
+        544,
+        1739,
+        2278,
+        2400,
+        1475,
+        2388,
+        233
+      ],
+      "groups": 13444,
+      "cohort": "5898ff58bd2c051bcc651848f48874632d3ff8e899e38672b0ead2feee4185de",
+      "order": "96f58ce138f8d4a600e16b36e43c297d87334003e7d86b58a487f27fff379ea7"
+    }
+  },
+  "environment": {
+    "torch": "2.3.1+cu118",
+    "cuda": "11.8",
+    "pyg": "2.5.3",
+    "numpy": "1.23.5",
+    "python": "3.9.23",
+    "gpu": "Tesla T4",
+    "deterministic_warn_only": true,
+    "tf32": false
+  },
+  "preparation_seconds": 1281.263839336,
+  "support": {
+    "train": {
+      "flows": 107621,
+      "packets": 1170720,
+      "sha256": "cddd21976df6ee84ee0dd55717cd140d3170b1810a19fb9ab6a8e446ea919dde",
+      "counts": {
+        "p1": 60222,
+        "p2": 54312,
+        "p3": 42478,
+        "full2": 47946,
+        "full3": 31097,
+        "mixed2": 17897,
+        "mixed3": 17817
+      }
+    },
+    "val": {
+      "flows": 13446,
+      "packets": 147485,
+      "sha256": "c393005706fa29437005fe52c49d0b4ba425365837ba8178de3b1bb6ce5a688a",
+      "counts": {
+        "p1": 7542,
+        "p2": 6796,
+        "p3": 5356,
+        "full2": 6011,
+        "full3": 3986,
+        "mixed2": 2238,
+        "mixed3": 2226
+      }
+    }
+  }
+}
