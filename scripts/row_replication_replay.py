@@ -8,7 +8,7 @@ from directional_joint_report import sha
 from directional_joint_train import digest
 from dpti_replay import check
 import paired_fusion_replay as original
-from xgnid.paired_fusion import ARMS as EXISTING, PairedOrdered
+from xgnid.paired_fusion import ARMS as EXISTING
 
 ARMS = {k:EXISTING[k] for k in ("M2","Add","Row","Pair")}
 SEEDS = (42,43,44)
@@ -41,7 +41,7 @@ def compare(head, inputs, donor, *, view_names=VIEWS):
 
 
 @torch.no_grad()
-def export(race, fresh, refs, table, *, parts=PARTS, view_names=VIEWS):
+def export(race, fresh, refs, table, *, parts=PARTS, view_names=VIEWS, compare_fn=compare):
     """Keep frozen evidence separate from the optimizer, and never retain donor representations."""
     device = race.device
     donor = torch.as_tensor(table[:,-2].copy(), device=device, dtype=torch.long)
@@ -52,7 +52,7 @@ def export(race, fresh, refs, table, *, parts=PARTS, view_names=VIEWS):
         obj = torch.load(race.work/"models"/k/(tag+".pt"), map_location="cpu", weights_only=True)
         check(obj["binding"]==race.binding and obj["epoch"]==ref["epoch"] and obj["arm"]==k
               and digest(obj["state"])==ref["state_sha256"], "Wrong frozen endpoint")
-        net = PairedOrdered(k, race.seed_value)
+        net = race.model_factory(k, race.seed_value)
         net.load_state_dict(obj["state"], strict=True)
         net.requires_grad_(False).eval().to(device)
         frozen(net, ref)
@@ -62,8 +62,8 @@ def export(race, fresh, refs, table, *, parts=PARTS, view_names=VIEWS):
         for start in range(0, fresh.size, original.EVAL):
             race.stop()
             sl = slice(start, start+original.EVAL)
-            scores, norm = compare(net.fusion, [x[sl] for x in inputs], [x[donor[sl]] for x in inputs[:2]],
-                                   view_names=view_names)
+            scores, norm = compare_fn(net.fusion, [x[sl] for x in inputs], [x[donor[sl]] for x in inputs[:2]],
+                                      view_names=view_names)
             check(torch.equal(native[sl],scores[:,0]) and torch.isfinite(scores).all()
                   and torch.isfinite(norm).all(), "Frozen native scores or intervention drift")
             chunks.append((scores.cpu(),norm.cpu()))
@@ -95,6 +95,10 @@ def read(files, tag, k, rows, table, native, expected_nll, *, parts=PARTS, view_
         self_match = table[:,-2]==np.arange(len(rows))
         check(not norms[self_match,1].any() and np.all(scores[self_match,2:6]==scores[self_match,:1])
               and np.all(norms[:,:2]<=norms[:,2:]+1.e-5*(1+norms[:,2:])), "Impossible four-corner norm")
+        for idx, name in enumerate(view_names[k]):
+            if name in ("pair_ij", "pair_ji", "pair_jj"):
+                check(np.array_equal(scores[self_match,idx], scores[self_match,0]),
+                      "Fixed-Add self match drift")
         if k=="Add":
             check(np.all(norms[:,1]<=1.e-4*(1+norms[:,0])), "Add must be separable")
     return pred, lp, norms, np.abs(np.exp(scores)-np.exp(scores[:,:1])).max(2)

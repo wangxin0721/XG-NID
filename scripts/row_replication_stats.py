@@ -51,7 +51,7 @@ def frozen(files, tag, k, rows, table, pred, expected_nll, *, parts=PARTS, view_
     views, gains = {}, {}
     for j,name in enumerate(view_names[k][1:],1):
         delta = gains[name] = lp[:,0]-lp[:,j]
-        use = matched if name in ("ij","ji","jj","additive") else n>0
+        use = matched if name in ("ij","ji","jj","additive","pair_ij","pair_ji","pair_jj") else n>0
         if not use.any():
             views[name] = None
             continue
